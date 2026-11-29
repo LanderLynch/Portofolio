@@ -40,6 +40,11 @@
     }
 
     localStorage.setItem(zoomStorageKey, String(zoomValue));
+    if (window.portfolioMotion && window.portfolioMotion.refresh) {
+      requestAnimationFrame(function () {
+        window.portfolioMotion.refresh();
+      });
+    }
     return zoomValue;
   }
 
@@ -387,6 +392,10 @@
       var shouldUseSingleCardLayout = visibleCards.length === 1 && !visibleCards[0].classList.contains('featured-project');
       projectsContainer.classList.toggle('single-card-view', shouldUseSingleCardLayout);
     }
+
+    if (window.portfolioMotion && window.portfolioMotion.refresh) {
+      window.portfolioMotion.refresh();
+    }
   }
 
   filterBtns.forEach(function (btn) {
@@ -674,9 +683,13 @@
 
   function scrollToAnchorTarget(target) {
     if (!target) return;
+    var scrollMargin = parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0;
+    if (window.portfolioLenis && typeof window.portfolioLenis.scrollTo === 'function') {
+      window.portfolioLenis.scrollTo(target, { offset: -scrollMargin });
+      return;
+    }
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-    var scrollMargin = parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0;
     var corrected = false;
     var alignIfNeeded = function () {
       if (corrected) return;

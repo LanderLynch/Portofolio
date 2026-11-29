@@ -1,0 +1,42 @@
+/* Lenis Smooth Scroll + GSAP Word & Fade Motion Styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Word-by-word reveal masks preserving serif/italic descenders */
+.motion-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.motion-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Static fallback & reduced-motion safety: never leave content hidden */
+@media (prefers-reduced-motion: reduce) {
+  .motion-word,
+  [data-motion-fade],
+  [data-motion-hero] {
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+}

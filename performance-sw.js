@@ -1,5 +1,5 @@
-const STATIC_CACHE = "portfolio-static-v52";
-const RUNTIME_CACHE = "portfolio-runtime-v52";
+const STATIC_CACHE = "portfolio-static-v53";
+const RUNTIME_CACHE = "portfolio-runtime-v53";
 const IMAGE_CACHE = "portfolio-images-v1";
 const CORE_ASSETS = [
   "/",
@@ -10,12 +10,14 @@ const CORE_ASSETS = [
   "/css/styles.css?v=20261124-2",
   "/css/theme-palettes.css?v=20261119-1",
   "/css/editorial-archive.css?v=20261124-2",
+  "/css/motion-scroll.css?v=20261129-1",
   "/js/theme-controls.js?v=20260319-1",
   "/js/language-controls.js?v=20261125-1",
   "/js/logbook-data.js?v=20261125-1",
   "/js/project-card-utils.js",
   "/js/performance-utils.js",
-  "/js/performance-main.js?v=20261125-1",
+  "/js/performance-main.js?v=20261129-1",
+  "/js/motion-scroll.js?v=20261129-1",
   "/project/scripts/photography-archive.js",
   "/webmeji-main/webmeji.css",
   "/webmeji-main/config.js",

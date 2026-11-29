@@ -1378,6 +1378,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="css/motion-scroll.css?v=20261129-1">
 </head>
 <body>
   <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Skip to main content</a>
@@ -1423,7 +1424,7 @@
 
         <div class="hero-stats">
           <div class="hero-stat">
-            <strong data-cert-stat="total">46</strong>
+            <strong data-cert-stat="total">47</strong>
             <span>Total certification &amp; study files</span>
           </div>
           <div class="hero-stat">
@@ -1431,8 +1432,8 @@
             <span>MySkill certifications &amp; modules</span>
           </div>
           <div class="hero-stat">
-            <strong data-cert-stat="other">7</strong>
-            <span>Coursera, HP LIFE, trainee &amp; competition</span>
+            <strong data-cert-stat="other">8</strong>
+            <span>Coursera, HP LIFE, KLC Kemenkeu, trainee &amp; competition</span>
           </div>
         </div>
       </section>
@@ -1487,6 +1488,7 @@
                 <button class="filter-dropdown-option is-active" type="button" data-value="all" data-label="filter by category">Filter by Category</button>
                 <button class="filter-dropdown-option" type="button" data-value="coursera" data-label="coursera">Coursera</button>
                 <button class="filter-dropdown-option" type="button" data-value="hp-life" data-label="hp life">HP LIFE</button>
+                <button class="filter-dropdown-option" type="button" data-value="klc-kemenkeu" data-label="klc kemenkeu">KLC Kemenkeu</button>
                 <button class="filter-dropdown-option" type="button" data-value="myskill" data-label="myskill">MySkill</button>
                 <button class="filter-dropdown-option" type="button" data-value="trainee" data-label="trainee">Trainee</button>
                 <button class="filter-dropdown-option" type="button" data-value="competition" data-label="competition">Competition</button>
@@ -1499,7 +1501,7 @@
       </div>
 
       <div class="filter-summary">
-        <p class="results-total" id="results-total">Total: 17</p>
+        <p class="results-total" id="results-total">Total: 18</p>
         <p class="section-note" id="results-note">Showing all certification groups and files.</p>
       </div>
 
@@ -1545,6 +1547,13 @@
           <h2>Manajemen Proyek Agile</h2>
           <p>Sertifikat Penyelesaian HP LIFE | HP Foundation (23 Nov 2026) — produk minimum yang layak (MVP), pengembangan berulang &amp; bertahap, serta alat Agile (Scrum &amp; Kanban).</p>
           <a class="certificate-link" href="project/assets/certification-files/hp-life-manajemen-proyek-agile.pdf" target="_blank" rel="noopener noreferrer">Open File</a>
+        </article>
+
+        <article class="certificate-card" data-category="klc-kemenkeu" data-type="certificate">
+          <span class="certificate-tag">KLC Kemenkeu</span>
+          <h2>E-Learning Dasar-Dasar Keuangan Negara</h2>
+          <p>Sertifikat BPPK Kementerian Keuangan (27 Nov 2026 · 30 JP · No: 01M8JNYP2K2CXMSWA1M6W199T6) — APBN, kebijakan fiskal, pendapatan, belanja, dan pengelolaan keuangan negara.</p>
+          <a class="certificate-link" href="project/assets/certification-files/klc-kemenkeu-dasar-dasar-keuangan-negara.pdf" target="_blank" rel="noopener noreferrer">Open File</a>
         </article>
 
         <article class="certificate-card" data-category="myskill" data-type="certificate">
@@ -1938,6 +1947,7 @@
         const categoryMap = {
           coursera: "Coursera",
           "hp-life": "HP LIFE",
+          "klc-kemenkeu": "KLC Kemenkeu",
           myskill: "MySkill",
           trainee: "Trainee",
           competition: "Competition"
@@ -2072,6 +2082,9 @@
       }
 
       resultsNote.textContent = buildResultsNote(categoryFilter, typeFilter, searchTerm, visibleCount);
+      if (window.portfolioMotion && window.portfolioMotion.refresh) {
+        window.portfolioMotion.refresh();
+      }
     }
 
     certificateSearch?.addEventListener("input", updateCertificates);
@@ -2801,5 +2814,9 @@
   <script defer src="js/zoom-controls.js"></script>
   <script defer src="webmeji-main/config.js"></script>
   <script defer src="webmeji-main/webmeji.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="js/motion-scroll.js?v=20261129-1"></script>
 </body>
 </html>
