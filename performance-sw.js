@@ -1,5 +1,5 @@
-const STATIC_CACHE = "portfolio-static-v53";
-const RUNTIME_CACHE = "portfolio-runtime-v53";
+const STATIC_CACHE = "portfolio-static-v54";
+const RUNTIME_CACHE = "portfolio-runtime-v54";
 const IMAGE_CACHE = "portfolio-images-v1";
 const CORE_ASSETS = [
   "/",
@@ -11,6 +11,7 @@ const CORE_ASSETS = [
   "/css/theme-palettes.css?v=20261119-1",
   "/css/editorial-archive.css?v=20261124-2",
   "/css/motion-scroll.css?v=20261129-1",
+  "/css/lemon-bread-case.css?v=20261202-1",
   "/js/theme-controls.js?v=20260319-1",
   "/js/language-controls.js?v=20261125-1",
   "/js/logbook-data.js?v=20261125-1",

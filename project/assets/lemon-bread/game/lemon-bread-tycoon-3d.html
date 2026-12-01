@@ -1,0 +1,3191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lemon Bread Tycoon 3D — Tahu Bulat Portrait Edition</title>
+
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --lemon: #FEDA50;
+      --lemon-deep: #E0B72E;
+      --lemon-soft: #FFF1B8;
+      --cream: #FEF7E8;
+      --cream-line: #F0E2B8;
+      --brown: #4A2C1D;
+      --wood: #7B472C;
+      --ice: #7FCBEE;
+      --ice-soft: #D6EEFA;
+      --penguin: #858496;
+      --blush: #F9B8C4;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Nunito', sans-serif;
+      color: var(--brown);
+      background: radial-gradient(circle at 50% 35%, #3A2A20 0%, #1C1410 70%, #110C09 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Smartphone Portrait Frame */
+    #phone-frame {
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      max-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: #E8F4FA;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 0 3px #4A2C1D, 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (min-width: 460px) {
+      #phone-frame {
+        height: min(100dvh, 880px);
+        border-radius: 26px;
+        border: 4px solid #4A2C1D;
+      }
+    }
+
+    /* 1. Top News Ticker Bar ("LEMON TV") */
+    #news-ticker {
+      height: 30px;
+      background: #FFFDF7;
+      border-bottom: 2.5px solid #4A2C1D;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .tv-badge {
+      background: linear-gradient(180deg, #FFE474 0%, #FEDA50 100%);
+      color: #4A2C1D;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 0 9px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      border-right: 2.5px solid #4A2C1D;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: 0.2px;
+    }
+
+    .marquee-track {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .marquee-content {
+      display: inline-block;
+      white-space: nowrap;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #4A2C1D;
+      padding-left: 100%;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* 2. Top Half (~46% height) — Direct FRONT VIEW 3D Stage */
+    #stage-wrapper {
+      position: relative;
+      width: 100%;
+      height: 46%;
+      min-height: 250px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-bottom: 3px solid #4A2C1D;
+      background: #B8D8EA;
+    }
+
+    #canvas-container {
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    #canvas-container canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Tahu Bulat Style Overlay HUD */
+    .hud-pill-dark {
+      background: rgba(74, 44, 29, 0.9);
+      color: #FEF7E8;
+      border: 2px solid #2A160C;
+      border-radius: 10px;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(4px);
+    }
+
+    /* White Spiral / Hole-Punched Notepad Card (Top-Right) */
+    .notepad-card {
+      background: #FFFFFF;
+      border: 2.5px solid #4A2C1D;
+      border-radius: 10px;
+      box-shadow: 0 3px 0 rgba(74, 44, 29, 0.35);
+      position: relative;
+      padding: 5px 8px 5px 20px;
+      min-width: 138px;
+    }
+
+    .notepad-holes {
+      position: absolute;
+      left: 5px;
+      top: 5px;
+      bottom: 5px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .notepad-hole {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #E8F4FA;
+      border: 1.5px solid #4A2C1D;
+    }
+
+    .notepad-row {
+      border-bottom: 1px solid #E8DFCE;
+      padding: 1.5px 0;
+    }
+
+    .notepad-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Mini Floating Action Pills on 3D Stage */
+    .stage-mini-btn {
+      background: rgba(254, 247, 232, 0.95);
+      color: #4A2C1D;
+      border: 2px solid #4A2C1D;
+      border-radius: 10px;
+      box-shadow: 0 2.5px 0 #4A2C1D;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 4px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+      cursor: pointer;
+    }
+
+    .stage-mini-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 0.5px 0 #4A2C1D;
+    }
+
+    .stage-mini-btn.active {
+      background: #FEDA50;
+    }
+
+    /* 3. Bottom Half (~54% height) — Tahu Bulat Style Upgrade Drawer */
+    #drawer-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #F5E6C8;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    /* 5-Tab Bar */
+    #tab-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: #4A2C1D;
+      gap: 2px;
+      border-bottom: 2.5px solid #4A2C1D;
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      background: #FEF7E8;
+      color: #7B472C;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 10.5px;
+      padding: 6px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.15;
+      position: relative;
+      transition: background 0.12s ease, color 0.12s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .tab-btn.active {
+      background: #FEDA50;
+      color: #4A2C1D;
+    }
+
+    /* Tahu Bulat Comic-Bordered Upgrade Card */
+    .tb-card {
+      background: linear-gradient(180deg, #FFF8E8 0%, #FDE7B6 100%);
+      border: 2.5px solid #4A2C1D;
+      border-radius: 12px;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), 0 3px 0 rgba(74, 44, 29, 0.25);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tb-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 2px solid #4A2C1D;
+      box-shadow: inset 0 -2px 0 rgba(74, 44, 29, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    /* Vibrant Glossy Green "Tingkatkan" Button */
+    .tb-btn-green {
+      background: linear-gradient(180deg, #49C814 0%, #38B000 50%, #2B9348 100%);
+      color: #FFFFFF;
+      border: 2px solid #4A2C1D;
+      border-radius: 9px;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 2.5px 0 #4A2C1D;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 10px;
+      text-shadow: 0 1px 0 #1B5E20;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+      cursor: pointer;
+      white-space: nowrap;
+      width: 100%;
+    }
+
+    .tb-btn-green:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 0.5px 0 #4A2C1D;
+    }
+
+    .tb-btn-green:disabled {
+      background: linear-gradient(180deg, #B9B2A8 0%, #9A938A 100%);
+      color: #EEEAE4;
+      text-shadow: none;
+      box-shadow: 0 1.5px 0 #4A2C1D;
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    .tb-btn-rebirth {
+      background: linear-gradient(135deg, #FF8FB1 0%, #FEDA50 50%, #7FCBEE 100%);
+      color: #4A2C1D;
+      border: 2.5px solid #4A2C1D;
+      border-radius: 12px;
+      box-shadow: 0 3.5px 0 #4A2C1D;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      transition: transform 0.08s ease;
+      cursor: pointer;
+    }
+
+    .tb-btn-rebirth:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #4A2C1D;
+    }
+
+    .tb-btn-rebirth:disabled {
+      opacity: 0.5;
+      filter: grayscale(0.55);
+      cursor: not-allowed;
+    }
+
+    /* Floating Popups inside 3D stage */
+    .floating-popup {
+      position: absolute;
+      pointer-events: none;
+      z-index: 35;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      text-shadow: 0 2px 0 #4A2C1D, 0 -1px 0 #4A2C1D, 1px 0 0 #4A2C1D, -1px 0 0 #4A2C1D;
+      animation: floatUpFade 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      white-space: nowrap;
+    }
+
+    @keyframes floatUpFade {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+      22% { opacity: 1; transform: translate(-50%, -18px) scale(1.12); }
+      100% { opacity: 0; transform: translate(-50%, -68px) scale(0.95); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+
+    .pulse-dot {
+      animation: pulseDot 1.2s infinite;
+    }
+
+    /* Left-Side Vertical World Selector Rail */
+    #world-rail {
+      position: absolute;
+      left: 8px;
+      top: 52%;
+      transform: translateY(-50%);
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: rgba(74, 44, 29, 0.88);
+      border: 2px solid #2A160C;
+      border-radius: 12px;
+      padding: 4px;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(4px);
+    }
+
+    .world-rail-head {
+      background: linear-gradient(180deg, #FFE474 0%, #FEDA50 100%);
+      color: #4A2C1D;
+      border: 1.5px solid #4A2C1D;
+      border-radius: 8px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 9.5px;
+      padding: 3px 4px;
+      text-align: center;
+      cursor: pointer;
+      line-height: 1.1;
+      transition: transform 0.08s ease;
+    }
+
+    .world-rail-head:active {
+      transform: scale(0.95);
+    }
+
+    .world-badge-btn {
+      width: 38px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1.5px solid #4A2C1D;
+      background: #FEF7E8;
+      color: #4A2C1D;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 10.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .world-badge-btn:active {
+      transform: scale(0.94);
+    }
+
+    .world-badge-btn.active {
+      background: #FEDA50;
+      color: #4A2C1D;
+      box-shadow: 0 0 0 1.5px #FFF1B8;
+    }
+
+    .world-badge-btn.locked {
+      background: #6B574B;
+      color: #D8CEC6;
+      opacity: 0.78;
+    }
+
+    .world-badge-btn.ready-unlock {
+      background: linear-gradient(180deg, #49C814 0%, #2B9348 100%);
+      color: #FFFFFF;
+      border-color: #FEF7E8;
+      animation: pulseDot 1.1s infinite;
+    }
+
+    .rival-teaser-box {
+      border: 2px dashed #7B472C;
+      background: rgba(254, 247, 232, 0.75);
+      border-radius: 10px;
+      padding: 6px 8px;
+    }
+
+    /* Custom Scrollbar */
+    .tb-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .tb-scroll::-webkit-scrollbar-track {
+      background: rgba(74, 44, 29, 0.08);
+    }
+    .tb-scroll::-webkit-scrollbar-thumb {
+      background: #B9976B;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SMARTPHONE PORTRAIT CONTAINER -->
+  <div id="phone-frame">
+
+    <!-- 1. TOP NEWS TICKER BAR ("LEMON TV") -->
+    <div id="news-ticker">
+      <div class="tv-badge">🍋 LEMON TV</div>
+      <div class="marquee-track">
+        <div id="marquee-text" class="marquee-content">
+          Lemon Bread dipanggang dadakan! Hangat &amp; segar untuk komuter Gading Serpong! &nbsp;•&nbsp; Pengunjung antre demi Lemon Sunrise &amp; Quick Bread! &nbsp;•&nbsp; Ketuk layar 3D untuk memanggil pembeli &amp; panggang lebih cepat! &nbsp;•&nbsp;
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. TOP HALF (~46%): DIRECT FRONT VIEW 3D STAGE -->
+    <section id="stage-wrapper">
+      <!-- Three.js Canvas -->
+      <div id="canvas-container" title="Ketuk layar untuk panggang & panggil pelanggan!"></div>
+
+      <!-- Floating Click Popups Layer -->
+      <div id="popups-layer" class="absolute inset-0 pointer-events-none overflow-hidden z-30"></div>
+
+      <!-- TOP-LEFT HUD PILLS -->
+      <div class="absolute top-2 left-2 z-20 flex flex-col gap-1.5 pointer-events-none">
+        <div class="flex items-center gap-1.5">
+          <!-- Mini Logo Badge -->
+          <div class="w-8 h-8 rounded-lg border-2 border-[#4A2C1D] bg-[#FFF1B8] overflow-hidden flex items-center justify-center shrink-0 shadow">
+            <img id="hud-logo-img" alt="Logo" class="w-full h-full object-contain" />
+          </div>
+          <!-- Money Pill -->
+          <div class="hud-pill-dark px-2.5 py-1 flex items-center gap-1.5">
+            <span class="text-sm leading-none">🪙</span>
+            <span id="hud-money" class="font-display font-bold text-sm leading-none tracking-wide text-[#FEDA50]">Rp 0</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <!-- Customer Pill -->
+          <div class="hud-pill-dark px-2.5 py-1 flex items-center gap-1.5">
+            <span class="text-xs leading-none">👥</span>
+            <span id="hud-customers" class="font-display font-bold text-xs leading-none text-[#7FCBEE]">0</span>
+          </div>
+          <!-- Rebirth Multiplier Pill -->
+          <div id="hud-rebirth-pill" class="hud-pill-dark px-2 py-1 flex items-center gap-1">
+            <span class="text-[11px] leading-none">✨</span>
+            <span id="hud-rebirth-mult" class="font-display font-bold text-xs leading-none text-[#FEDA50]">x1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOP-RIGHT SPIRAL NOTEPAD CARD (Tahu Bulat Stats Card) -->
+      <div class="notepad-card absolute top-2 right-2 z-20 pointer-events-none">
+        <div class="notepad-holes">
+          <div class="notepad-hole"></div>
+          <div class="notepad-hole"></div>
+          <div class="notepad-hole"></div>
+          <div class="notepad-hole"></div>
+        </div>
+        <div class="notepad-row flex items-center justify-between gap-2 text-[10px] font-extrabold text-[#7B472C]">
+          <span>Roti/menit:</span>
+          <span id="note-roti-min" class="font-display text-xs text-[#4A2C1D]">0</span>
+        </div>
+        <div class="notepad-row flex items-center justify-between gap-2 text-[10px] font-extrabold text-[#7B472C]">
+          <span>Harga 1 roti:</span>
+          <span id="note-roti-price" class="font-display text-xs text-[#2E7D32]">Rp 500</span>
+        </div>
+        <div class="notepad-row flex items-center justify-between gap-2 text-[10px] font-extrabold text-[#7B472C]">
+          <span>Pendapatan/dtk:</span>
+          <span id="note-income-sec" class="font-display text-xs text-[#4A2C1D]">Rp 0</span>
+        </div>
+      </div>
+
+      <!-- BOTTOM-LEFT MINI STAGE CONTROLS (Logo, Lighting, Sound) -->
+      <div class="absolute bottom-2 left-2 z-20 flex items-center gap-1.5">
+        <button id="btn-upload-logo" class="stage-mini-btn" title="Unggah Logo Kustom ke Papan Nama 3D">
+          <span>🖼️</span><span>Logo</span>
+        </button>
+        <button id="btn-time-mode" class="stage-mini-btn" title="Ganti Pencahayaan: Siang / Sore / Malam">
+          <span id="time-icon">☀️</span><span id="time-label">Siang</span>
+        </button>
+        <button id="btn-sound" class="stage-mini-btn px-2" title="Suara Hidup / Mati">🔊</button>
+      </div>
+
+      <!-- BOTTOM-RIGHT MINI STAGE CONTROLS (Interior Zoom + Settings) -->
+      <div class="absolute bottom-2 right-2 z-20 flex items-center gap-1.5">
+        <button id="btn-cam-view" class="stage-mini-btn" title="Zoom ke Interior / Kembali ke Tampak Depan">
+          <span id="cam-icon">🔍</span><span id="cam-label">Interior</span>
+        </button>
+        <button id="btn-settings" class="stage-mini-btn px-2" title="Pengaturan & Reset">⚙️</button>
+      </div>
+
+      <!-- Subtle Tap Hint -->
+      <div id="tap-hint" class="absolute bottom-11 left-1/2 -translate-x-1/2 z-20 pointer-events-none px-2.5 py-0.5 rounded-full bg-[#4A2C1D]/80 text-[#FEF7E8] text-[10px] font-bold shadow">
+        👆 Ketuk layar untuk panggang &amp; panggil pembeli!
+      </div>
+
+      <!-- LEFT-SIDE VERTICAL WORLD SELECTOR RAIL -->
+      <div id="world-rail" aria-label="Pemilih World">
+        <button id="btn-open-world-map" class="world-rail-head" title="Buka Peta World">
+          🗺️<br />World
+        </button>
+        <div id="world-rail-badges" class="flex flex-col gap-1"></div>
+        <button id="btn-world-ready-pill" class="hidden mt-0.5 px-1 py-0.5 rounded-md bg-[#38B000] border border-[#FEF7E8] text-white font-display font-bold text-[8.5px] leading-tight pulse-dot cursor-pointer">
+          BUKA!
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. BOTTOM HALF (~54%): TAHU BULAT STYLE UPGRADE DRAWER -->
+    <section id="drawer-wrapper">
+      <!-- 5-Tab Navigation Bar -->
+      <nav id="tab-bar">
+        <button data-tab="upgrade" class="tab-btn active">
+          <span class="text-sm">📈</span><span>Bisnis</span>
+        </button>
+        <button data-tab="equipment" class="tab-btn">
+          <span class="text-sm">🍳</span><span>Alat</span>
+        </button>
+        <button data-tab="research" class="tab-btn">
+          <span class="text-sm">🧪</span><span>Riset</span>
+          <span id="dot-research" class="hidden absolute top-1 right-1.5 w-2.5 h-2.5 rounded-full bg-[#7FCBEE] border border-[#4A2C1D] pulse-dot"></span>
+        </button>
+        <button data-tab="place" class="tab-btn">
+          <span class="text-sm">🏪</span><span>Tempat</span>
+        </button>
+        <button data-tab="rebirth" class="tab-btn">
+          <span class="text-sm">♻️</span><span>Rebirth</span>
+          <span id="dot-rebirth" class="hidden absolute top-1 right-1.5 w-2.5 h-2.5 rounded-full bg-[#FF5A79] border border-[#4A2C1D] pulse-dot"></span>
+        </button>
+      </nav>
+
+      <!-- Compact Stage & Bonus Summary Strip -->
+      <div class="px-2.5 py-1 bg-[#FFF1B8] border-b-2 border-[#4A2C1D]/20 flex items-center justify-between text-[10.5px] font-extrabold text-[#4A2C1D] shrink-0">
+        <span id="strip-place-name" class="truncate max-w-[195px]">W1 • Lv.1 Meja Home-Made</span>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-[#2E7D32]">💰+<span id="strip-inc-pct">0</span>%</span>
+          <span class="text-[#1E6A8E]">👥+<span id="strip-cust-pct">0</span>%</span>
+        </div>
+      </div>
+
+      <!-- Scrollable List Container -->
+      <div id="tab-content" class="flex-1 overflow-y-auto tb-scroll p-2 space-y-2"></div>
+    </section>
+
+    <!-- Hidden File Input for Custom Logo -->
+    <input type="file" id="logo-file-input" accept="image/png,image/jpeg,image/svg+xml,image/webp" class="hidden" />
+
+    <!-- Toast Notification inside Phone Frame -->
+    <div id="toast-box" class="absolute top-10 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 -translate-y-2 w-[90%] text-center">
+      <div id="toast-msg" class="inline-block px-3.5 py-1.5 rounded-xl bg-[#4A2C1D] text-[#FEF7E8] font-display font-bold text-xs border-2 border-[#FEDA50] shadow-lg">
+        Notifikasi
+      </div>
+    </div>
+
+    <!-- Custom Modal (Settings / Rebirth Confirmation) -->
+    <div id="custom-modal" class="absolute inset-0 z-50 hidden items-center justify-center bg-[#4A2C1D]/60 backdrop-blur-sm p-4">
+      <div class="w-full max-w-[350px] bg-[#FEF7E8] border-[3px] border-[#4A2C1D] rounded-2xl p-4 shadow-2xl space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 id="modal-title" class="font-display font-bold text-base text-[#4A2C1D]">Konfirmasi</h2>
+          <button id="modal-close" class="w-7 h-7 rounded-full bg-[#F0E2B8] border-2 border-[#4A2C1D] font-bold text-xs text-[#4A2C1D]">✕</button>
+        </div>
+        <div id="modal-body" class="text-xs text-[#4A2C1D] font-bold leading-relaxed"></div>
+        <div id="modal-actions" class="flex items-center justify-end gap-2 pt-1"></div>
+      </div>
+    </div>
+
+    <!-- WORLD MAP MODAL (Inside Portrait Phone Frame) -->
+    <div id="world-modal" class="absolute inset-0 z-50 hidden items-center justify-center bg-[#4A2C1D]/65 backdrop-blur-sm p-3">
+      <div class="w-full max-w-[390px] max-h-[86%] flex flex-col bg-[#FEF7E8] border-[3px] border-[#4A2C1D] rounded-2xl shadow-2xl overflow-hidden">
+        <div class="px-3.5 py-2.5 bg-[#FEDA50] border-b-[2.5px] border-[#4A2C1D] flex items-center justify-between shrink-0">
+          <div>
+            <h2 class="font-display font-bold text-base text-[#4A2C1D] leading-tight">🗺️ Peta World Lemon Bread</h2>
+            <p class="text-[10.5px] font-extrabold text-[#7B472C]">Selesaikan target tiap World untuk membuka lokasi baru!</p>
+          </div>
+          <button id="world-modal-close" class="w-7 h-7 rounded-full bg-[#FEF7E8] border-2 border-[#4A2C1D] font-bold text-xs text-[#4A2C1D] shrink-0">✕</button>
+        </div>
+        <div id="world-modal-list" class="flex-1 overflow-y-auto tb-scroll p-2.5 space-y-2.5 bg-[#F5E6C8]"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* ============================================================================
+       LEMON BREAD TYCOON 3D — TAHU BULAT PORTRAIT EDITION (CLEAN COMPLETE BUILD)
+       ============================================================================ */
+
+    // ---------- 1. AUDIO SYNTHESIZER (Web Audio API) ----------
+    class SoundFX {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      }
+      tone(freq, dur, type = 'sine', vol = 0.1, slide = null) {
+        if (this.muted) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (slide) osc.frequency.exponentialRampToValueAtTime(slide, now + dur);
+          gain.gain.setValueAtTime(vol, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur);
+        } catch (e) {}
+      }
+      pop() { this.tone(480, 0.10, 'triangle', 0.12, 790); }
+      cash() {
+        this.tone(920, 0.07, 'sine', 0.08);
+        setTimeout(() => this.tone(1380, 0.12, 'sine', 0.08), 55);
+      }
+      upgrade() {
+        this.tone(523.25, 0.1, 'triangle', 0.11);
+        setTimeout(() => this.tone(659.25, 0.1, 'triangle', 0.11), 65);
+        setTimeout(() => this.tone(783.99, 0.18, 'triangle', 0.13), 130);
+      }
+      researchDone() {
+        [587.33, 739.99, 880, 1174.66].forEach((f, i) => setTimeout(() => this.tone(f, 0.16, 'sine', 0.11), i * 70));
+      }
+      placeUpgrade() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => this.tone(f, 0.2, 'triangle', 0.13), i * 85));
+      }
+      rebirth() {
+        [440, 554.37, 659.25, 880, 1108.73, 1318.5].forEach((f, i) => setTimeout(() => this.tone(f, 0.24, 'sine', 0.12), i * 75));
+      }
+    }
+    const sfx = new SoundFX();
+
+    // ---------- 2. GAME CATALOGS ----------
+    const SAVE_KEY = 'lemon_bread_tycoon_portrait_v2';
+    const LOGO_KEY = 'lemon_bread_tycoon_3d_logo_v1';
+    const TIME_MODES = ['day', 'sunset', 'night'];
+
+    const WORLDS = [
+      {
+        id: 0,
+        code: 'W1',
+        name: 'Jalanan Komplek Rumah',
+        shortName: 'Komplek',
+        icon: '🏡',
+        incomeMult: 1.0,
+        customerMult: 1.0,
+        desc: 'Jalanan komplek perumahan yang hangat dengan rumah klaster, pos satpam, & pohon teduh.',
+        reqPlaceLevel: 1,
+        reqCustomers: 150,
+        reqTotalLevels: 8,
+        competitorName: 'Rival Komplek',
+        ticker: '🏡 WORLD 1: Jalanan Komplek Rumah! Warga klaster antre beli roti hangat pagi & sore! • ⚔️ Rumor: Rival Komplek mulai melirik lapakmu (Tahap Pengembangan)... • Ketuk layar 3D untuk panggang & panggil pembeli!'
+      },
+      {
+        id: 1,
+        code: 'W2',
+        name: 'Pasar Ramai',
+        shortName: 'Pasar',
+        icon: '🎪',
+        incomeMult: 1.5,
+        customerMult: 1.3,
+        desc: 'Jalanan pasar tradisional penuh tenda warna-warni, peti buah, & lampu pasar yang meriah.',
+        reqPlaceLevel: 2,
+        reqCustomers: 800,
+        reqTotalLevels: 18,
+        competitorName: 'Rival Pasar',
+        ticker: '🎪 WORLD 2: Pasar Ramai! Pengunjung pasar menyerbu Lemon Sunrise & Quick Bread! • ⚔️ Rumor: Rival Pasar siap menantang omzetmu (Tahap Pengembangan)... • Penghasilan x1,5 & Customer x1,3!'
+      },
+      {
+        id: 2,
+        code: 'W3',
+        name: 'Blok M',
+        shortName: 'Blok M',
+        icon: '🚇',
+        incomeMult: 2.5,
+        customerMult: 1.8,
+        desc: 'Distrik kuliner hits Blok M Jakarta dengan jalur layang MRT, ruko lampion, & lampu neon hangat.',
+        reqPlaceLevel: 3,
+        reqCustomers: 3000,
+        reqTotalLevels: 30,
+        competitorName: 'Rival Blok M',
+        ticker: '🚇 WORLD 3: Blok M! Anak nongkrong & komuter MRT antre panjang di depan toko! • ⚔️ Rumor: Rival Blok M menyiapkan menu tandingan (Tahap Pengembangan)... • Penghasilan x2,5 & Customer x1,8!'
+      },
+      {
+        id: 3,
+        code: 'W4',
+        name: 'Antara Gedung (CBD)',
+        shortName: 'CBD',
+        icon: '🏙️',
+        incomeMult: 4.0,
+        customerMult: 2.5,
+        desc: 'Kawasan perkantoran Sudirman–SCBD dikelilingi gedung pencakar langit kaca & plaza granit modern.',
+        reqPlaceLevel: 4,
+        reqCustomers: 10000,
+        reqTotalLevels: 45,
+        competitorName: 'Boss Perkantoran',
+        ticker: '🏙️ WORLD 4: Antara Gedung (CBD)! Pekerja kantoran borong paket Bread + Drink Bundle! • ⚔️ Rumor: Boss Perkantoran menunggu tantanganmu (Tahap Pengembangan)... • Penghasilan x4,0 & Customer x2,5!'
+      }
+    ];
+
+    const PLACES = [
+      { id: 0, name: 'Meja Home-Made Bread', shortName: 'Lv.1 Meja Home-Made', desc: 'Meja kayu lipat, payung kuning, keranjang roti rumahan & spanduk depan.', baseIncome: 600, baseCustomer: 0.9, basePrice: 500, costMoney: 0, costCustomers: 0, icon: '🧺' },
+      { id: 1, name: 'Stand Kios 2×2m', shortName: 'Lv.2 Stand Kios 2×2m', desc: 'Kios outdoor Cream Ivory & Lemon Yellow, kanopi, etalase kaca, & pickup Ice Blue.', baseIncome: 3400, baseCustomer: 2.6, basePrice: 1500, costMoney: 25000, costCustomers: 40, icon: '🏪' },
+      { id: 2, name: 'Ruko Toko', shortName: 'Lv.3 Ruko Toko', desc: 'Ruko modern berfasad kaca lebar, fasia menyala, awning garis, & etalase ganda.', baseIncome: 18500, baseCustomer: 7.0, basePrice: 4500, costMoney: 195000, costCustomers: 210, icon: '🏬' },
+      { id: 3, name: 'Bakery & Beverage Hub', shortName: 'Lv.4 Bakery & Bev Hub', desc: 'Gerai luas dengan jendela bar minuman dingin khusus & showcase pastry premium.', baseIncome: 95000, baseCustomer: 19.5, basePrice: 12000, costMoney: 1350000, costCustomers: 980, icon: '☕' },
+      { id: 4, name: 'Flagship Plaza', shortName: 'Lv.5 Flagship Plaza', desc: 'Gedung 2 lantai megah berkubah lemon emas, signage raksasa, & taman hijau.', baseIncome: 480000, baseCustomer: 52.0, basePrice: 32000, costMoney: 10500000, costCustomers: 4400, icon: '🏛️' }
+    ];
+
+    const UPGRADES = [
+      { id: 'resep', name: 'Butter & Tepung Premium', desc: '+20% Penghasilan stabil tiap level', type: 'income', bonusPct: 20, baseMoney: 3800, baseCustomers: 7, moneyMult: 1.56, custMult: 1.40, maxLevel: 10, icon: '🧈' },
+      { id: 'kemasan', name: 'Box & Stiker Brand', desc: '+20% Penghasilan stabil tiap level', type: 'income', bonusPct: 20, baseMoney: 10500, baseCustomers: 16, moneyMult: 1.60, custMult: 1.44, maxLevel: 10, icon: '🛍️' },
+      { id: 'barista', name: 'Pelatihan Baker & Barista', desc: '+20% Penghasilan stabil tiap level', type: 'income', bonusPct: 20, baseMoney: 28000, baseCustomers: 34, moneyMult: 1.64, custMult: 1.46, maxLevel: 10, icon: '👨‍🍳' },
+      { id: 'maskot', name: 'Maskot Pinguin & Dekor', desc: '+20% Jumlah Customer tiap level', type: 'customer', bonusPct: 20, baseMoney: 4400, baseCustomers: 9, moneyMult: 1.56, custMult: 1.40, maxLevel: 10, icon: '🐧' },
+      { id: 'promo', name: 'Promo Komuter Serpong', desc: '+20% Jumlah Customer tiap level', type: 'customer', bonusPct: 20, baseMoney: 13500, baseCustomers: 20, moneyMult: 1.60, custMult: 1.44, maxLevel: 10, icon: '📣' },
+      { id: 'qris', name: 'Kasir Kilat QRIS & Ojol', desc: '+20% Jumlah Customer tiap level', type: 'customer', bonusPct: 20, baseMoney: 34000, baseCustomers: 40, moneyMult: 1.64, custMult: 1.46, maxLevel: 10, icon: '📱' }
+    ];
+
+    const EQUIPMENT = [
+      { id: 'oven', name: 'Convection Oven 4-Tray', desc: '+25% Penghasilan • Muncul & berevolusi di 3D', incPct: 25, custPct: 0, tapPct: 0, baseMoney: 8000, baseCustomers: 12, moneyMult: 1.75, custMult: 1.50, maxLevel: 5, icon: '🔥' },
+      { id: 'mixer', name: 'Planetary Mixer 7L', desc: '+20% Tap & +15% Hasil • Berputar di 3D', incPct: 15, custPct: 0, tapPct: 20, baseMoney: 12500, baseCustomers: 18, moneyMult: 1.75, custMult: 1.50, maxLevel: 5, icon: '🥣' },
+      { id: 'etalase', name: 'Etalase Kaca LED', desc: '+20% Customer • Showcase bertingkat 3D', incPct: 0, custPct: 20, tapPct: 0, baseMoney: 17000, baseCustomers: 24, moneyMult: 1.78, custMult: 1.52, maxLevel: 5, icon: '🥐' },
+      { id: 'chiller', name: 'Undercounter Chiller 46L', desc: '+20% Penghasilan • Pendingin minuman 3D', incPct: 20, custPct: 0, tapPct: 0, baseMoney: 25000, baseCustomers: 32, moneyMult: 1.80, custMult: 1.54, maxLevel: 5, icon: '❄️' },
+      { id: 'beverage', name: 'Beverage & Ice Station', desc: '+25% Customer • Bar minuman Ice Blue 3D', incPct: 0, custPct: 25, tapPct: 0, baseMoney: 40000, baseCustomers: 48, moneyMult: 1.82, custMult: 1.55, maxLevel: 5, icon: '🧊' },
+      { id: 'rack', name: 'Wall Cooling Rack 4-Tier', desc: '+15% Hasil & +10% Plg • Rak roti dinding 3D', incPct: 15, custPct: 10, tapPct: 0, baseMoney: 65000, baseCustomers: 72, moneyMult: 1.85, custMult: 1.58, maxLevel: 5, icon: '🥖' },
+      { id: 'sealer', name: 'Cup Sealer Delivery', desc: '+30% Penghasilan • Mesin segel di meja 3D', incPct: 30, custPct: 0, tapPct: 0, baseMoney: 110000, baseCustomers: 115, moneyMult: 1.90, custMult: 1.60, maxLevel: 5, icon: '🛵' }
+    ];
+
+    const RECIPES = [
+      { id: 'quick_bread', name: 'Quick Bread Original', desc: '+15% Harga 1 roti & Hasil • Isi rak roti 3D', incPct: 15, custPct: 0, costMoney: 5500, costCustomers: 9, durationSec: 3, color: 0xD98A3C, kind: 'pastry', icon: '🍞' },
+      { id: 'road_snacks', name: 'Road Snacks Pastry', desc: '+20% Harga 1 roti & Hasil • Croissant 3D', incPct: 20, custPct: 0, costMoney: 13000, costCustomers: 18, durationSec: 4, color: 0xC67D3B, kind: 'pastry', icon: '🥨' },
+      { id: 'lemon_sunrise', name: 'Lemon Sunrise', desc: '+20% Customer • Minuman segar di pickup 3D', incPct: 0, custPct: 20, costMoney: 26000, costCustomers: 32, durationSec: 4.5, color: 0xFEDA50, kind: 'drink', icon: '🍋' },
+      { id: 'honey_lemon', name: 'Honey Lemon Tea', desc: '+20% Customer • Minuman madu di pickup 3D', incPct: 0, custPct: 20, costMoney: 50000, costCustomers: 55, durationSec: 5, color: 0xE5A93B, kind: 'drink', icon: '🍯' },
+      { id: 'cloud_matcha', name: 'Cloud Matcha', desc: '+25% Harga 1 roti & Hasil • Matcha 3D', incPct: 25, custPct: 0, costMoney: 92000, costCustomers: 90, durationSec: 5.5, color: 0x7EC87A, kind: 'drink', icon: '🍵' },
+      { id: 'brown_sugar', name: 'Brown Sugar Latte', desc: '+25% Hasil & +15% Plg • Latte di pickup 3D', incPct: 25, custPct: 15, costMoney: 170000, costCustomers: 155, durationSec: 6, color: 0x8D5B3E, kind: 'drink', icon: '🧋' },
+      { id: 'bundle_combo', name: 'Bread + Drink Bundle', desc: '+35% Harga 1 roti & Hasil • Paket box 3D', incPct: 35, custPct: 0, costMoney: 330000, costCustomers: 270, durationSec: 7, color: 0xF9B8C4, kind: 'pastry', icon: '🎁' },
+      { id: 'seasonal_lemon', name: 'Seasonal Lemon Special', desc: '+40% Hasil & +25% Plg • Kue signature 3D', incPct: 40, custPct: 25, costMoney: 660000, costCustomers: 500, durationSec: 8, color: 0xFFE66D, kind: 'pastry', icon: '🎂' }
+    ];
+
+    const defaultState = () => ({
+      money: 0,
+      customers: 0,
+      placeLevel: 0,
+      rebirths: 0,
+      upgrades: { resep: 0, kemasan: 0, barista: 0, maskot: 0, promo: 0, qris: 0 },
+      equipment: { oven: 0, mixer: 0, etalase: 0, chiller: 0, beverage: 0, rack: 0, sealer: 0 },
+      unlockedRecipes: [],
+      activeResearch: null,
+      timeMode: 'day',
+      cameraMode: 'front',
+      activeTab: 'upgrade',
+      tapCount: 0,
+      activeWorld: 0,
+      unlockedWorlds: [0],
+      completedWorlds: []
+    });
+
+    let state = defaultState();
+
+    // ---------- 3. ECONOMY CALCULATIONS ----------
+    function getCurrentWorld() { return WORLDS[state.activeWorld] || WORLDS[0]; }
+    function getRebirthMult(r = state.rebirths) { return Math.pow(2, r); }
+    function getBizLevels() { return Object.values(state.upgrades).reduce((a, b) => a + b, 0); }
+    function getEqLevels() { return Object.values(state.equipment).reduce((a, b) => a + b, 0); }
+    function getRecipeCount() { return state.unlockedRecipes.length; }
+    function getTotalLevel() { return getBizLevels() + getEqLevels() + getRecipeCount(); }
+    function getRebirthTarget() { return 15 + state.rebirths * 12; }
+
+    function getIncBonusPct() {
+      let pct = 0;
+      UPGRADES.forEach(u => { if (u.type === 'income') pct += (state.upgrades[u.id] || 0) * u.bonusPct; });
+      EQUIPMENT.forEach(e => { pct += (state.equipment[e.id] || 0) * e.incPct; });
+      state.unlockedRecipes.forEach(id => { const r = RECIPES.find(x => x.id === id); if (r) pct += r.incPct; });
+      return pct;
+    }
+
+    function getCustBonusPct() {
+      let pct = 0;
+      UPGRADES.forEach(u => { if (u.type === 'customer') pct += (state.upgrades[u.id] || 0) * u.bonusPct; });
+      EQUIPMENT.forEach(e => { pct += (state.equipment[e.id] || 0) * e.custPct; });
+      state.unlockedRecipes.forEach(id => { const r = RECIPES.find(x => x.id === id); if (r) pct += r.custPct; });
+      return pct;
+    }
+
+    function getTapBonusPct() {
+      let pct = 0;
+      EQUIPMENT.forEach(e => { pct += (state.equipment[e.id] || 0) * e.tapPct; });
+      return pct;
+    }
+
+    function getIncomePerSec() {
+      const place = PLACES[state.placeLevel];
+      const w = getCurrentWorld();
+      return place.baseIncome * (1 + getIncBonusPct() / 100) * getRebirthMult() * w.incomeMult;
+    }
+
+    function getCustomerPerSec() {
+      const place = PLACES[state.placeLevel];
+      const w = getCurrentWorld();
+      return place.baseCustomer * (1 + getCustBonusPct() / 100) * getRebirthMult() * w.customerMult;
+    }
+
+    function getBreadPerMin() { return getCustomerPerSec() * 60; }
+
+    function getPricePerBread() {
+      const place = PLACES[state.placeLevel];
+      const w = getCurrentWorld();
+      return place.basePrice * (1 + getIncBonusPct() / 100) * getRebirthMult() * w.incomeMult;
+    }
+
+    function isWorldRequirementsMet(worldId) {
+      const w = WORLDS[worldId];
+      if (!w) return false;
+      return (
+        state.placeLevel >= w.reqPlaceLevel &&
+        state.customers >= w.reqCustomers &&
+        getTotalLevel() >= w.reqTotalLevels
+      );
+    }
+
+    function getNextUnlockableWorldId() {
+      for (let i = 0; i < WORLDS.length - 1; i++) {
+        const nextId = i + 1;
+        if (state.unlockedWorlds.includes(i) && !state.unlockedWorlds.includes(nextId) && isWorldRequirementsMet(i)) {
+          return nextId;
+        }
+      }
+      return null;
+    }
+
+    function getTapRewards() {
+      const tapMult = 1 + getTapBonusPct() / 100;
+      const inc = Math.max(450 * getRebirthMult(), Math.round(getIncomePerSec() * 0.45 * tapMult));
+      const cust = Math.max(1 * getRebirthMult(), +(getCustomerPerSec() * 0.55 * tapMult).toFixed(1));
+      return { inc, cust };
+    }
+
+    function getUpgradeCost(u) {
+      const lvl = state.upgrades[u.id] || 0;
+      return {
+        money: Math.round(u.baseMoney * Math.pow(u.moneyMult, lvl)),
+        customers: Math.round(u.baseCustomers * Math.pow(u.custMult, lvl))
+      };
+    }
+
+    function getEquipmentCost(e) {
+      const lvl = state.equipment[e.id] || 0;
+      return {
+        money: Math.round(e.baseMoney * Math.pow(e.moneyMult, lvl)),
+        customers: Math.round(e.baseCustomers * Math.pow(e.custMult, lvl))
+      };
+    }
+
+    function getEqTier(lvl) {
+      if (lvl <= 0) return 0;
+      if (lvl === 1) return 1;
+      if (lvl <= 3) return 2;
+      return 3;
+    }
+
+    function getEqTierLabel(lvl) {
+      const t = getEqTier(lvl);
+      if (t === 0) return 'Belum Dibeli';
+      if (t === 1) return 'Tier 1 • Dasar';
+      if (t === 2) return 'Tier 2 • Komersial';
+      return 'Tier 3 • Pro Emas';
+    }
+
+    // ---------- 4. FORMATTERS ----------
+    function fmtMoney(n) {
+      if (n < 1000) return 'Rp ' + Math.floor(n).toLocaleString('id-ID');
+      if (n < 1e6) return 'Rp ' + (n / 1e3).toFixed(1).replace('.', ',') + ' K';
+      if (n < 1e9) return 'Rp ' + (n / 1e6).toFixed(2).replace('.', ',') + ' M';
+      if (n < 1e12) return 'Rp ' + (n / 1e9).toFixed(2).replace('.', ',') + ' B';
+      return 'Rp ' + (n / 1e12).toFixed(2).replace('.', ',') + ' T';
+    }
+
+    function fmtNum(n) {
+      if (n < 1000) return Math.floor(n).toLocaleString('id-ID');
+      if (n < 1e6) return (n / 1e3).toFixed(1).replace('.', ',') + ' K';
+      if (n < 1e9) return (n / 1e6).toFixed(2).replace('.', ',') + ' M';
+      return (n / 1e9).toFixed(2).replace('.', ',') + ' B';
+    }
+
+    // ---------- 5. PROCEDURAL CANVAS TEXTURES ----------
+    function makePavingTex() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#D5CCB9';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let r = 0; r < 4; r++) {
+        for (let col = 0; col < 4; col++) {
+          const off = (r % 2) * 32;
+          const s = 210 + ((r * 7 + col * 11) % 14) - 7;
+          ctx.fillStyle = `rgb(${s},${s - 8},${s - 20})`;
+          ctx.fillRect((col * 64 + off) % 256 + 2, r * 64 + 2, 60, 60);
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(8, 2);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function makeWoodTex() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#7B472C';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 80; i++) {
+        const y = Math.random() * 256;
+        ctx.strokeStyle = i % 3 === 0 ? 'rgba(52,26,14,0.28)' : 'rgba(155,98,62,0.22)';
+        ctx.lineWidth = 1 + Math.random() * 2;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.bezierCurveTo(85, y + (Math.random() - 0.5) * 8, 170, y + (Math.random() - 0.5) * 8, 256, y);
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function makeSteelTex() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 256, 256);
+      g.addColorStop(0, '#CFD5DC'); g.addColorStop(0.5, '#E2E6EB'); g.addColorStop(1, '#BAC2CB');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 256, 256);
+      for (let y = 0; y < 256; y += 2) {
+        ctx.fillStyle = y % 4 === 0 ? 'rgba(255,255,255,0.12)' : 'rgba(70,80,95,0.08)';
+        ctx.fillRect(0, y, 256, 1);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function makeACPTex() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#F6EDDA';
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.strokeStyle = 'rgba(140,118,88,0.24)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(1, 1, 254, 126);
+      ctx.strokeRect(1, 129, 254, 126);
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function makeBreadTex() {
+      const c = document.createElement('canvas');
+      c.width = 128; c.height = 128;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(64, 52, 10, 64, 64, 64);
+      g.addColorStop(0, '#E8A44F'); g.addColorStop(0.65, '#C8792E'); g.addColorStop(1, '#944F1A');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 128, 128);
+      ctx.strokeStyle = '#F6D399';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 3; i++) {
+        ctx.beginPath();
+        ctx.moveTo(28 + i * 24, 34);
+        ctx.lineTo(44 + i * 24, 90);
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    // Dynamic 3D Menu Board Texture
+    const menuCanvas = document.createElement('canvas');
+    menuCanvas.width = 256; menuCanvas.height = 192;
+    const menuCtx = menuCanvas.getContext('2d');
+    const menuTexture = new THREE.CanvasTexture(menuCanvas);
+    menuTexture.encoding = THREE.sRGBEncoding;
+
+    function updateMenuBoardTexture() {
+      const ctx = menuCtx;
+      ctx.fillStyle = '#FEF7E8';
+      ctx.fillRect(0, 0, 256, 192);
+      ctx.strokeStyle = '#4A2C1D';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(4, 4, 248, 184);
+      ctx.fillStyle = '#FEDA50';
+      ctx.fillRect(10, 10, 236, 30);
+      ctx.fillStyle = '#4A2C1D';
+      ctx.font = '700 17px Fredoka, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('MENU LEMON BREAD', 128, 30);
+      ctx.textAlign = 'left';
+      ctx.font = '700 12px Nunito, sans-serif';
+      const unlocked = state.unlockedRecipes.map(id => RECIPES.find(r => r.id === id)).filter(Boolean);
+      if (unlocked.length === 0) {
+        ctx.fillStyle = '#7B472C';
+        ctx.fillText('• Roti Rumahan Hangat', 18, 66);
+        ctx.fillText('• Es Lemon Segar', 18, 88);
+        ctx.fillStyle = '#858496';
+        ctx.font = '700 11px Nunito, sans-serif';
+        ctx.fillText('(Buka menu di tab Riset!)', 18, 122);
+      } else {
+        unlocked.slice(0, 7).forEach((r, idx) => {
+          ctx.fillStyle = '#4A2C1D';
+          ctx.fillText(`${r.icon} ${r.name}`, 16, 60 + idx * 18);
+        });
+      }
+      menuTexture.needsUpdate = true;
+    }
+
+    // ---------- 6. CUSTOM LOGO MANAGER ----------
+    const logoCanvas = document.createElement('canvas');
+    logoCanvas.width = 512; logoCanvas.height = 256;
+    const logoCtx = logoCanvas.getContext('2d');
+    const logoTexture = new THREE.CanvasTexture(logoCanvas);
+    logoTexture.encoding = THREE.sRGBEncoding;
+
+    const sharedSignMat = new THREE.MeshStandardMaterial({
+      map: logoTexture,
+      roughness: 0.42,
+      metalness: 0.04,
+      emissive: new THREE.Color(0xFEF7E8),
+      emissiveMap: logoTexture,
+      emissiveIntensity: 0.06
+    });
+
+    function drawDefaultLogo() {
+      const ctx = logoCtx;
+      const w = 512, h = 256;
+      ctx.fillStyle = '#FEF7E8';
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#FEDA50';
+      ctx.lineWidth = 18;
+      ctx.strokeRect(9, 9, w - 18, h - 18);
+      ctx.strokeStyle = '#4A2C1D';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(20, 20, w - 40, h - 40);
+
+      const cx = 104, cy = 128;
+      ctx.fillStyle = '#FEDA50';
+      ctx.beginPath(); ctx.arc(cx, cy, 60, 0, Math.PI * 2); ctx.fill();
+      ctx.lineWidth = 6; ctx.strokeStyle = '#4A2C1D'; ctx.stroke();
+
+      ctx.fillStyle = '#858496';
+      ctx.beginPath(); ctx.arc(cx, cy + 6, 38, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#FEF7E8';
+      ctx.beginPath(); ctx.ellipse(cx, cy + 16, 25, 21, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#4A2C1D';
+      ctx.beginPath(); ctx.arc(cx - 12, cy + 2, 4.5, 0, Math.PI * 2); ctx.arc(cx + 12, cy + 2, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#F9B8C4';
+      ctx.beginPath(); ctx.arc(cx - 20, cy + 11, 5, 0, Math.PI * 2); ctx.arc(cx + 20, cy + 11, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#FEDA50';
+      ctx.beginPath(); ctx.moveTo(cx - 7, cy + 8); ctx.lineTo(cx + 7, cy + 8); ctx.lineTo(cx, cy + 18); ctx.closePath(); ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = '#4A2C1D'; ctx.stroke();
+
+      ctx.fillStyle = '#4A2C1D';
+      ctx.font = '700 54px Fredoka, sans-serif';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText('LEMON', 186, 102);
+      ctx.fillStyle = '#7B472C';
+      ctx.font = '700 50px Fredoka, sans-serif';
+      ctx.fillText('BREAD', 186, 158);
+      ctx.fillStyle = '#7FCBEE';
+      ctx.fillRect(186, 194, 244, 24);
+      ctx.fillStyle = '#4A2C1D';
+      ctx.font = '700 15px Nunito, sans-serif';
+      ctx.fillText('EVERYDAY BAKERY • MADE TO GO', 194, 207);
+
+      logoTexture.needsUpdate = true;
+      document.getElementById('hud-logo-img').src = logoCanvas.toDataURL('image/png');
+    }
+
+    function applyCustomLogo(dataUrl, save = true) {
+      const img = new Image();
+      img.onload = () => {
+        const ctx = logoCtx;
+        ctx.fillStyle = '#FEF7E8';
+        ctx.fillRect(0, 0, 512, 256);
+        ctx.strokeStyle = '#FEDA50';
+        ctx.lineWidth = 14;
+        ctx.strokeRect(7, 7, 498, 242);
+        const pad = 22;
+        const sc = Math.min((512 - pad * 2) / img.width, (256 - pad * 2) / img.height);
+        const dw = img.width * sc, dh = img.height * sc;
+        ctx.drawImage(img, (512 - dw) / 2, (256 - dh) / 2, dw, dh);
+        logoTexture.needsUpdate = true;
+        document.getElementById('hud-logo-img').src = dataUrl;
+        if (save) {
+          try {
+            localStorage.setItem(LOGO_KEY, dataUrl);
+            showToast('Logo kustom terpasang di papan nama 3D! 🎨');
+          } catch (e) {
+            showToast('Logo terpasang! (Ukuran besar tidak disimpan permanen)');
+          }
+        }
+      };
+      img.onerror = () => showToast('Gagal membaca file gambar.');
+      img.src = dataUrl;
+    }
+
+    // ---------- 7. THREE.JS FRONT-VIEW 3D SCENE ----------
+    let scene, camera, renderer;
+    let hemiLight, ambientLight, sunLight, interiorLight, canopyLight;
+    let environmentGroup, buildingGroup, penguinGroup, customerGroup, particleGroup;
+    let streetBulbs = [];
+    let buildingBounce = 0, penguinJump = 0;
+    let customers3D = [], particles3D = [], animatedProps = [];
+
+    const cam = {
+      curX: 0, curY: 2.35, curZ: 7.4,
+      tgtX: 0, tgtY: 2.35, tgtZ: 7.4,
+      lookX: 0, lookY: 1.45, lookZ: 0.1,
+      tgtLookX: 0, tgtLookY: 1.45, tgtLookZ: 0.1,
+      tiltOffset: 0
+    };
+
+    const MAT = {};
+
+    function initMaterials() {
+      MAT.paving = new THREE.MeshStandardMaterial({ map: makePavingTex(), roughness: 0.86 });
+      MAT.asphalt = new THREE.MeshStandardMaterial({ color: 0x3A3D45, roughness: 0.92 });
+      MAT.grass = new THREE.MeshStandardMaterial({ color: 0x6AA84F, roughness: 0.88 });
+      MAT.curb = new THREE.MeshStandardMaterial({ color: 0xDDD6C7, roughness: 0.8 });
+      MAT.lemon = new THREE.MeshStandardMaterial({ color: 0xF5CE42, roughness: 0.45 });
+      MAT.lemonDeep = new THREE.MeshStandardMaterial({ color: 0xD9AE26, roughness: 0.5 });
+      MAT.cream = new THREE.MeshStandardMaterial({ map: makeACPTex(), roughness: 0.62 });
+      MAT.creamSolid = new THREE.MeshStandardMaterial({ color: 0xF6EDDA, roughness: 0.58 });
+      MAT.creamLine = new THREE.MeshStandardMaterial({ color: 0xE6D6B0, roughness: 0.68 });
+      MAT.brown = new THREE.MeshStandardMaterial({ color: 0x4A2C1D, roughness: 0.55 });
+      MAT.wood = new THREE.MeshStandardMaterial({ map: makeWoodTex(), roughness: 0.66 });
+      MAT.woodLight = new THREE.MeshStandardMaterial({ color: 0xA86E48, roughness: 0.65 });
+      MAT.steel = new THREE.MeshStandardMaterial({ map: makeSteelTex(), roughness: 0.34, metalness: 0.58 });
+      MAT.ice = new THREE.MeshStandardMaterial({ color: 0x7FCBEE, roughness: 0.35 });
+      MAT.penguin = new THREE.MeshStandardMaterial({ color: 0x7D7C8E, roughness: 0.55 });
+      MAT.blush = new THREE.MeshStandardMaterial({ color: 0xF5A8B8, roughness: 0.6 });
+      MAT.bread = new THREE.MeshStandardMaterial({ map: makeBreadTex(), roughness: 0.72 });
+      MAT.glass = new THREE.MeshStandardMaterial({ color: 0xDFF3FC, transparent: true, opacity: 0.42, roughness: 0.14, metalness: 0.08 });
+      MAT.ovenGlow = new THREE.MeshStandardMaterial({ color: 0xFF9E44, emissive: 0xFF7B29, emissiveIntensity: 0.85, roughness: 0.35 });
+      MAT.goldGlow = new THREE.MeshStandardMaterial({ color: 0xF5CE42, emissive: 0xE8B422, emissiveIntensity: 0.25, metalness: 0.28, roughness: 0.3 });
+      MAT.warmLight = new THREE.MeshStandardMaterial({ color: 0xFFEBB7, emissive: 0xFFD275, emissiveIntensity: 0.65 });
+      MAT.menuBoard = new THREE.MeshStandardMaterial({ map: menuTexture, roughness: 0.5, emissive: new THREE.Color(0xFFF7E2), emissiveMap: menuTexture, emissiveIntensity: 0.08 });
+      MAT.chrome = new THREE.MeshStandardMaterial({ color: 0xE6ECF2, roughness: 0.18, metalness: 0.78 });
+      MAT.darkMetal = new THREE.MeshStandardMaterial({ color: 0x2F343D, roughness: 0.42, metalness: 0.55 });
+      MAT.digitalGreen = new THREE.MeshStandardMaterial({ color: 0x52E588, emissive: 0x26C45F, emissiveIntensity: 0.95 });
+      MAT.frostGlow = new THREE.MeshStandardMaterial({ color: 0xB8ECFF, emissive: 0x62C9F7, emissiveIntensity: 0.55, roughness: 0.25 });
+      MAT.ovenProGlow = new THREE.MeshStandardMaterial({ color: 0xFFB84D, emissive: 0xFF6B00, emissiveIntensity: 1.25 });
+      MAT.pastryGold = new THREE.MeshStandardMaterial({ color: 0xD9822B, roughness: 0.62 });
+      MAT.creamFrost = new THREE.MeshStandardMaterial({ color: 0xFFF9EE, roughness: 0.5 });
+      MAT.terracotta = new THREE.MeshStandardMaterial({ color: 0xC65D3B, roughness: 0.75 });
+      MAT.skyGlass = new THREE.MeshStandardMaterial({ color: 0x527EA3, roughness: 0.22, metalness: 0.55 });
+      MAT.concrete = new THREE.MeshStandardMaterial({ color: 0x9CA3AF, roughness: 0.85 });
+      MAT.redTent = new THREE.MeshStandardMaterial({ color: 0xE05246, roughness: 0.65 });
+      MAT.blueTent = new THREE.MeshStandardMaterial({ color: 0x3B82C4, roughness: 0.65 });
+      MAT.neonWarm = new THREE.MeshStandardMaterial({ color: 0xFFBE55, emissive: 0xFF9526, emissiveIntensity: 0.85 });
+    }
+
+    function addBox(p, w, h, d, m, x, y, z, cast = true, rec = true) {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+      mesh.position.set(x, y, z);
+      mesh.castShadow = cast;
+      mesh.receiveShadow = rec;
+      p.add(mesh);
+      return mesh;
+    }
+
+    function addCyl(p, rt, rb, h, seg, m, x, y, z, cast = true) {
+      const mesh = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), m);
+      mesh.position.set(x, y, z);
+      mesh.castShadow = cast;
+      mesh.receiveShadow = true;
+      p.add(mesh);
+      return mesh;
+    }
+
+    function addSignboard(p, w, h, d, x, y, z) {
+      addBox(p, w + 0.12, h + 0.12, d, MAT.brown, x, y, z);
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(w, h), sharedSignMat);
+      face.position.set(x, y, z + d / 2 + 0.01);
+      p.add(face);
+    }
+
+    function addBreadLoaf(p, x, y, z, scale = 1, color = null) {
+      const mat = color ? new THREE.MeshStandardMaterial({ color, roughness: 0.65 }) : MAT.bread;
+      const m = new THREE.Mesh(new THREE.SphereGeometry(0.13 * scale, 10, 10), mat);
+      m.scale.set(1.35, 0.72, 0.88);
+      m.position.set(x, y, z);
+      m.castShadow = true;
+      p.add(m);
+    }
+
+    function addCroissant(p, x, y, z, scale = 1) {
+      const cg = new THREE.Group();
+      cg.position.set(x, y, z);
+      const body = new THREE.Mesh(new THREE.TorusGeometry(0.085 * scale, 0.042 * scale, 8, 12, Math.PI * 1.15), MAT.pastryGold);
+      body.rotation.x = Math.PI / 2;
+      body.rotation.z = -0.25;
+      body.castShadow = true;
+      cg.add(body);
+      p.add(cg);
+    }
+
+    function addLemonCake(p, x, y, z, scale = 1) {
+      const cg = new THREE.Group();
+      cg.position.set(x, y, z);
+      addCyl(cg, 0.11 * scale, 0.115 * scale, 0.11 * scale, 12, MAT.lemon, 0, 0.055 * scale, 0, true);
+      addCyl(cg, 0.114 * scale, 0.114 * scale, 0.03 * scale, 12, MAT.creamFrost, 0, 0.115 * scale, 0, false);
+      const topper = new THREE.Mesh(new THREE.CylinderGeometry(0.045 * scale, 0.045 * scale, 0.014 * scale, 10), MAT.goldGlow);
+      topper.rotation.z = Math.PI / 3;
+      topper.position.set(0, 0.145 * scale, 0);
+      cg.add(topper);
+      p.add(cg);
+    }
+
+    function addTakeawayBundle(p, x, y, z, scale = 1) {
+      const bg = new THREE.Group();
+      bg.position.set(x, y, z);
+      addBox(bg, 0.16 * scale, 0.18 * scale, 0.11 * scale, MAT.lemon, 0, 0.09 * scale, 0);
+      addBox(bg, 0.17 * scale, 0.035 * scale, 0.12 * scale, MAT.blush, 0, 0.13 * scale, 0, false, false);
+      const handle = new THREE.Mesh(new THREE.TorusGeometry(0.045 * scale, 0.009 * scale, 6, 10, Math.PI), MAT.brown);
+      handle.position.set(0, 0.18 * scale, 0);
+      bg.add(handle);
+      p.add(bg);
+    }
+
+    function addDrinkCup(p, x, y, z, colorHex = 0x7FCBEE, scale = 1, topHex = null) {
+      const cg = new THREE.Group();
+      cg.position.set(x, y, z);
+      const liq = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.32 });
+      addCyl(cg, 0.058 * scale, 0.045 * scale, 0.11 * scale, 10, liq, 0, 0.055 * scale, 0, false);
+      if (topHex) {
+        const topMat = new THREE.MeshStandardMaterial({ color: topHex, roughness: 0.38 });
+        addCyl(cg, 0.063 * scale, 0.058 * scale, 0.06 * scale, 10, topMat, 0, 0.135 * scale, 0, false);
+      } else {
+        addCyl(cg, 0.063 * scale, 0.058 * scale, 0.055 * scale, 10, liq, 0, 0.132 * scale, 0, false);
+      }
+      addCyl(cg, 0.068 * scale, 0.068 * scale, 0.02 * scale, 10, MAT.creamSolid, 0, 0.172 * scale, 0, false);
+      addCyl(cg, 0.01 * scale, 0.01 * scale, 0.09 * scale, 6, MAT.brown, 0.015 * scale, 0.215 * scale, 0, false);
+      p.add(cg);
+    }
+
+    function addTree(p, x, z, sc = 1) {
+      const tg = new THREE.Group();
+      tg.position.set(x, 0.14, z);
+      tg.scale.setScalar(sc);
+      addCyl(tg, 0.14, 0.18, 1.35, 8, MAT.wood, 0, 0.675, 0);
+      const f1 = new THREE.Mesh(new THREE.SphereGeometry(0.75, 10, 10), MAT.grass);
+      f1.position.set(0, 1.65, 0); f1.castShadow = true; tg.add(f1);
+      const f2 = new THREE.Mesh(new THREE.SphereGeometry(0.55, 10, 10), new THREE.MeshStandardMaterial({ color: 0x7DC15E, roughness: 0.88 }));
+      f2.position.set(0.35, 1.95, 0.18); tg.add(f2);
+      p.add(tg);
+    }
+
+    function clearGroup(grp) {
+      while (grp.children.length > 0) grp.remove(grp.children[0]);
+    }
+
+    function initThree() {
+      const container = document.getElementById('canvas-container');
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xB8DCED);
+      scene.fog = new THREE.Fog(0xB8DCED, 18, 42);
+
+      camera = new THREE.PerspectiveCamera(42, container.clientWidth / Math.max(1, container.clientHeight), 0.1, 80);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 0.88;
+      container.appendChild(renderer.domElement);
+
+      initMaterials();
+
+      // Balanced Lighting Rig
+      hemiLight = new THREE.HemisphereLight(0xDCEEFF, 0x8D7B68, 0.58);
+      scene.add(hemiLight);
+
+      ambientLight = new THREE.AmbientLight(0xFFF6E8, 0.24);
+      scene.add(ambientLight);
+
+      sunLight = new THREE.DirectionalLight(0xFFF3DE, 0.92);
+      sunLight.position.set(6, 11, 8);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.set(1024, 1024);
+      sunLight.shadow.camera.near = 1;
+      sunLight.shadow.camera.far = 30;
+      const d = 10;
+      sunLight.shadow.camera.left = -d;
+      sunLight.shadow.camera.right = d;
+      sunLight.shadow.camera.top = d;
+      sunLight.shadow.camera.bottom = -d;
+      sunLight.shadow.bias = -0.0005;
+      scene.add(sunLight);
+
+      interiorLight = new THREE.PointLight(0xFFD998, 0.65, 6);
+      interiorLight.position.set(0, 1.9, 0.25);
+      scene.add(interiorLight);
+
+      canopyLight = new THREE.PointLight(0xFFE7BA, 0.55, 7);
+      canopyLight.position.set(0, 2.3, 1.7);
+      scene.add(canopyLight);
+
+      // Scene Groups
+      environmentGroup = new THREE.Group();
+      buildingGroup = new THREE.Group();
+      penguinGroup = new THREE.Group();
+      customerGroup = new THREE.Group();
+      particleGroup = new THREE.Group();
+
+      scene.add(environmentGroup);
+      scene.add(buildingGroup);
+      scene.add(penguinGroup);
+      scene.add(customerGroup);
+      scene.add(particleGroup);
+
+      buildPenguin();
+      buildWorldEnvironment(state.activeWorld);
+      buildCurrentPlace(state.placeLevel);
+      applyTimeMode(state.timeMode, false);
+      updateCameraTargets();
+      cam.curX = cam.tgtX; cam.curY = cam.tgtY; cam.curZ = cam.tgtZ;
+      cam.lookX = cam.tgtLookX; cam.lookY = cam.tgtLookY; cam.lookZ = cam.tgtLookZ;
+
+      // Tap & Subtle Drag Interaction on 3D Canvas
+      let isDragging = false;
+      let startX = 0, startY = 0, moved = false;
+
+      container.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        moved = false;
+        startX = e.clientX;
+        startY = e.clientY;
+      });
+
+      container.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.hypot(dx, dy) > 8) moved = true;
+        if (moved) {
+          cam.tiltOffset = Math.max(-1.4, Math.min(1.4, cam.tiltOffset - dx * 0.008));
+          startX = e.clientX;
+        }
+      });
+
+      container.addEventListener('pointerup', (e) => {
+        if (isDragging && !moved) {
+          const rect = container.getBoundingClientRect();
+          handleStageTap(e.clientX - rect.left, e.clientY - rect.top);
+        }
+        isDragging = false;
+      });
+
+      container.addEventListener('pointercancel', () => {
+        isDragging = false;
+      });
+
+      window.addEventListener('resize', () => {
+        if (!renderer || !camera) return;
+        const w = container.clientWidth;
+        const h = Math.max(1, container.clientHeight);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
+    }
+
+    function buildPenguin() {
+      clearGroup(penguinGroup);
+      // Body
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 12), MAT.penguin);
+      body.scale.set(1, 1.15, 0.92);
+      body.position.set(0, 0.34, 0);
+      body.castShadow = true;
+      penguinGroup.add(body);
+      // Belly
+      const belly = new THREE.Mesh(new THREE.SphereGeometry(0.21, 12, 12), MAT.creamSolid);
+      belly.scale.set(0.95, 1.05, 0.65);
+      belly.position.set(0, 0.30, 0.14);
+      penguinGroup.add(belly);
+      // Eyes
+      const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.036, 8, 8), MAT.brown);
+      eyeL.position.set(-0.09, 0.44, 0.24);
+      const eyeR = eyeL.clone(); eyeR.position.x = 0.09;
+      penguinGroup.add(eyeL, eyeR);
+      // Blush
+      const blL = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), MAT.blush);
+      blL.scale.set(1, 0.6, 0.5); blL.position.set(-0.15, 0.38, 0.22);
+      const blR = blL.clone(); blR.position.x = 0.15;
+      penguinGroup.add(blL, blR);
+      // Beak
+      const beak = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.12, 6), MAT.lemon);
+      beak.rotation.x = Math.PI / 2;
+      beak.position.set(0, 0.37, 0.28);
+      penguinGroup.add(beak);
+      // Mini Baker Hat
+      addCyl(penguinGroup, 0.14, 0.13, 0.10, 10, MAT.creamSolid, 0, 0.64, 0, false);
+      const puff = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 10), MAT.creamSolid);
+      puff.scale.set(1.15, 0.65, 1.15);
+      puff.position.set(0, 0.72, 0);
+      penguinGroup.add(puff);
+      // Feet
+      addBox(penguinGroup, 0.11, 0.04, 0.14, MAT.lemonDeep, -0.10, 0.02, 0.05, false, false);
+      addBox(penguinGroup, 0.11, 0.04, 0.14, MAT.lemonDeep, 0.10, 0.02, 0.05, false, false);
+    }
+
+    function buildWorldEnvironment(worldId) {
+      clearGroup(environmentGroup);
+      streetBulbs = [];
+
+      // Shared Base Sidewalk + Asphalt Road + Curb
+      addBox(environmentGroup, 26, 0.28, 10, MAT.paving, 0, 0, -1.6, false, true);
+      addBox(environmentGroup, 26, 0.16, 0.28, MAT.curb, 0, 0.08, 3.45, false, true);
+      addBox(environmentGroup, 26, 0.12, 6.0, MAT.asphalt, 0, -0.04, 6.4, false, true);
+      // Dashed White Road Lines
+      for (let x = -10; x <= 10; x += 2.6) {
+        addBox(environmentGroup, 1.25, 0.02, 0.16, MAT.creamSolid, x, 0.03, 5.2, false, false);
+      }
+
+      // Street Lamps (Left & Right)
+      [-4.6, 4.6].forEach((lx) => {
+        addCyl(environmentGroup, 0.055, 0.075, 3.6, 8, MAT.brown, lx, 1.94, 1.2);
+        addBox(environmentGroup, 0.55, 0.07, 0.07, MAT.brown, lx + (lx < 0 ? 0.25 : -0.25), 3.68, 1.2, false, false);
+        const bulbMat = new THREE.MeshStandardMaterial({ color: 0xFFF3C4, emissive: 0xFFD97D, emissiveIntensity: 0.4 });
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 10), bulbMat);
+        bulb.position.set(lx + (lx < 0 ? 0.45 : -0.45), 3.55, 1.2);
+        environmentGroup.add(bulb);
+        streetBulbs.push(bulbMat);
+      });
+
+      if (worldId === 0) {
+        // WORLD 1: JALANAN KOMPLEK RUMAH
+        addBox(environmentGroup, 26, 0.1, 10, MAT.grass, 0, 0.05, -9.5, false, true);
+        // Cluster Houses in Background
+        [-6.2, -1.8, 2.8, 6.8].forEach((hx, i) => {
+          const wallMat = i % 2 === 0 ? MAT.creamSolid : new THREE.MeshStandardMaterial({ color: 0xEFE1C6, roughness: 0.7 });
+          addBox(environmentGroup, 3.1, 2.6, 2.6, wallMat, hx, 1.44, -6.4);
+          const roof = new THREE.Mesh(new THREE.ConeGeometry(2.45, 1.35, 4), MAT.terracotta);
+          roof.rotation.y = Math.PI / 4;
+          roof.position.set(hx, 3.38, -6.4);
+          environmentGroup.add(roof);
+          addBox(environmentGroup, 0.72, 0.85, 0.08, MAT.ice, hx - 0.65, 1.65, -5.08, false, false);
+          addBox(environmentGroup, 0.68, 1.35, 0.08, MAT.wood, hx + 0.55, 0.82, -5.08, false, false);
+        });
+        // Low Fence
+        addBox(environmentGroup, 22, 0.72, 0.14, MAT.creamLine, 0, 0.50, -4.4);
+        // Security Post (Pos Satpam) on Far Left
+        addBox(environmentGroup, 1.45, 1.9, 1.3, MAT.creamSolid, -5.6, 1.09, -2.5);
+        addBox(environmentGroup, 1.68, 0.22, 1.55, MAT.terracotta, -5.6, 2.12, -2.5);
+        addBox(environmentGroup, 0.9, 0.65, 0.08, MAT.ice, -5.6, 1.4, -1.84, false, false);
+        // Lush Trees
+        addTree(environmentGroup, -3.9, -2.8, 1.0);
+        addTree(environmentGroup, 4.1, -2.7, 1.05);
+        addTree(environmentGroup, 6.2, -1.6, 0.85);
+
+      } else if (worldId === 1) {
+        // WORLD 2: PASAR RAMAI
+        addBox(environmentGroup, 26, 0.12, 8, MAT.concrete, 0, 0.05, -8.5, false, true);
+        // Colorful Market Stalls Left & Right
+        [-5.4, 5.4].forEach((sx, idx) => {
+          const tentMat = idx === 0 ? MAT.redTent : MAT.blueTent;
+          addBox(environmentGroup, 2.4, 0.85, 1.3, MAT.woodLight, sx, 0.56, -2.2);
+          [[-1.1, -0.55], [1.1, -0.55], [-1.1, 0.55], [1.1, 0.55]].forEach(([px, pz]) => {
+            addCyl(environmentGroup, 0.04, 0.04, 2.25, 6, MAT.brown, sx + px, 1.25, -2.2 + pz, false);
+          });
+          addBox(environmentGroup, 2.7, 0.22, 1.65, tentMat, sx, 2.42, -2.2);
+          // Fruit Crates
+          addBox(environmentGroup, 0.52, 0.34, 0.42, MAT.wood, sx - 0.55, 1.15, -1.9);
+          addBox(environmentGroup, 0.52, 0.34, 0.42, MAT.wood, sx + 0.35, 1.15, -1.9);
+          addBox(environmentGroup, 0.42, 0.16, 0.32, MAT.lemon, sx - 0.55, 1.36, -1.9, false, false);
+          addBox(environmentGroup, 0.42, 0.16, 0.32, MAT.redTent, sx + 0.35, 1.36, -1.9, false, false);
+        });
+        // Background Market Hall Roof
+        addBox(environmentGroup, 18, 3.6, 2.5, MAT.creamLine, 0, 1.9, -7.2);
+        addBox(environmentGroup, 19, 0.45, 3.2, MAT.terracotta, 0, 3.85, -7.0);
+        // Festive Overhead Pennant String
+        for (let i = -7; i <= 7; i++) {
+          const flagMat = i % 3 === 0 ? MAT.lemon : (i % 3 === 1 ? MAT.redTent : MAT.ice);
+          const flag = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.32, 3), flagMat);
+          flag.rotation.z = Math.PI;
+          flag.position.set(i * 0.72, 3.85 - Math.abs(i) * 0.03, -2.2);
+          environmentGroup.add(flag);
+        }
+
+      } else if (worldId === 2) {
+        // WORLD 3: BLOK M (MRT Viaduct + Lantern Shophouses + Neon)
+        // Elevated MRT Viaduct in Background
+        addBox(environmentGroup, 26, 0.65, 2.2, MAT.concrete, 0, 4.35, -7.2);
+        [-7.5, -2.5, 2.5, 7.5].forEach((px) => {
+          addBox(environmentGroup, 0.78, 4.3, 0.85, MAT.concrete, px, 2.15, -7.2);
+        });
+        // Stylized MRT Train Car on Viaduct
+        addBox(environmentGroup, 7.6, 1.05, 1.35, MAT.creamSolid, 0.6, 5.2, -7.1);
+        addBox(environmentGroup, 7.62, 0.20, 1.38, MAT.blueTent, 0.6, 4.9, -7.1, false, false);
+        addBox(environmentGroup, 6.8, 0.38, 1.40, MAT.darkMetal, 0.6, 5.32, -7.1, false, false);
+
+        // Blok M Retro Shophouses Left & Right with Lanterns
+        [-5.6, 5.6].forEach((rx) => {
+          addBox(environmentGroup, 2.8, 3.8, 2.4, MAT.cream, rx, 2.04, -3.2);
+          addBox(environmentGroup, 2.95, 0.45, 2.55, MAT.brown, rx, 3.95, -3.2);
+          addBox(environmentGroup, 1.9, 1.35, 0.08, MAT.neonWarm, rx, 1.35, -1.96, false, false);
+          // Hanging Warm Lanterns
+          for (let j = -1; j <= 1; j++) {
+            const lan = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 10), MAT.redTent);
+            lan.scale.set(1, 1.35, 1);
+            lan.position.set(rx + j * 0.72, 2.55, -1.75);
+            environmentGroup.add(lan);
+            streetBulbs.push(lan.material);
+          }
+        });
+        // Urban Planter Boxes
+        [-3.7, 3.7].forEach((px) => {
+          addBox(environmentGroup, 0.85, 0.48, 0.65, MAT.brown, px, 0.38, -1.4);
+          const bush = new THREE.Mesh(new THREE.SphereGeometry(0.42, 8, 8), MAT.grass);
+          bush.position.set(px, 0.78, -1.4);
+          environmentGroup.add(bush);
+        });
+
+      } else {
+        // WORLD 4: ANTARA GEDUNG (CBD SKYSCRAPERS)
+        const towerSpecs = [
+          { x: -6.8, z: -5.2, w: 3.0, h: 11.5, d: 3.0 },
+          { x: -3.2, z: -7.8, w: 3.4, h: 14.0, d: 3.2 },
+          { x: 0.4,  z: -9.0, w: 3.8, h: 16.0, d: 3.4 },
+          { x: 4.0,  z: -7.5, w: 3.2, h: 13.5, d: 3.0 },
+          { x: 7.0,  z: -4.8, w: 3.0, h: 11.0, d: 3.0 }
+        ];
+        towerSpecs.forEach((t) => {
+          addBox(environmentGroup, t.w, t.h, t.d, MAT.skyGlass, t.x, t.h / 2 + 0.1, t.z);
+          // Glowing Window Strips
+          for (let wy = 1.6; wy < t.h - 1.2; wy += 1.25) {
+            const winMat = new THREE.MeshStandardMaterial({ color: 0xDFF5FF, emissive: 0xA8E0FF, emissiveIntensity: 0.35 });
+            addBox(environmentGroup, t.w - 0.35, 0.36, 0.08, winMat, t.x, wy, t.z + t.d / 2 + 0.02, false, false);
+            streetBulbs.push(winMat);
+          }
+        });
+        // Elevated Glass Skybridge
+        addBox(environmentGroup, 8.6, 0.92, 1.15, MAT.glass, 0, 5.4, -6.5, false, false);
+        addBox(environmentGroup, 8.6, 0.14, 1.25, MAT.chrome, 0, 4.92, -6.5, false, false);
+        addBox(environmentGroup, 8.6, 0.14, 1.25, MAT.chrome, 0, 5.88, -6.5, false, false);
+        // Modern Granite Bollards
+        [-3.8, -2.9, 2.9, 3.8].forEach((bx) => {
+          addCyl(environmentGroup, 0.10, 0.10, 0.65, 8, MAT.chrome, bx, 0.46, 2.55);
+        });
+      }
+    }
+
+    // ---------- 8. INTERIOR EQUIPMENT & DISPLAY SPAWNING (TIERED 3D UPGRADES) ----------
+    function buildOvenMesh(g, x, y, z, lvl, compact = false) {
+      const tier = getEqTier(lvl);
+      if (tier === 0) return;
+      const sc = compact ? 0.72 : 1.0;
+      const og = new THREE.Group();
+      og.position.set(x, y, z);
+      og.scale.setScalar(sc);
+
+      if (tier === 1) {
+        addBox(og, 0.48, 0.34, 0.40, MAT.steel, 0, 0.17, 0);
+        const glow = addBox(og, 0.32, 0.18, 0.03, MAT.ovenGlow.clone(), -0.04, 0.18, 0.20, false, false);
+        addBox(og, 0.28, 0.02, 0.04, MAT.brown, -0.04, 0.15, 0.215, false, false);
+        addCyl(og, 0.025, 0.025, 0.02, 8, MAT.brown, 0.17, 0.22, 0.21, false);
+        addCyl(og, 0.025, 0.025, 0.02, 8, MAT.brown, 0.17, 0.13, 0.21, false);
+        animatedProps.push({ type: 'ovenGlow', mesh: glow, base: 0.75 });
+      } else if (tier === 2) {
+        addBox(og, 0.58, 0.48, 0.48, MAT.steel, 0, 0.24, 0);
+        addBox(og, 0.60, 0.05, 0.50, MAT.darkMetal, 0, 0.49, 0);
+        const glow = addBox(og, 0.42, 0.32, 0.04, MAT.ovenGlow.clone(), -0.04, 0.25, 0.24, false, false);
+        for (let t = 0; t < 3; t++) {
+          addBox(og, 0.36, 0.02, 0.05, MAT.brown, -0.04, 0.14 + t * 0.095, 0.255, false, false);
+        }
+        addBox(og, 0.08, 0.34, 0.04, MAT.darkMetal, 0.22, 0.24, 0.24, false, false);
+        addBox(og, 0.05, 0.06, 0.05, MAT.digitalGreen, 0.22, 0.34, 0.245, false, false);
+        addBox(og, 0.40, 0.028, 0.05, MAT.chrome, -0.04, 0.43, 0.265, false, false);
+        animatedProps.push({ type: 'ovenGlow', mesh: glow, base: 1.0 });
+      } else {
+        addBox(og, 0.64, 0.62, 0.52, MAT.darkMetal, 0, 0.31, 0);
+        addBox(og, 0.66, 0.05, 0.54, MAT.goldGlow, 0, 0.63, 0);
+        addBox(og, 0.56, 0.14, 0.44, MAT.chrome, 0, 0.73, -0.02);
+        addBox(og, 0.22, 0.28, 0.22, MAT.steel, 0, 0.92, -0.06);
+        const glow1 = addBox(og, 0.44, 0.22, 0.04, MAT.ovenProGlow.clone(), -0.05, 0.18, 0.26, false, false);
+        const glow2 = addBox(og, 0.44, 0.22, 0.04, MAT.ovenProGlow.clone(), -0.05, 0.45, 0.26, false, false);
+        addBox(og, 0.38, 0.02, 0.05, MAT.goldGlow, -0.05, 0.18, 0.275, false, false);
+        addBox(og, 0.38, 0.02, 0.05, MAT.goldGlow, -0.05, 0.45, 0.275, false, false);
+        addBox(og, 0.10, 0.50, 0.05, MAT.chrome, 0.23, 0.31, 0.26, false, false);
+        addBox(og, 0.07, 0.11, 0.06, MAT.digitalGreen, 0.23, 0.46, 0.265, false, false);
+        animatedProps.push({ type: 'ovenGlow', mesh: glow1, base: 1.3 });
+        animatedProps.push({ type: 'ovenGlow', mesh: glow2, base: 1.3 });
+      }
+      g.add(og);
+    }
+
+    function buildMixerMesh(g, x, y, z, lvl, compact = false) {
+      const tier = getEqTier(lvl);
+      if (tier === 0) return;
+      const sc = compact ? 0.76 : 1.0;
+      const mg = new THREE.Group();
+      mg.position.set(x, y, z);
+      mg.scale.setScalar(sc);
+
+      const bodyMat = tier === 1 ? MAT.creamSolid : (tier === 2 ? MAT.lemon : MAT.goldGlow);
+      const bowlMat = tier === 3 ? MAT.chrome : MAT.steel;
+      const hScale = tier === 1 ? 0.85 : (tier === 2 ? 1.0 : 1.18);
+
+      addBox(mg, 0.24, 0.06, 0.30, tier === 3 ? MAT.darkMetal : bodyMat, 0, 0.03, 0);
+      addBox(mg, 0.12, 0.30 * hScale, 0.14, bodyMat, 0, 0.06 + 0.15 * hScale, -0.07);
+      addBox(mg, 0.19, 0.12, 0.28, bodyMat, 0, 0.06 + 0.30 * hScale, 0.02);
+      addCyl(mg, 0.105, 0.085, 0.16 * hScale, 12, bowlMat, 0, 0.06 + 0.08 * hScale, 0.05);
+
+      const spinGrp = new THREE.Group();
+      spinGrp.position.set(0, 0.06 + 0.20 * hScale, 0.05);
+      addCyl(spinGrp, 0.015, 0.015, 0.14, 6, MAT.chrome, 0, 0, 0, false);
+      const dough = new THREE.Mesh(new THREE.SphereGeometry(0.068, 8, 8), MAT.creamFrost);
+      dough.scale.set(1.2, 0.65, 0.9);
+      dough.position.set(0.018, -0.05, 0);
+      spinGrp.add(dough);
+      mg.add(spinGrp);
+      animatedProps.push({ type: 'spinY', mesh: spinGrp, speed: 3.5 + tier * 2.5 });
+
+      if (tier >= 2) {
+        addBox(mg, 0.21, 0.025, 0.21, MAT.glass, 0, 0.06 + 0.17 * hScale, 0.05, false, false);
+      }
+      if (tier === 3) {
+        addBox(mg, 0.08, 0.05, 0.03, MAT.digitalGreen, 0, 0.06 + 0.31 * hScale, 0.165, false, false);
+      }
+      g.add(mg);
+    }
+
+    function buildChillerMesh(g, x, y, z, lvl) {
+      const tier = getEqTier(lvl);
+      if (tier === 0) return;
+      const cg = new THREE.Group();
+      cg.position.set(x, y, z);
+
+      if (tier === 1) {
+        addBox(cg, 0.42, 0.50, 0.42, MAT.creamSolid, 0, 0.25, 0);
+        addBox(cg, 0.36, 0.42, 0.03, MAT.ice, 0, 0.25, 0.22);
+        addBox(cg, 0.03, 0.14, 0.04, MAT.brown, 0.14, 0.30, 0.24, false, false);
+      } else if (tier === 2) {
+        addBox(cg, 0.48, 0.58, 0.46, MAT.steel, 0, 0.29, 0);
+        addBox(cg, 0.38, 0.46, 0.04, MAT.frostGlow, 0, 0.29, 0.23, false, false);
+        addBox(cg, 0.40, 0.48, 0.05, MAT.glass, 0, 0.29, 0.25, false, false);
+        addCyl(cg, 0.035, 0.035, 0.14, 8, MAT.creamSolid, -0.09, 0.20, 0.24, false);
+        addCyl(cg, 0.035, 0.035, 0.14, 8, MAT.lemon, 0.0, 0.20, 0.24, false);
+        addCyl(cg, 0.035, 0.035, 0.14, 8, MAT.ice, 0.09, 0.20, 0.24, false);
+      } else {
+        addBox(cg, 0.54, 0.64, 0.48, MAT.chrome, 0, 0.32, 0);
+        addBox(cg, 0.56, 0.04, 0.50, MAT.goldGlow, 0, 0.65, 0);
+        addBox(cg, 0.44, 0.50, 0.04, MAT.frostGlow, 0, 0.31, 0.24, false, false);
+        addBox(cg, 0.12, 0.04, 0.04, MAT.digitalGreen, 0, 0.59, 0.25, false, false);
+        for (let i = -1; i <= 1; i++) {
+          addCyl(cg, 0.035, 0.035, 0.15, 8, i === 0 ? MAT.lemon : MAT.creamSolid, i * 0.11, 0.22, 0.25, false);
+          addCyl(cg, 0.035, 0.035, 0.15, 8, MAT.ice, i * 0.11, 0.42, 0.25, false);
+        }
+      }
+      g.add(cg);
+    }
+
+    function buildBeverageStationMesh(g, x, y, z, lvl, isTableOnly) {
+      const tier = getEqTier(lvl);
+      if (tier === 0) return;
+      const bg = new THREE.Group();
+      bg.position.set(x, y, z);
+
+      if (isTableOnly) {
+        addBox(bg, 0.44, 0.80, 0.58, tier >= 2 ? MAT.steel : MAT.woodLight, 0, -0.42, 0);
+        addBox(bg, 0.46, 0.07, 0.60, MAT.ice, 0, 0, 0);
+      } else {
+        addBox(bg, 0.44, 0.08, 0.76, tier === 3 ? MAT.chrome : MAT.steel, 0, -0.04, 0);
+      }
+
+      addBox(bg, 0.28, 0.14, 0.30, tier === 3 ? MAT.frostGlow : MAT.ice, 0, 0.07, -0.08);
+      addCyl(bg, 0.042, 0.032, 0.18, 10, MAT.chrome, 0.06, 0.10, 0.18);
+
+      if (tier >= 2) {
+        addCyl(bg, 0.032, 0.032, 0.19, 8, MAT.lemon, -0.11, 0.11, 0.18);
+        addCyl(bg, 0.032, 0.032, 0.19, 8, new THREE.MeshStandardMaterial({ color: 0x7EC87A, roughness: 0.4 }), -0.04, 0.11, 0.22);
+        addCyl(bg, 0.032, 0.032, 0.19, 8, MAT.wood, 0.03, 0.11, 0.26);
+      }
+      if (tier === 3) {
+        addBox(bg, 0.08, 0.34, 0.10, MAT.chrome, -0.14, 0.18, -0.22);
+        addBox(bg, 0.18, 0.08, 0.10, MAT.goldGlow, -0.09, 0.34, -0.22);
+        addBox(bg, 0.42, 0.04, 0.04, MAT.frostGlow, 0, 0.02, 0.34, false, false);
+      }
+      g.add(bg);
+    }
+
+    function buildCoolingRackMesh(g, x, y, z, lvl, unlockedPastries, isTableOnly) {
+      const tier = getEqTier(lvl);
+      if (tier === 0) return;
+      const rg = new THREE.Group();
+      rg.position.set(x, y, z);
+
+      const tiers = tier === 1 ? 2 : (tier === 2 ? 4 : 5);
+      const frameMat = tier === 3 ? MAT.goldGlow : MAT.steel;
+      const shelfGap = 0.16;
+      const totalH = tiers * shelfGap + 0.18;
+
+      if (isTableOnly) {
+        addBox(rg, 0.035, totalH + 0.55, 0.035, frameMat, -0.26, (totalH + 0.55) / 2, -0.14);
+        addBox(rg, 0.035, totalH + 0.55, 0.035, frameMat, 0.26, (totalH + 0.55) / 2, -0.14);
+        addBox(rg, 0.035, totalH + 0.55, 0.035, frameMat, -0.26, (totalH + 0.55) / 2, 0.14);
+        addBox(rg, 0.035, totalH + 0.55, 0.035, frameMat, 0.26, (totalH + 0.55) / 2, 0.14);
+      } else {
+        addBox(rg, 0.03, totalH, 0.03, frameMat, -0.30, totalH / 2, 0);
+        addBox(rg, 0.03, totalH, 0.03, frameMat, 0.30, totalH / 2, 0);
+      }
+
+      const startY = isTableOnly ? 0.58 : 0.12;
+      for (let t = 0; t < tiers; t++) {
+        const ty = startY + t * shelfGap;
+        addBox(rg, 0.58, 0.024, 0.26, MAT.steel, 0, ty, isTableOnly ? 0 : 0.10);
+        const pastry = unlockedPastries.length > 0 ? unlockedPastries[t % unlockedPastries.length] : null;
+        const pColor = pastry ? pastry.color : null;
+        if (pastry && pastry.id === 'road_snacks') {
+          addCroissant(rg, -0.14, ty + 0.04, isTableOnly ? 0 : 0.10, 0.62);
+          addCroissant(rg, 0.14, ty + 0.04, isTableOnly ? 0 : 0.10, 0.62);
+        } else if (pastry && pastry.id === 'seasonal_lemon') {
+          addLemonCake(rg, -0.13, ty + 0.01, isTableOnly ? 0 : 0.10, 0.58);
+          addLemonCake(rg, 0.13, ty + 0.01, isTableOnly ? 0 : 0.10, 0.58);
+        } else {
+          addBreadLoaf(rg, -0.14, ty + 0.055, isTableOnly ? 0 : 0.10, 0.54, pColor);
+          addBreadLoaf(rg, 0.14, ty + 0.055, isTableOnly ? 0 : 0.10, 0.54, pColor);
+        }
+      }
+      g.add(rg);
+    }
+
+    function buildSealerMesh(g, x, y, z, lvl) {
+      const tier = getEqTier(lvl);
+      if (tier === 0) return;
+      const sg = new THREE.Group();
+      sg.position.set(x, y, z);
+
+      const bodyMat = tier === 1 ? MAT.creamSolid : (tier === 2 ? MAT.lemon : MAT.goldGlow);
+      addBox(sg, 0.21, 0.30 + tier * 0.03, 0.22, bodyMat, 0, 0.15 + tier * 0.015, 0);
+      addBox(sg, 0.16, 0.14, 0.16, MAT.darkMetal, 0, 0.12, 0.04);
+      addCyl(sg, 0.048, 0.048, 0.13, 10, MAT.ice, 0, 0.34 + tier * 0.03, 0);
+
+      if (tier === 1) {
+        addBox(sg, 0.025, 0.18, 0.025, MAT.brown, 0.12, 0.25, 0);
+      } else {
+        addBox(sg, 0.08, 0.04, 0.03, MAT.digitalGreen, 0, 0.27 + tier * 0.02, 0.115, false, false);
+        addCyl(sg, 0.045, 0.038, 0.18, 8, MAT.creamSolid, 0.17, 0.09, 0.02);
+      }
+      if (tier === 3) {
+        addBox(sg, 0.24, 0.22, 0.22, MAT.lemon, -0.24, 0.11, 0.0);
+        addBox(sg, 0.25, 0.05, 0.23, MAT.brown, -0.24, 0.21, 0.0);
+      }
+      g.add(sg);
+    }
+
+    function populateInterior(g, cfg) {
+      const { rearZ, frontZ, leftX, rightX, counterY, isTableOnly } = cfg;
+      const eq = state.equipment;
+      const unlocked = state.unlockedRecipes.map(id => RECIPES.find(r => r.id === id)).filter(Boolean);
+      const pastries = unlocked.filter(r => r.kind === 'pastry');
+      const drinks = unlocked.filter(r => r.kind === 'drink');
+
+      if (!isTableOnly) {
+        const rearW = (rightX - leftX) - 0.14;
+        addBox(g, rearW, 0.08, 0.55, MAT.steel, 0, counterY - 0.04, rearZ + 0.32);
+        addBox(g, rearW - 0.06, counterY - 0.12, 0.48, MAT.creamLine, 0, (counterY - 0.12) / 2 + 0.08, rearZ + 0.32);
+        const menuMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 0.62), MAT.menuBoard);
+        menuMesh.position.set(0, counterY + 1.0, rearZ + 0.09);
+        g.add(menuMesh);
+        addBox(g, rearW * 0.72, 0.05, 0.10, MAT.warmLight, 0, counterY + 1.42, 0.1, false, false);
+
+        buildOvenMesh(g, rightX - 0.42, counterY, rearZ + 0.34, eq.oven, false);
+        buildMixerMesh(g, -0.10, counterY, rearZ + 0.34, eq.mixer, false);
+        buildChillerMesh(g, leftX + 0.28, 0.08, 0.14, eq.chiller);
+        buildBeverageStationMesh(g, leftX + 0.28, counterY, 0.14, eq.beverage, false);
+        buildCoolingRackMesh(g, leftX + 0.58, counterY + 0.24, rearZ + 0.20, eq.rack, pastries, false);
+        buildSealerMesh(g, rightX - 0.36, counterY, frontZ - 0.14, eq.sealer);
+      } else {
+        buildOvenMesh(g, -0.74, counterY, -0.22, eq.oven, true);
+        buildMixerMesh(g, 0.74, counterY, -0.22, eq.mixer, true);
+        buildChillerMesh(g, -0.56, 0.0, 0.0, eq.chiller);
+        buildBeverageStationMesh(g, -1.26, counterY - 0.04, 0.10, eq.beverage, true);
+        buildCoolingRackMesh(g, 1.32, 0.0, -0.12, eq.rack, pastries, true);
+        buildSealerMesh(g, 0.76, counterY, 0.22, eq.sealer);
+      }
+
+      // Front Display Case (Evolves with eq.etalase) & Researched Food Filling
+      const dispY = counterY + 0.02;
+      const etalaseTier = getEqTier(eq.etalase);
+
+      addBox(g, 0.88, 0.04, 0.42, MAT.wood, 0, dispY + 0.02, frontZ);
+
+      if (etalaseTier === 1) {
+        addBox(g, 0.90, 0.42, 0.44, MAT.glass, 0, dispY + 0.23, frontZ, false, false);
+        addBox(g, 0.94, 0.04, 0.48, MAT.brown, 0, dispY + 0.45, frontZ);
+        addBox(g, 0.84, 0.025, 0.32, MAT.steel, 0, dispY + 0.22, frontZ);
+      } else if (etalaseTier === 2) {
+        addBox(g, 0.96, 0.50, 0.46, MAT.glass, 0, dispY + 0.27, frontZ, false, false);
+        addBox(g, 1.00, 0.05, 0.50, MAT.brown, 0, dispY + 0.53, frontZ);
+        addBox(g, 0.90, 0.03, 0.36, MAT.chrome, 0, dispY + 0.25, frontZ);
+        addBox(g, 0.88, 0.035, 0.06, MAT.warmLight, 0, dispY + 0.49, frontZ + 0.16, false, false);
+      } else if (etalaseTier === 3) {
+        addBox(g, 1.04, 0.56, 0.48, MAT.glass, 0, dispY + 0.30, frontZ, false, false);
+        addBox(g, 1.08, 0.06, 0.52, MAT.goldGlow, 0, dispY + 0.59, frontZ);
+        addBox(g, 1.06, 0.05, 0.50, MAT.goldGlow, 0, dispY + 0.03, frontZ);
+        addBox(g, 0.96, 0.03, 0.38, MAT.chrome, 0, dispY + 0.28, frontZ);
+        addBox(g, 0.94, 0.04, 0.06, MAT.warmLight, 0, dispY + 0.54, frontZ + 0.17, false, false);
+        addBox(g, 0.94, 0.03, 0.05, MAT.warmLight, 0, dispY + 0.26, frontZ + 0.17, false, false);
+      }
+
+      const lowerY = dispY + 0.09;
+      const upperY = etalaseTier >= 1 ? dispY + (etalaseTier === 3 ? 0.32 : 0.27) : dispY + 0.14;
+
+      if (unlocked.length === 0) {
+        addBreadLoaf(g, 0, lowerY, frontZ, 0.72);
+      } else {
+        if (state.unlockedRecipes.includes('quick_bread')) {
+          const count = etalaseTier >= 2 ? 3 : 2;
+          for (let i = 0; i < count; i++) {
+            addBreadLoaf(g, -0.34 + i * 0.16, lowerY, frontZ + (i % 2 === 0 ? 0.04 : -0.04), 0.74);
+          }
+        }
+        if (state.unlockedRecipes.includes('road_snacks')) {
+          const count = etalaseTier >= 2 ? 3 : 2;
+          for (let i = 0; i < count; i++) {
+            addCroissant(g, 0.08 + i * 0.15, lowerY - 0.01, frontZ + (i % 2 === 0 ? 0.04 : -0.03), 0.85);
+          }
+        }
+        if (state.unlockedRecipes.includes('bundle_combo')) {
+          addTakeawayBundle(g, -0.28, upperY - 0.02, frontZ, 0.85);
+          addTakeawayBundle(g, -0.10, upperY - 0.02, frontZ, 0.85);
+          if (etalaseTier >= 2) addTakeawayBundle(g, 0.30, upperY - 0.02, frontZ, 0.82);
+        }
+        if (state.unlockedRecipes.includes('seasonal_lemon')) {
+          addLemonCake(g, 0.10, upperY - 0.02, frontZ, 0.92);
+          if (etalaseTier >= 1) addLemonCake(g, 0.30, upperY - 0.02, frontZ, 0.84);
+        }
+        if (pastries.length === 0) {
+          addBreadLoaf(g, 0, lowerY, frontZ, 0.72);
+        }
+      }
+
+      const drinkBaseX = isTableOnly ? -0.68 : leftX + 0.14;
+      const drinkZ = frontZ + 0.04;
+      const drinkVisuals = {
+        lemon_sunrise: { base: 0xFEDA50, top: 0xFF9F45 },
+        honey_lemon:   { base: 0xE5A93B, top: 0xFFF1B8 },
+        cloud_matcha:  { base: 0x7EC87A, top: 0xFFF9EE },
+        brown_sugar:   { base: 0x5C3317, top: 0xD8A878 }
+      };
+      drinks.forEach((d, idx) => {
+        const vis = drinkVisuals[d.id] || { base: d.color, top: null };
+        const dx = drinkBaseX + idx * 0.15;
+        addDrinkCup(g, dx, dispY + 0.01, drinkZ, vis.base, 0.95, vis.top);
+        if (eq.beverage > 0) {
+          addDrinkCup(g, dx + 0.02, dispY + 0.01, drinkZ - 0.15, vis.base, 0.88, vis.top);
+        }
+      });
+    }
+
+    function buildCurrentPlace(level) {
+      clearGroup(buildingGroup);
+      animatedProps = [];
+      const g = new THREE.Group();
+      g.position.y = 0.14;
+
+      if (level === 0) {
+        // LV.1 — MEJA HOME-MADE BREAD
+        penguinGroup.position.set(-1.72, 0.14, 1.15);
+        addBox(g, 2.0, 0.1, 0.96, MAT.woodLight, 0, 0.85, 0);
+        addBox(g, 2.04, 0.11, 0.46, MAT.lemon, 0, 0.86, 0.26);
+        [[-0.86, -0.38], [0.86, -0.38], [-0.86, 0.38], [0.86, 0.38]].forEach(([lx, lz]) => {
+          addBox(g, 0.09, 0.85, 0.09, MAT.wood, lx, 0.425, lz);
+        });
+        addCyl(g, 0.04, 0.04, 2.30, 8, MAT.brown, 0.05, 1.15, -0.28);
+        const umb = new THREE.Mesh(new THREE.ConeGeometry(1.45, 0.50, 8), MAT.lemon);
+        umb.position.set(0.05, 2.34, -0.28); umb.castShadow = true; g.add(umb);
+        addSignboard(g, 1.5, 0.72, 0.08, 0, 1.48, -0.38);
+        populateInterior(g, { rearZ: -0.44, frontZ: 0.08, leftX: -0.95, rightX: 0.95, counterY: 0.90, isTableOnly: true });
+
+      } else if (level === 1) {
+        // LV.2 — STAND KIOS 2×2m
+        penguinGroup.position.set(-1.55, 0.14, 1.45);
+        addBox(g, 2.25, 0.12, 2.1, MAT.brown, 0, 0.06, 0);
+        addBox(g, 2.2, 2.38, 0.12, MAT.cream, 0, 1.25, -0.98);
+        addBox(g, 0.12, 2.38, 2.0, MAT.cream, -1.04, 1.25, 0);
+        addBox(g, 0.12, 2.38, 2.0, MAT.cream, 1.04, 1.25, 0);
+        // Front Lower Counter
+        addBox(g, 2.12, 0.88, 0.54, MAT.wood, 0, 0.50, 0.74);
+        addBox(g, 2.22, 0.08, 0.62, MAT.creamSolid, 0, 0.95, 0.76);
+        addBox(g, 0.64, 0.09, 0.64, MAT.ice, -0.74, 0.96, 0.76);
+        // Canopy & Yellow Fascia
+        addBox(g, 2.48, 0.14, 2.72, MAT.creamSolid, 0, 2.48, 0.25);
+        addBox(g, 2.52, 0.36, 0.12, MAT.lemon, 0, 2.46, 1.58);
+        addSignboard(g, 1.72, 0.76, 0.10, 0, 3.06, 1.38);
+        populateInterior(g, { rearZ: -0.90, frontZ: 0.74, leftX: -0.96, rightX: 0.96, counterY: 0.98, isTableOnly: false });
+
+      } else if (level === 2) {
+        // LV.3 — RUKO TOKO
+        penguinGroup.position.set(-2.05, 0.14, 1.55);
+        addBox(g, 3.35, 0.14, 2.3, MAT.brown, 0, 0.07, 0);
+        addBox(g, 3.3, 2.85, 0.14, MAT.cream, 0, 1.50, -1.08);
+        addBox(g, 0.16, 2.85, 2.2, MAT.cream, -1.58, 1.50, 0);
+        addBox(g, 0.16, 2.85, 2.2, MAT.cream, 1.58, 1.50, 0);
+        // Wide Front Counter
+        addBox(g, 3.1, 0.92, 0.58, MAT.wood, 0, 0.52, 0.82);
+        addBox(g, 3.2, 0.08, 0.66, MAT.creamSolid, 0, 0.99, 0.84);
+        addBox(g, 0.92, 0.09, 0.68, MAT.ice, -1.05, 1.0, 0.84);
+        // Roof & Striped Awning
+        addBox(g, 3.55, 0.28, 2.6, MAT.brown, 0, 2.98, 0.1);
+        for (let i = -3; i <= 3; i++) {
+          const aw = addBox(g, 0.46, 0.09, 0.95, i % 2 === 0 ? MAT.lemon : MAT.creamSolid, i * 0.48, 2.52, 1.48);
+          aw.rotation.x = 0.28;
+        }
+        addSignboard(g, 2.25, 0.92, 0.12, 0, 3.56, 1.25);
+        populateInterior(g, { rearZ: -0.98, frontZ: 0.82, leftX: -1.42, rightX: 1.42, counterY: 1.02, isTableOnly: false });
+
+      } else if (level === 3) {
+        // LV.4 — BAKERY & BEVERAGE HUB
+        penguinGroup.position.set(-2.35, 0.14, 1.65);
+        addBox(g, 3.9, 0.14, 2.45, MAT.brown, 0, 0.07, 0);
+        addBox(g, 3.85, 3.05, 0.16, MAT.cream, 0, 1.60, -1.16);
+        addBox(g, 0.18, 3.05, 2.35, MAT.cream, -1.86, 1.60, 0);
+        addBox(g, 0.18, 3.05, 2.35, MAT.cream, 1.86, 1.60, 0);
+        // Split Bakery + Cold Beverage Hub Counter
+        addBox(g, 3.6, 0.94, 0.62, MAT.wood, 0, 0.54, 0.86);
+        addBox(g, 3.74, 0.09, 0.70, MAT.creamSolid, 0, 1.02, 0.88);
+        addBox(g, 1.32, 0.10, 0.72, MAT.ice, -1.18, 1.03, 0.88);
+        // Architectural Canopy + Ice Blue Accent Fascia
+        addBox(g, 4.15, 0.24, 2.95, MAT.brown, 0, 3.18, 0.25);
+        addBox(g, 4.2, 0.28, 0.12, MAT.lemon, 0, 3.12, 1.72);
+        addBox(g, 1.52, 0.28, 0.14, MAT.ice, -1.32, 3.12, 1.73);
+        addSignboard(g, 2.55, 1.02, 0.14, 0, 3.82, 1.42);
+        populateInterior(g, { rearZ: -1.04, frontZ: 0.86, leftX: -1.68, rightX: 1.68, counterY: 1.05, isTableOnly: false });
+
+      } else {
+        // LV.5 — FLAGSHIP PLAZA (2-Story Landmark with Golden Lemon Dome)
+        penguinGroup.position.set(-2.55, 0.14, 1.75);
+        addBox(g, 4.35, 0.16, 2.6, MAT.brown, 0, 0.08, 0);
+        addBox(g, 4.3, 3.1, 0.18, MAT.cream, 0, 1.65, -1.22);
+        addBox(g, 0.20, 3.1, 2.48, MAT.cream, -2.08, 1.65, 0);
+        addBox(g, 0.20, 3.1, 2.48, MAT.cream, 2.08, 1.65, 0);
+        // Grand Counter
+        addBox(g, 4.02, 0.96, 0.64, MAT.wood, 0, 0.56, 0.90);
+        addBox(g, 4.18, 0.09, 0.72, MAT.creamSolid, 0, 1.05, 0.92);
+        addBox(g, 1.48, 0.10, 0.74, MAT.ice, -1.32, 1.06, 0.92);
+        // Second Floor Upper Mezzanine Gallery
+        addBox(g, 4.5, 0.24, 3.05, MAT.goldGlow, 0, 3.22, 0.22);
+        addBox(g, 3.9, 1.35, 2.1, MAT.creamSolid, 0, 4.0, -0.15);
+        addBox(g, 3.3, 0.88, 0.10, MAT.glass, 0, 4.0, 0.92, false, false);
+        addBox(g, 4.15, 0.22, 2.35, MAT.brown, 0, 4.78, -0.15);
+        // Golden Lemon Crown Dome
+        const dome = new THREE.Mesh(new THREE.SphereGeometry(0.95, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), MAT.goldGlow);
+        dome.position.set(0, 4.86, -0.15);
+        dome.castShadow = true;
+        g.add(dome);
+        addSignboard(g, 2.85, 1.10, 0.14, 0, 3.88, 1.55);
+        populateInterior(g, { rearZ: -1.10, frontZ: 0.90, leftX: -1.86, rightX: 1.86, counterY: 1.08, isTableOnly: false });
+      }
+
+      buildingGroup.add(g);
+    }
+
+    // ---------- 9. 3D RUNNING CUSTOMERS & PARTICLES ----------
+    const SHIRT_COLORS = [0xE05246, 0x3B82C4, 0x52B788, 0xF4A261, 0x9B5DE5, 0xF15BB5, 0xFEDA50];
+    const SKIN_COLORS = [0xF5CBA7, 0xE5B289, 0xD49A6A, 0xC68642];
+
+    function spawnCustomer(fast = false) {
+      if (customers3D.length >= 14) return;
+      const cg = new THREE.Group();
+      const fromLeft = Math.random() < 0.5;
+      const startX = fromLeft ? -5.8 : 5.8;
+      const laneZ = 2.0 + Math.random() * 1.15;
+      const stopX = (Math.random() - 0.5) * (state.placeLevel >= 2 ? 2.6 : 1.7);
+
+      const shirt = new THREE.MeshStandardMaterial({ color: SHIRT_COLORS[Math.floor(Math.random() * SHIRT_COLORS.length)], roughness: 0.65 });
+      const skin = new THREE.MeshStandardMaterial({ color: SKIN_COLORS[Math.floor(Math.random() * SKIN_COLORS.length)], roughness: 0.6 });
+      const pants = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 });
+
+      addBox(cg, 0.24, 0.34, 0.18, shirt, 0, 0.44, 0);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 10), skin);
+      head.position.set(0, 0.74, 0); head.castShadow = true; cg.add(head);
+      const hair = new THREE.Mesh(new THREE.SphereGeometry(0.155, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.58), MAT.brown);
+      hair.position.set(0, 0.76, 0); cg.add(hair);
+      addBox(cg, 0.09, 0.24, 0.10, pants, -0.06, 0.14, 0);
+      addBox(cg, 0.09, 0.24, 0.10, pants, 0.06, 0.14, 0);
+
+      // Tiny Paper Bag (visible after buying)
+      const bag = addBox(cg, 0.12, 0.14, 0.08, MAT.lemon, 0.16, 0.36, 0.08, false, false);
+      bag.visible = false;
+
+      cg.position.set(startX, 0.14, laneZ);
+      cg.rotation.y = fromLeft ? Math.PI / 2 : -Math.PI / 2;
+      customerGroup.add(cg);
+
+      customers3D.push({
+        mesh: cg,
+        bag,
+        phase: 'arrive',
+        dir: fromLeft ? 1 : -1,
+        stopX,
+        waitTime: 0.45 + Math.random() * 0.5,
+        speed: (fast ? 3.2 : 1.9) + Math.random() * 0.7,
+        bobPhase: Math.random() * Math.PI * 2
+      });
+    }
+
+    function spawnBurst(x, y, z, count = 10) {
+      for (let i = 0; i < count; i++) {
+        const isCoin = i % 2 === 0;
+        const m = new THREE.Mesh(
+          isCoin ? new THREE.CylinderGeometry(0.08, 0.08, 0.03, 8) : new THREE.SphereGeometry(0.06, 6, 6),
+          isCoin ? MAT.goldGlow : MAT.ice
+        );
+        m.position.set(x, y, z);
+        particleGroup.add(m);
+        particles3D.push({
+          mesh: m,
+          vx: (Math.random() - 0.5) * 3.2,
+          vy: 2.2 + Math.random() * 2.5,
+          vz: (Math.random() - 0.5) * 2.2 + 0.8,
+          life: 0.75 + Math.random() * 0.35
+        });
+      }
+    }
+
+    // ---------- 10. LIGHTING & CAMERA CONTROLS ----------
+    function applyTimeMode(mode, save = true) {
+      state.timeMode = mode;
+      const icon = document.getElementById('time-icon');
+      const label = document.getElementById('time-label');
+
+      if (mode === 'day') {
+        scene.background.setHex(0xB8DCED);
+        scene.fog.color.setHex(0xB8DCED);
+        hemiLight.color.setHex(0xDCEEFF);
+        hemiLight.groundColor.setHex(0x8D7B68);
+        hemiLight.intensity = 0.58;
+        ambientLight.intensity = 0.24;
+        sunLight.color.setHex(0xFFF3DE);
+        sunLight.intensity = 0.92;
+        sunLight.position.set(6, 11, 8);
+        interiorLight.intensity = 0.65;
+        canopyLight.intensity = 0.45;
+        sharedSignMat.emissiveIntensity = 0.06;
+        renderer.toneMappingExposure = 0.88;
+        streetBulbs.forEach(m => { if (m && m.emissiveIntensity !== undefined) m.emissiveIntensity = 0.25; });
+        icon.textContent = '☀️'; label.textContent = 'Siang';
+      } else if (mode === 'sunset') {
+        scene.background.setHex(0xE8AD84);
+        scene.fog.color.setHex(0xE8AD84);
+        hemiLight.color.setHex(0xFFD0A3);
+        hemiLight.groundColor.setHex(0x6D4A3A);
+        hemiLight.intensity = 0.52;
+        ambientLight.intensity = 0.22;
+        sunLight.color.setHex(0xFFB36B);
+        sunLight.intensity = 0.95;
+        sunLight.position.set(-9, 6, 7);
+        interiorLight.intensity = 1.05;
+        canopyLight.intensity = 0.85;
+        sharedSignMat.emissiveIntensity = 0.22;
+        renderer.toneMappingExposure = 0.90;
+        streetBulbs.forEach(m => { if (m && m.emissiveIntensity !== undefined) m.emissiveIntensity = 0.8; });
+        icon.textContent = '🌇'; label.textContent = 'Sore';
+      } else {
+        scene.background.setHex(0x1B263B);
+        scene.fog.color.setHex(0x1B263B);
+        hemiLight.color.setHex(0x415A77);
+        hemiLight.groundColor.setHex(0x1A1614);
+        hemiLight.intensity = 0.35;
+        ambientLight.intensity = 0.16;
+        sunLight.color.setHex(0x9CB8E6);
+        sunLight.intensity = 0.38;
+        sunLight.position.set(-4, 10, 6);
+        interiorLight.intensity = 1.65;
+        canopyLight.intensity = 1.35;
+        sharedSignMat.emissiveIntensity = 0.52;
+        renderer.toneMappingExposure = 0.96;
+        streetBulbs.forEach(m => { if (m && m.emissiveIntensity !== undefined) m.emissiveIntensity = 1.4; });
+        icon.textContent = '🌙'; label.textContent = 'Malam';
+      }
+      if (save) saveGame();
+    }
+
+    function updateCameraTargets() {
+      const lvl = state.placeLevel;
+      const btn = document.getElementById('btn-cam-view');
+      const icon = document.getElementById('cam-icon');
+      const label = document.getElementById('cam-label');
+
+      if (state.cameraMode === 'interior') {
+        cam.tgtX = 0;
+        cam.tgtY = 1.85 + lvl * 0.06;
+        cam.tgtZ = 3.25 + lvl * 0.15;
+        cam.tgtLookX = 0;
+        cam.tgtLookY = 1.25 + lvl * 0.04;
+        cam.tgtLookZ = -0.15;
+        btn.classList.add('active');
+        icon.textContent = '🏪'; label.textContent = 'Depan';
+      } else {
+        const dists = [6.4, 7.2, 8.2, 9.0, 10.4];
+        const heights = [2.15, 2.40, 2.70, 2.95, 3.45];
+        const lookYs = [1.32, 1.52, 1.72, 1.88, 2.25];
+        cam.tgtX = 0;
+        cam.tgtY = heights[lvl] || 2.4;
+        cam.tgtZ = dists[lvl] || 7.2;
+        cam.tgtLookX = 0;
+        cam.tgtLookY = lookYs[lvl] || 1.5;
+        cam.tgtLookZ = 0.0;
+        btn.classList.remove('active');
+        icon.textContent = '🔍'; label.textContent = 'Interior';
+      }
+    }
+
+    // ---------- 11. GAMEPLAY ACTIONS ----------
+    function spawnFloatingText(x, y, text, color = '#FEDA50') {
+      const layer = document.getElementById('popups-layer');
+      const el = document.createElement('div');
+      el.className = 'floating-popup text-sm';
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      el.style.color = color;
+      el.textContent = text;
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 950);
+    }
+
+    function handleStageTap(px, py) {
+      const { inc, cust } = getTapRewards();
+      state.money += inc;
+      state.customers += cust;
+      state.tapCount += 1;
+      if (state.tapCount >= 4) {
+        const hint = document.getElementById('tap-hint');
+        if (hint) hint.style.display = 'none';
+      }
+
+      buildingBounce = 1.0;
+      penguinJump = 1.0;
+      sfx.pop();
+      spawnCustomer(true);
+      spawnBurst(0, 1.5, 0.8, 6);
+      spawnFloatingText(px, py, `+${fmtMoney(inc)}`, '#FEDA50');
+      spawnFloatingText(px + 26, py - 18, `+${fmtNum(cust)} 👥`, '#7FCBEE');
+
+      updateHUD();
+      updateWorldRail();
+      renderActiveTab();
+    }
+
+    function buyUpgrade(id) {
+      const u = UPGRADES.find(x => x.id === id);
+      if (!u) return;
+      const lvl = state.upgrades[id] || 0;
+      if (lvl >= u.maxLevel) return;
+      const cost = getUpgradeCost(u);
+      if (state.money < cost.money || state.customers < cost.customers) {
+        showToast('Uang atau Pelanggan belum cukup!');
+        return;
+      }
+      state.money -= cost.money;
+      state.customers -= cost.customers;
+      state.upgrades[id] = lvl + 1;
+      buildingBounce = 0.85;
+      penguinJump = 0.9;
+      sfx.upgrade();
+      spawnBurst(0, 1.5, 0.6, 12);
+      showToast(`${u.icon} ${u.name} naik ke Lv.${lvl + 1}!`);
+      updateHUD();
+      updateWorldRail();
+      renderActiveTab();
+      saveGame();
+    }
+
+    function buyEquipment(id) {
+      const e = EQUIPMENT.find(x => x.id === id);
+      if (!e) return;
+      const lvl = state.equipment[id] || 0;
+      if (lvl >= e.maxLevel) return;
+      const cost = getEquipmentCost(e);
+      if (state.money < cost.money || state.customers < cost.customers) {
+        showToast('Uang atau Pelanggan belum cukup!');
+        return;
+      }
+      state.money -= cost.money;
+      state.customers -= cost.customers;
+      state.equipment[id] = lvl + 1;
+
+      buildCurrentPlace(state.placeLevel);
+      buildingBounce = 1.0;
+      penguinJump = 1.0;
+      sfx.upgrade();
+      spawnBurst(0, 1.5, 0.4, 16);
+      const newLvl = lvl + 1;
+      const prevTier = getEqTier(lvl);
+      const newTier = getEqTier(newLvl);
+      const toastText = lvl === 0
+        ? `🍳 ${e.name} muncul di 3D (${getEqTierLabel(newLvl)})!`
+        : (newTier > prevTier
+            ? `✨ ${e.name} berevolusi ke ${getEqTierLabel(newLvl)} di 3D!`
+            : `🍳 ${e.name} naik ke Lv.${newLvl}!`);
+      showToast(toastText);
+      updateHUD();
+      updateWorldRail();
+      renderActiveTab();
+      saveGame();
+    }
+
+    function startResearch(id) {
+      const r = RECIPES.find(x => x.id === id);
+      if (!r) return;
+      if (state.unlockedRecipes.includes(id)) return;
+      if (state.activeResearch) {
+        showToast('Selesaikan riset yang sedang berjalan dulu!');
+        return;
+      }
+      if (state.money < r.costMoney || state.customers < r.costCustomers) {
+        showToast('Uang atau Pelanggan belum cukup untuk riset!');
+        return;
+      }
+      state.money -= r.costMoney;
+      state.customers -= r.costCustomers;
+      state.activeResearch = {
+        id: r.id,
+        startedAt: Date.now(),
+        durationMs: r.durationSec * 1000
+      };
+      sfx.cash();
+      showToast(`🧪 Riset ${r.name} dimulai (${r.durationSec} dtk)!`);
+      updateHUD();
+      renderActiveTab();
+      saveGame();
+    }
+
+    function completeActiveResearch() {
+      if (!state.activeResearch) return;
+      const r = RECIPES.find(x => x.id === state.activeResearch.id);
+      if (r && !state.unlockedRecipes.includes(r.id)) {
+        state.unlockedRecipes.push(r.id);
+      }
+      state.activeResearch = null;
+      updateMenuBoardTexture();
+      buildCurrentPlace(state.placeLevel);
+      buildingBounce = 1.0;
+      penguinJump = 1.0;
+      sfx.researchDone();
+      spawnBurst(0, 1.6, 0.7, 18);
+      if (r) showToast(`🍽️ ${r.name} selesai diriset & mengisi etalase 3D!`);
+      updateHUD();
+      updateWorldRail();
+      renderActiveTab();
+      saveGame();
+    }
+
+    function buyPlace(targetLvl) {
+      if (targetLvl !== state.placeLevel + 1) return;
+      const p = PLACES[targetLvl];
+      if (!p) return;
+      if (state.money < p.costMoney || state.customers < p.costCustomers) {
+        showToast('Uang atau Pelanggan belum cukup!');
+        return;
+      }
+      state.money -= p.costMoney;
+      state.customers -= p.costCustomers;
+      state.placeLevel = targetLvl;
+      buildCurrentPlace(state.placeLevel);
+      updateCameraTargets();
+      buildingBounce = 1.25;
+      penguinJump = 1.3;
+      sfx.placeUpgrade();
+      spawnBurst(0, 2.0, 0.8, 24);
+      showToast(`🏪 Tempat naik ke ${p.name}!`);
+      updateHUD();
+      updateWorldRail();
+      renderActiveTab();
+      saveGame();
+    }
+
+    function executeRebirth() {
+      const target = getRebirthTarget();
+      if (getTotalLevel() < target) {
+        showToast(`Belum mencapai target minimum (${target} Total Level)!`);
+        return;
+      }
+      const nextRebirth = state.rebirths + 1;
+      const savedWorlds = [...state.unlockedWorlds];
+      const savedCompleted = [...state.completedWorlds];
+      const savedActiveWorld = state.activeWorld;
+      const savedTime = state.timeMode;
+
+      state = defaultState();
+      state.rebirths = nextRebirth;
+      state.unlockedWorlds = savedWorlds;
+      state.completedWorlds = savedCompleted;
+      state.activeWorld = savedActiveWorld;
+      state.timeMode = savedTime;
+      state.activeTab = 'rebirth';
+
+      updateMenuBoardTexture();
+      buildWorldEnvironment(state.activeWorld);
+      buildCurrentPlace(0);
+      updateCameraTargets();
+      buildingBounce = 1.35;
+      penguinJump = 1.4;
+      sfx.rebirth();
+      spawnBurst(0, 2.0, 0.6, 30);
+      showToast(`♻️ REBIRTH #${nextRebirth} SUKSES! Pengali Permanen x${getRebirthMult()}!`);
+      updateHUD();
+      updateWorldRail();
+      renderActiveTab();
+      saveGame();
+    }
+
+    function switchOrUnlockWorld(worldId) {
+      const w = WORLDS[worldId];
+      if (!w) return;
+
+      if (state.unlockedWorlds.includes(worldId)) {
+        state.activeWorld = worldId;
+        buildWorldEnvironment(worldId);
+        updateTickerText();
+        sfx.pop();
+        showToast(`${w.icon} Pindah ke ${w.code}: ${w.name}!`);
+        updateHUD();
+        updateWorldRail();
+        renderWorldModal();
+        saveGame();
+        return;
+      }
+
+      const prevId = worldId - 1;
+      if (prevId >= 0 && state.unlockedWorlds.includes(prevId) && isWorldRequirementsMet(prevId)) {
+        if (!state.completedWorlds.includes(prevId)) state.completedWorlds.push(prevId);
+        state.unlockedWorlds.push(worldId);
+        state.activeWorld = worldId;
+        buildWorldEnvironment(worldId);
+        updateTickerText();
+        buildingBounce = 1.2;
+        penguinJump = 1.25;
+        sfx.placeUpgrade();
+        spawnBurst(0, 2.2, 0.8, 26);
+        showToast(`🎉 ${w.code} ${w.name} TERBUKA! (Hasil x${w.incomeMult} • Plg x${w.customerMult})`);
+        updateHUD();
+        updateWorldRail();
+        renderWorldModal();
+        saveGame();
+      } else {
+        const prevW = WORLDS[prevId];
+        showToast(`🔒 Selesaikan target ${prevW ? prevW.code : 'World sebelumnya'} dulu!`);
+      }
+    }
+
+    // ---------- 12. UI RENDERING & HUD UPDATES ----------
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const txt = document.getElementById('toast-msg');
+      txt.textContent = msg;
+      box.style.opacity = '1';
+      box.style.transform = 'translate(-50%, 0)';
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.style.opacity = '0';
+        box.style.transform = 'translate(-50%, -8px)';
+      }, 2400);
+    }
+
+    function updateTickerText() {
+      const w = getCurrentWorld();
+      const el = document.getElementById('marquee-text');
+      if (el) el.textContent = w.ticker + '   •   ' + w.ticker;
+    }
+
+    function updateHUD() {
+      const w = getCurrentWorld();
+      const place = PLACES[state.placeLevel];
+
+      document.getElementById('hud-money').textContent = fmtMoney(state.money);
+      document.getElementById('hud-customers').textContent = fmtNum(state.customers);
+      document.getElementById('hud-rebirth-mult').textContent = 'x' + getRebirthMult();
+
+      document.getElementById('note-roti-min').textContent = fmtNum(getBreadPerMin());
+      document.getElementById('note-roti-price').textContent = fmtMoney(getPricePerBread());
+      document.getElementById('note-income-sec').textContent = fmtMoney(getIncomePerSec());
+
+      document.getElementById('strip-place-name').textContent = `${w.code} • ${place.shortName}`;
+      document.getElementById('strip-inc-pct').textContent = getIncBonusPct();
+      document.getElementById('strip-cust-pct').textContent = getCustBonusPct();
+
+      // Notification Dots
+      const dotRebirth = document.getElementById('dot-rebirth');
+      dotRebirth.classList.toggle('hidden', getTotalLevel() < getRebirthTarget());
+
+      const dotRes = document.getElementById('dot-research');
+      const canAnyResearch = !state.activeResearch && RECIPES.some(r => !state.unlockedRecipes.includes(r.id) && state.money >= r.costMoney && state.customers >= r.costCustomers);
+      dotRes.classList.toggle('hidden', !canAnyResearch && !state.activeResearch);
+    }
+
+    function updateWorldRail() {
+      const container = document.getElementById('world-rail-badges');
+      const readyPill = document.getElementById('btn-world-ready-pill');
+      const nextUnlock = getNextUnlockableWorldId();
+
+      container.innerHTML = '';
+      WORLDS.forEach(w => {
+        const unlocked = state.unlockedWorlds.includes(w.id);
+        const isActive = state.activeWorld === w.id;
+        const isReady = nextUnlock === w.id;
+
+        const btn = document.createElement('button');
+        btn.className = 'world-badge-btn ' + (isActive ? 'active' : (isReady ? 'ready-unlock' : (unlocked ? '' : 'locked')));
+        btn.title = `${w.code}: ${w.name}`;
+        btn.innerHTML = unlocked ? `<span>${w.code}</span>` : `<span>🔒</span>`;
+        btn.addEventListener('click', () => {
+          if (unlocked || isReady) switchOrUnlockWorld(w.id);
+          else openWorldModal();
+        });
+        container.appendChild(btn);
+      });
+
+      if (nextUnlock !== null) {
+        readyPill.classList.remove('hidden');
+      } else {
+        readyPill.classList.add('hidden');
+      }
+    }
+
+    function openWorldModal() {
+      renderWorldModal();
+      const m = document.getElementById('world-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeWorldModal() {
+      const m = document.getElementById('world-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function renderWorldModal() {
+      const list = document.getElementById('world-modal-list');
+      list.innerHTML = '';
+
+      WORLDS.forEach(w => {
+        const unlocked = state.unlockedWorlds.includes(w.id);
+        const isActive = state.activeWorld === w.id;
+        const prevUnlocked = w.id === 0 || state.unlockedWorlds.includes(w.id - 1);
+        const prevReqMet = w.id === 0 || isWorldRequirementsMet(w.id - 1);
+        const canUnlockNow = !unlocked && prevUnlocked && prevReqMet;
+
+        const targetPlaceName = PLACES[w.reqPlaceLevel] ? PLACES[w.reqPlaceLevel].shortName : 'Max';
+        const metPlace = state.placeLevel >= w.reqPlaceLevel;
+        const metCust = state.customers >= w.reqCustomers;
+        const metLvl = getTotalLevel() >= w.reqTotalLevels;
+        const thisWorldComplete = metPlace && metCust && metLvl;
+
+        const card = document.createElement('div');
+        card.className = 'bg-[#FEF7E8] border-[2.5px] border-[#4A2C1D] rounded-xl p-2.5 shadow space-y-2';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-10 h-10 rounded-lg border-2 border-[#4A2C1D] flex items-center justify-center text-xl shrink-0 ${isActive ? 'bg-[#FEDA50]' : (unlocked ? 'bg-[#FFF1B8]' : 'bg-[#D6CFC5]')}">
+                ${unlocked ? w.icon : '🔒'}
+              </div>
+              <div class="min-w-0">
+                <div class="font-display font-bold text-sm text-[#4A2C1D] leading-tight">
+                  ${w.code} • ${w.name}
+                </div>
+                <div class="text-[10.5px] font-extrabold text-[#2E7D32]">
+                  💰 Hasil x${w.incomeMult.toFixed(1).replace('.', ',')} &nbsp;•&nbsp; 👥 Plg x${w.customerMult.toFixed(1).replace('.', ',')}
+                </div>
+              </div>
+            </div>
+            <div class="shrink-0">
+              ${isActive
+                ? `<span class="inline-block px-2 py-1 rounded-lg bg-[#4A2C1D] text-[#FEDA50] font-display font-bold text-[10.5px]">AKTIF</span>`
+                : (unlocked
+                    ? `<button data-w-act="${w.id}" class="tb-btn-green text-[11px] px-2.5 py-1">Pindah</button>`
+                    : (canUnlockNow
+                        ? `<button data-w-act="${w.id}" class="tb-btn-green text-[11px] px-2.5 py-1">BUKA!</button>`
+                        : `<span class="inline-block px-2 py-1 rounded-lg bg-[#8D7B68] text-[#FEF7E8] font-display font-bold text-[10.5px]">🔒 Terkunci</span>`
+                      )
+                  )
+              }
+            </div>
+          </div>
+
+          <p class="text-[10.5px] font-bold text-[#6E4731] leading-snug">${w.desc}</p>
+
+          <div class="bg-[#FFF8E8] border border-[#4A2C1D]/25 rounded-lg p-2 space-y-1 text-[10.5px] font-extrabold">
+            <div class="text-[#7B472C]">🎯 Target Selesai ${w.code} ${w.id < WORLDS.length - 1 ? `(untuk buka ${WORLDS[w.id + 1].code})` : '(Master CBD)'}:</div>
+            <div class="flex justify-between ${metPlace ? 'text-[#2E7D32]' : 'text-[#4A2C1D]'}">
+              <span>${metPlace ? '✅' : '⬜'} Upgrade Tempat: ${targetPlaceName}</span>
+              <span>${state.placeLevel + 1}/${w.reqPlaceLevel + 1}</span>
+            </div>
+            <div class="flex justify-between ${metCust ? 'text-[#2E7D32]' : 'text-[#4A2C1D]'}">
+              <span>${metCust ? '✅' : '⬜'} Pelanggan Aktif</span>
+              <span>${fmtNum(Math.min(state.customers, w.reqCustomers))} / ${fmtNum(w.reqCustomers)}</span>
+            </div>
+            <div class="flex justify-between ${metLvl ? 'text-[#2E7D32]' : 'text-[#4A2C1D]'}">
+              <span>${metLvl ? '✅' : '⬜'} Total Level Upgrade</span>
+              <span>${Math.min(getTotalLevel(), w.reqTotalLevels)} / ${w.reqTotalLevels}</span>
+            </div>
+            ${thisWorldComplete ? `<div class="text-[#2E7D32] pt-0.5">🏆 Target ${w.code} Tercapai!</div>` : ''}
+          </div>
+
+          <div class="rival-teaser-box flex items-center justify-between gap-2">
+            <div>
+              <div class="font-display font-bold text-[11px] text-[#4A2C1D]">⚔️ Kompetitor: ${w.competitorName}</div>
+              <div class="text-[10px] font-bold text-[#7B472C]">Sistem duel rival &amp; rebutan pelanggan segera hadir!</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-md bg-[#F0E2B8] border border-[#4A2C1D] text-[9.5px] font-extrabold text-[#4A2C1D] shrink-0">Tahap Pengembangan</span>
+          </div>
+        `;
+
+        const btn = card.querySelector('[data-w-act]');
+        if (btn) btn.addEventListener('click', () => switchOrUnlockWorld(w.id));
+        list.appendChild(card);
+      });
+    }
+
+    function renderActiveTab() {
+      const container = document.getElementById('tab-content');
+      container.innerHTML = '';
+
+      if (state.activeTab === 'upgrade') {
+        UPGRADES.forEach(u => {
+          const lvl = state.upgrades[u.id] || 0;
+          const isMax = lvl >= u.maxLevel;
+          const cost = getUpgradeCost(u);
+          const can = !isMax && state.money >= cost.money && state.customers >= cost.customers;
+
+          const card = document.createElement('div');
+          card.className = 'tb-card';
+          card.innerHTML = `
+            <div class="tb-icon-box">${u.icon}</div>
+            <div class="flex-1 min-w-0">
+              <div class="font-display font-bold text-[13px] text-[#4A2C1D] leading-tight truncate">
+                ${u.name} <span class="text-[#7B472C]">[${lvl}/${u.maxLevel}]</span>
+              </div>
+              <div class="text-[10.5px] font-bold text-[#6E4731] leading-snug mt-0.5">${u.desc}</div>
+              <div class="text-[10px] font-extrabold mt-0.5 ${u.type === 'income' ? 'text-[#2E7D32]' : 'text-[#1E6A8E]'}">
+                Total Bonus: +${lvl * u.bonusPct}% ${u.type === 'income' ? 'Penghasilan' : 'Customer'}
+              </div>
+            </div>
+            <div class="w-[104px] shrink-0 flex flex-col items-end gap-1">
+              ${isMax
+                ? `<span class="px-3 py-1.5 rounded-lg bg-[#4A2C1D] text-[#FEDA50] font-display font-bold text-xs w-full text-center">MAX</span>`
+                : `<div class="text-[10.5px] font-extrabold text-[#4A2C1D] leading-tight text-right">
+                     <div>🪙 ${fmtMoney(cost.money)}</div>
+                     <div class="text-[#1E6A8E]">👥 ${fmtNum(cost.customers)} Plg</div>
+                   </div>
+                   <button data-buy-up="${u.id}" ${can ? '' : 'disabled'} class="tb-btn-green">Tingkatkan</button>`
+              }
+            </div>
+          `;
+          const btn = card.querySelector('[data-buy-up]');
+          if (btn) btn.addEventListener('click', () => buyUpgrade(u.id));
+          container.appendChild(card);
+        });
+
+      } else if (state.activeTab === 'equipment') {
+        EQUIPMENT.forEach(e => {
+          const lvl = state.equipment[e.id] || 0;
+          const isMax = lvl >= e.maxLevel;
+          const cost = getEquipmentCost(e);
+          const can = !isMax && state.money >= cost.money && state.customers >= cost.customers;
+          const tier = getEqTier(lvl);
+          const tierBg = tier === 3
+            ? 'bg-[#FEDA50] text-[#4A2C1D]'
+            : (tier === 2 ? 'bg-[#D6EEFA] text-[#1E6A8E]' : (tier === 1 ? 'bg-[#E8F5E9] text-[#2E7D32]' : 'bg-[#EFE6D4] text-[#7B472C]'));
+
+          const card = document.createElement('div');
+          card.className = 'tb-card';
+          card.innerHTML = `
+            <div class="tb-icon-box" style="${tier === 3 ? 'background:#FEDA50;' : (lvl > 0 ? 'background:#FFF1B8;' : '')}">${e.icon}</div>
+            <div class="flex-1 min-w-0">
+              <div class="font-display font-bold text-[13px] text-[#4A2C1D] leading-tight truncate">
+                ${e.name} <span class="text-[#7B472C]">[${lvl}/${e.maxLevel}]</span>
+              </div>
+              <div class="text-[10.5px] font-bold text-[#6E4731] leading-snug mt-0.5">${e.desc}</div>
+              <span class="inline-block mt-1 px-1.5 py-0.5 rounded text-[9.5px] font-extrabold border border-[#4A2C1D]/25 ${tierBg}">
+                3D: ${getEqTierLabel(lvl)}
+              </span>
+            </div>
+            <div class="w-[104px] shrink-0 flex flex-col items-end gap-1">
+              ${isMax
+                ? `<span class="px-3 py-1.5 rounded-lg bg-[#4A2C1D] text-[#FEDA50] font-display font-bold text-xs w-full text-center">MAX</span>`
+                : `<div class="text-[10.5px] font-extrabold text-[#4A2C1D] leading-tight text-right">
+                     <div>🪙 ${fmtMoney(cost.money)}</div>
+                     <div class="text-[#1E6A8E]">👥 ${fmtNum(cost.customers)} Plg</div>
+                   </div>
+                   <button data-buy-eq="${e.id}" ${can ? '' : 'disabled'} class="tb-btn-green">${lvl === 0 ? 'Beli Alat' : 'Tingkatkan'}</button>`
+              }
+            </div>
+          `;
+          const btn = card.querySelector('[data-buy-eq]');
+          if (btn) btn.addEventListener('click', () => buyEquipment(e.id));
+          container.appendChild(card);
+        });
+
+      } else if (state.activeTab === 'research') {
+        const resHeader = document.createElement('div');
+        resHeader.className = 'px-2.5 py-1.5 rounded-xl bg-[#FEF7E8] border-2 border-[#4A2C1D] flex items-center justify-between text-[11px] font-extrabold text-[#4A2C1D]';
+        resHeader.innerHTML = `
+          <span>🍽️ Etalase &amp; Meja Terisi:</span>
+          <span class="px-2 py-0.5 rounded-md bg-[#FEDA50] border border-[#4A2C1D] font-display">${state.unlockedRecipes.length} / ${RECIPES.length} Menu</span>
+        `;
+        container.appendChild(resHeader);
+
+        RECIPES.forEach(r => {
+          const unlocked = state.unlockedRecipes.includes(r.id);
+          const isRunning = state.activeResearch && state.activeResearch.id === r.id;
+          const can = !unlocked && !state.activeResearch && state.money >= r.costMoney && state.customers >= r.costCustomers;
+
+          let progPct = 0, remSec = 0;
+          if (isRunning) {
+            const elapsed = Date.now() - state.activeResearch.startedAt;
+            progPct = Math.min(100, (elapsed / state.activeResearch.durationMs) * 100);
+            remSec = Math.max(0, (state.activeResearch.durationMs - elapsed) / 1000);
+          }
+
+          const card = document.createElement('div');
+          card.className = 'tb-card';
+          card.innerHTML = `
+            <div class="tb-icon-box" style="${unlocked ? 'background:#FFF1B8;' : ''}">${r.icon}</div>
+            <div class="flex-1 min-w-0">
+              <div class="font-display font-bold text-[13px] text-[#4A2C1D] leading-tight truncate">${r.name}</div>
+              <div class="text-[10.5px] font-bold text-[#6E4731] leading-snug mt-0.5">${r.desc}</div>
+              ${isRunning ? `
+                <div class="mt-1.5 w-full h-3 bg-[#E6D6B0] border border-[#4A2C1D] rounded-full overflow-hidden">
+                  <div id="research-bar-fill" class="h-full bg-[#38B000] transition-all duration-100" style="width:${progPct.toFixed(1)}%"></div>
+                </div>
+                <div id="research-bar-txt" class="text-[10px] font-extrabold text-[#2E7D32] mt-0.5">Meracik resep... ${remSec.toFixed(1)} dtk</div>
+              ` : ''}
+            </div>
+            <div class="w-[104px] shrink-0 flex flex-col items-end gap-1">
+              ${unlocked
+                ? `<span class="px-2 py-1.5 rounded-lg bg-[#2E7D32] text-white font-display font-bold text-[11px] w-full text-center">✓ TERBUKA</span>`
+                : (isRunning
+                    ? `<span class="px-2 py-1.5 rounded-lg bg-[#FEDA50] border border-[#4A2C1D] text-[#4A2C1D] font-display font-bold text-[11px] w-full text-center">RISET...</span>`
+                    : `<div class="text-[10.5px] font-extrabold text-[#4A2C1D] leading-tight text-right">
+                         <div>🪙 ${fmtMoney(r.costMoney)}</div>
+                         <div class="text-[#1E6A8E]">👥 ${fmtNum(r.costCustomers)} Plg</div>
+                       </div>
+                       <button data-buy-res="${r.id}" ${can ? '' : 'disabled'} class="tb-btn-green">Riset (${r.durationSec}s)</button>`
+                  )
+              }
+            </div>
+          `;
+          const btn = card.querySelector('[data-buy-res]');
+          if (btn) btn.addEventListener('click', () => startResearch(r.id));
+          container.appendChild(card);
+        });
+
+      } else if (state.activeTab === 'place') {
+        PLACES.forEach(p => {
+          const owned = state.placeLevel >= p.id;
+          const isCurrent = state.placeLevel === p.id;
+          const isNext = p.id === state.placeLevel + 1;
+          const can = isNext && state.money >= p.costMoney && state.customers >= p.costCustomers;
+
+          const card = document.createElement('div');
+          card.className = 'tb-card';
+          card.innerHTML = `
+            <div class="tb-icon-box" style="${isCurrent ? 'background:#FEDA50;' : ''}">${p.icon}</div>
+            <div class="flex-1 min-w-0">
+              <div class="font-display font-bold text-[13px] text-[#4A2C1D] leading-tight truncate">
+                Lv.${p.id + 1} ${p.name}
+              </div>
+              <div class="text-[10.5px] font-bold text-[#6E4731] leading-snug mt-0.5">${p.desc}</div>
+              <div class="text-[10px] font-extrabold text-[#2E7D32] mt-0.5">
+                Base: ${fmtMoney(p.baseIncome)}/dtk • ${p.baseCustomer}/dtk Plg
+              </div>
+            </div>
+            <div class="w-[104px] shrink-0 flex flex-col items-end gap-1">
+              ${isCurrent
+                ? `<span class="px-2 py-1.5 rounded-lg bg-[#4A2C1D] text-[#FEDA50] font-display font-bold text-[11px] w-full text-center">AKTIF</span>`
+                : (owned
+                    ? `<span class="px-2 py-1.5 rounded-lg bg-[#E6D6B0] text-[#7B472C] font-display font-bold text-[11px] w-full text-center">LEWAT</span>`
+                    : (isNext
+                        ? `<div class="text-[10.5px] font-extrabold text-[#4A2C1D] leading-tight text-right">
+                             <div>🪙 ${fmtMoney(p.costMoney)}</div>
+                             <div class="text-[#1E6A8E]">👥 ${fmtNum(p.costCustomers)} Plg</div>
+                           </div>
+                           <button data-buy-place="${p.id}" ${can ? '' : 'disabled'} class="tb-btn-green">Upgrade</button>`
+                        : `<span class="px-2 py-1.5 rounded-lg bg-[#B9B2A8] text-[#FEF7E8] font-display font-bold text-[11px] w-full text-center">🔒 Kunci</span>`
+                      )
+                  )
+              }
+            </div>
+          `;
+          const btn = card.querySelector('[data-buy-place]');
+          if (btn) btn.addEventListener('click', () => buyPlace(p.id));
+          container.appendChild(card);
+        });
+
+      } else if (state.activeTab === 'rebirth') {
+        const curLvl = getTotalLevel();
+        const target = getRebirthTarget();
+        const pct = Math.min(100, Math.round((curLvl / target) * 100));
+        const ready = curLvl >= target;
+
+        const panel = document.createElement('div');
+        panel.className = 'bg-[#FFF8E8] border-[2.5px] border-[#4A2C1D] rounded-xl p-3 space-y-2.5 shadow';
+        panel.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-display font-bold text-base text-[#4A2C1D]">♻️ Sistem Rebirth (Terpisah dari Tempat)</h3>
+              <p class="text-[11px] font-bold text-[#6E4731]">Bisa dilakukan kapan saja di luar Upgrade Tempat saat target terpenuhi!</p>
+            </div>
+            <div class="px-2.5 py-1 rounded-xl bg-[#FEDA50] border-2 border-[#4A2C1D] text-center shrink-0">
+              <div class="text-[9px] font-extrabold text-[#7B472C]">SAAT INI</div>
+              <div class="font-display font-bold text-sm text-[#4A2C1D]">x${getRebirthMult()}</div>
+            </div>
+          </div>
+
+          <div class="bg-[#FEF7E8] border-2 border-[#4A2C1D]/30 rounded-xl p-2.5 space-y-1.5">
+            <div class="flex justify-between text-xs font-extrabold text-[#4A2C1D]">
+              <span>Target Minimum Total Level:</span>
+              <span>${curLvl} / ${target} (${pct}%)</span>
+            </div>
+            <div class="w-full h-3.5 bg-[#E6D6B0] border-2 border-[#4A2C1D] rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-[#FEDA50] to-[#38B000] transition-all duration-300" style="width:${pct}%"></div>
+            </div>
+            <div class="text-[10px] font-bold text-[#7B472C]">
+              Rincian: Bisnis (${getBizLevels()}) + Alat (${getEqLevels()}) + Riset Menu (${getRecipeCount()})
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-center">
+            <div class="p-2 rounded-xl bg-[#E8F5E9] border-2 border-[#4A2C1D]">
+              <div class="text-[10px] font-extrabold text-[#2E7D32]">PENGHASILAN</div>
+              <div class="font-display font-bold text-sm text-[#4A2C1D]">x${getRebirthMult()} → x${getRebirthMult(state.rebirths + 1)}</div>
+            </div>
+            <div class="p-2 rounded-xl bg-[#D6EEFA] border-2 border-[#4A2C1D]">
+              <div class="text-[10px] font-extrabold text-[#1E6A8E]">CUSTOMER</div>
+              <div class="font-display font-bold text-sm text-[#4A2C1D]">x${getRebirthMult()} → x${getRebirthMult(state.rebirths + 1)}</div>
+            </div>
+          </div>
+
+          <p class="text-[10.5px] font-bold text-[#6E4731] leading-snug">
+            ℹ️ Reset: Uang, Pelanggan, Upgrade Bisnis, Alat, Riset, &amp; Tempat kembali ke awal.<br/>
+            ✅ Tetap Disimpan: <strong>Pengali Permanen 2× lipat</strong>, <strong>World Terbuka</strong>, &amp; <strong>Logo Kustom</strong>.
+          </p>
+
+          <button id="btn-do-rebirth" ${ready ? '' : 'disabled'} class="tb-btn-rebirth w-full py-2.5 text-sm">
+            ${ready ? `✨ REBIRTH SEKARANG (Jadi x${getRebirthMult(state.rebirths + 1)}!)` : `🔒 Butuh ${target - curLvl} Level Lagi`}
+          </button>
+        `;
+        panel.querySelector('#btn-do-rebirth').addEventListener('click', () => {
+          openModal(
+            '♻️ Konfirmasi Rebirth',
+            `Yakin ingin melakukan <strong>Rebirth #${state.rebirths + 1}</strong>?<br/><br/>Penghasilan &amp; jumlah Customer akan menjadi <strong>x${getRebirthMult(state.rebirths + 1)} permanen</strong>! Logo kustom &amp; World terbuka tetap aman.`,
+            [
+              { text: 'Batal', cls: 'stage-mini-btn', onClick: closeModal },
+              { text: 'Ya, Rebirth!', cls: 'tb-btn-green !w-auto px-4', onClick: () => { closeModal(); executeRebirth(); } }
+            ]
+          );
+        });
+        container.appendChild(panel);
+      }
+    }
+
+    // ---------- 13. MODAL, SAVE & LOAD ----------
+    function openModal(title, htmlBody, actions = []) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = htmlBody;
+      const actEl = document.getElementById('modal-actions');
+      actEl.innerHTML = '';
+      actions.forEach(a => {
+        const b = document.createElement('button');
+        b.className = a.cls;
+        b.textContent = a.text;
+        b.addEventListener('click', a.onClick);
+        actEl.appendChild(b);
+      });
+      const m = document.getElementById('custom-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal() {
+      const m = document.getElementById('custom-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function saveGame() {
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function loadGame() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const def = defaultState();
+          state = {
+            ...def,
+            ...parsed,
+            upgrades: { ...def.upgrades, ...(parsed.upgrades || {}) },
+            equipment: { ...def.equipment, ...(parsed.equipment || {}) },
+            unlockedRecipes: Array.isArray(parsed.unlockedRecipes) ? parsed.unlockedRecipes : [],
+            unlockedWorlds: Array.isArray(parsed.unlockedWorlds) && parsed.unlockedWorlds.length > 0 ? parsed.unlockedWorlds : [0],
+            completedWorlds: Array.isArray(parsed.completedWorlds) ? parsed.completedWorlds : []
+          };
+          if (state.placeLevel < 0 || state.placeLevel >= PLACES.length) state.placeLevel = 0;
+          if (state.activeWorld < 0 || state.activeWorld >= WORLDS.length) state.activeWorld = 0;
+        }
+      } catch (e) {
+        state = defaultState();
+      }
+      drawDefaultLogo();
+      try {
+        const savedLogo = localStorage.getItem(LOGO_KEY);
+        if (savedLogo) applyCustomLogo(savedLogo, false);
+      } catch (e) {}
+      updateMenuBoardTexture();
+    }
+
+    // ---------- 14. MAIN ANIMATION & PASSIVE INCOME LOOP ----------
+    let lastFrameTime = 0;
+    let uiRefreshAccum = 0;
+    let custSpawnAccum = 0;
+    let saveAccum = 0;
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+      if (!lastFrameTime) lastFrameTime = now;
+      const dt = Math.min(0.1, (now - lastFrameTime) / 1000);
+      lastFrameTime = now;
+
+      // Stable Passive Economy
+      state.money += getIncomePerSec() * dt;
+      state.customers += getCustomerPerSec() * dt;
+
+      // Active Research Timer Check
+      if (state.activeResearch) {
+        const elapsed = Date.now() - state.activeResearch.startedAt;
+        if (elapsed >= state.activeResearch.durationMs) {
+          completeActiveResearch();
+        } else if (state.activeTab === 'research') {
+          const fill = document.getElementById('research-bar-fill');
+          const txt = document.getElementById('research-bar-txt');
+          const pct = Math.min(100, (elapsed / state.activeResearch.durationMs) * 100);
+          const rem = Math.max(0, (state.activeResearch.durationMs - elapsed) / 1000);
+          if (fill) fill.style.width = pct.toFixed(1) + '%';
+          if (txt) txt.textContent = `Meracik resep... ${rem.toFixed(1)} dtk`;
+        }
+      }
+
+      // Auto-Spawn 3D Street Customers
+      const spawnInterval = Math.max(0.55, 2.5 / (1 + Math.log10(1 + getCustomerPerSec())));
+      custSpawnAccum += dt;
+      if (custSpawnAccum >= spawnInterval) {
+        custSpawnAccum = 0;
+        spawnCustomer(false);
+      }
+
+      // Smooth Camera Interpolation
+      cam.tiltOffset *= Math.pow(0.18, dt);
+      const goalX = cam.tgtX + cam.tiltOffset;
+      cam.curX += (goalX - cam.curX) * Math.min(1, dt * 6);
+      cam.curY += (cam.tgtY - cam.curY) * Math.min(1, dt * 6);
+      cam.curZ += (cam.tgtZ - cam.curZ) * Math.min(1, dt * 6);
+      cam.lookX += (cam.tgtLookX - cam.lookX) * Math.min(1, dt * 6);
+      cam.lookY += (cam.tgtLookY - cam.lookY) * Math.min(1, dt * 6);
+      cam.lookZ += (cam.tgtLookZ - cam.lookZ) * Math.min(1, dt * 6);
+      camera.position.set(cam.curX, cam.curY, cam.curZ);
+      camera.lookAt(cam.lookX, cam.lookY, cam.lookZ);
+
+      // Building Bounce
+      if (buildingBounce > 0) {
+        buildingBounce = Math.max(0, buildingBounce - dt * 4.5);
+        const s = 1 + Math.sin(buildingBounce * Math.PI) * 0.08;
+        buildingGroup.scale.set(1 / Math.sqrt(s), s, 1 / Math.sqrt(s));
+      } else {
+        buildingGroup.scale.set(1, 1, 1);
+      }
+
+      // Penguin Idle Bob + Tap Jump
+      const bob = Math.sin(now * 0.005) * 0.05;
+      let jY = 0;
+      if (penguinJump > 0) {
+        penguinJump = Math.max(0, penguinJump - dt * 3.8);
+        jY = Math.sin(penguinJump * Math.PI) * 0.55;
+      }
+      penguinGroup.position.y = 0.14 + Math.max(0, bob) + jY;
+      penguinGroup.rotation.z = Math.sin(now * 0.004) * 0.05;
+
+      // Animate Upgraded 3D Equipment (Spinning Mixer Whisk & Pulsing Oven Glow)
+      for (let i = 0; i < animatedProps.length; i++) {
+        const prop = animatedProps[i];
+        if (prop.type === 'spinY') {
+          prop.mesh.rotation.y += dt * prop.speed;
+        } else if (prop.type === 'ovenGlow' && prop.mesh.material) {
+          prop.mesh.material.emissiveIntensity = prop.base + Math.sin(now * 0.0055 + i) * 0.25;
+        }
+      }
+
+      // Update Running 3D Customers
+      for (let i = customers3D.length - 1; i >= 0; i--) {
+        const c = customers3D[i];
+        c.bobPhase += dt * 11;
+        if (c.phase === 'arrive') {
+          c.mesh.position.x += c.dir * c.speed * dt;
+          c.mesh.position.y = 0.14 + Math.abs(Math.sin(c.bobPhase)) * 0.09;
+          if ((c.dir > 0 && c.mesh.position.x >= c.stopX) || (c.dir < 0 && c.mesh.position.x <= c.stopX)) {
+            c.phase = 'wait';
+            c.mesh.rotation.y = Math.PI;
+          }
+        } else if (c.phase === 'wait') {
+          c.waitTime -= dt;
+          c.mesh.position.y = 0.14 + Math.abs(Math.sin(c.bobPhase * 0.6)) * 0.05;
+          if (c.waitTime <= 0) {
+            c.phase = 'leave';
+            c.bag.visible = true;
+            c.mesh.rotation.y = c.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+          }
+        } else {
+          c.mesh.position.x += c.dir * c.speed * 1.15 * dt;
+          c.mesh.position.y = 0.14 + Math.abs(Math.sin(c.bobPhase)) * 0.10;
+          if (Math.abs(c.mesh.position.x) > 6.4) {
+            customerGroup.remove(c.mesh);
+            customers3D.splice(i, 1);
+          }
+        }
+      }
+
+      // Update Particle Bursts
+      for (let i = particles3D.length - 1; i >= 0; i--) {
+        const p = particles3D[i];
+        p.life -= dt;
+        p.vy -= 9.2 * dt;
+        p.mesh.position.x += p.vx * dt;
+        p.mesh.position.y += p.vy * dt;
+        p.mesh.position.z += p.vz * dt;
+        p.mesh.rotation.y += dt * 8;
+        p.mesh.scale.setScalar(Math.max(0.01, p.life));
+        if (p.life <= 0) {
+          particleGroup.remove(p.mesh);
+          particles3D.splice(i, 1);
+        }
+      }
+
+      renderer.render(scene, camera);
+
+      // Periodic HUD & Affordability Refresh
+      uiRefreshAccum += dt;
+      if (uiRefreshAccum >= 0.25) {
+        uiRefreshAccum = 0;
+        updateHUD();
+        updateWorldRail();
+        if (state.activeTab !== 'research' || !state.activeResearch) {
+          renderActiveTab();
+        }
+      }
+
+      saveAccum += dt;
+      if (saveAccum >= 5) {
+        saveAccum = 0;
+        saveGame();
+      }
+    }
+
+    // ---------- 15. EVENT BINDINGS & STARTUP ----------
+    function bindUI() {
+      // Tab Navigation
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.activeTab = btn.dataset.tab;
+          sfx.pop();
+          renderActiveTab();
+        });
+      });
+
+      // Custom Logo Upload
+      const logoInput = document.getElementById('logo-file-input');
+      document.getElementById('btn-upload-logo').addEventListener('click', () => logoInput.click());
+      logoInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => applyCustomLogo(ev.target.result, true);
+        reader.readAsDataURL(file);
+        logoInput.value = '';
+      });
+
+      // Time of Day Toggle (Day -> Sunset -> Night)
+      document.getElementById('btn-time-mode').addEventListener('click', () => {
+        const nextIdx = (TIME_MODES.indexOf(state.timeMode) + 1) % TIME_MODES.length;
+        applyTimeMode(TIME_MODES[nextIdx], true);
+        sfx.pop();
+      });
+
+      // Sound Toggle
+      document.getElementById('btn-sound').addEventListener('click', (e) => {
+        sfx.muted = !sfx.muted;
+        e.currentTarget.textContent = sfx.muted ? '🔇' : '🔊';
+        if (!sfx.muted) sfx.pop();
+      });
+
+      // Interior Zoom Toggle
+      document.getElementById('btn-cam-view').addEventListener('click', () => {
+        state.cameraMode = state.cameraMode === 'front' ? 'interior' : 'front';
+        updateCameraTargets();
+        sfx.pop();
+      });
+
+      // World Map Modal
+      document.getElementById('btn-open-world-map').addEventListener('click', () => {
+        sfx.pop();
+        openWorldModal();
+      });
+      document.getElementById('btn-world-ready-pill').addEventListener('click', () => {
+        sfx.pop();
+        openWorldModal();
+      });
+      document.getElementById('world-modal-close').addEventListener('click', closeWorldModal);
+      document.getElementById('world-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'world-modal') closeWorldModal();
+      });
+
+      // Settings Modal
+      document.getElementById('btn-settings').addEventListener('click', () => {
+        openModal(
+          '⚙️ Pengaturan Game',
+          `Progres tersimpan otomatis setiap 5 detik.<br/><br/>
+           • <strong>Rebirth:</strong> #${state.rebirths} (x${getRebirthMult()})<br/>
+           • <strong>World Aktif:</strong> ${getCurrentWorld().code} — ${getCurrentWorld().name}<br/>
+           • <strong>Menu Terbuka:</strong> ${state.unlockedRecipes.length} / ${RECIPES.length}`,
+          [
+            {
+              text: 'Reset Logo',
+              cls: 'stage-mini-btn',
+              onClick: () => {
+                try { localStorage.removeItem(LOGO_KEY); } catch (e) {}
+                drawDefaultLogo();
+                closeModal();
+                showToast('Logo dikembalikan ke default Lemon Bread.');
+              }
+            },
+            {
+              text: 'Reset Semua',
+              cls: 'stage-mini-btn !bg-[#FFE4E6] !text-[#9F1239]',
+              onClick: () => {
+                try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+                state = defaultState();
+                updateMenuBoardTexture();
+                buildWorldEnvironment(0);
+                buildCurrentPlace(0);
+                updateCameraTargets();
+                updateTickerText();
+                updateHUD();
+                updateWorldRail();
+                renderActiveTab();
+                closeModal();
+                showToast('Game di-reset ke awal!');
+              }
+            },
+            { text: 'Tutup', cls: 'tb-btn-green !w-auto px-3', onClick: closeModal }
+          ]
+        );
+      });
+
+      document.getElementById('modal-close').addEventListener('click', closeModal);
+      document.getElementById('custom-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'custom-modal') closeModal();
+      });
+    }
+
+    window.onload = function () {
+      loadGame();
+      initThree();
+      bindUI();
+      updateTickerText();
+      updateHUD();
+      updateWorldRail();
+      renderActiveTab();
+      requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+</html>
