@@ -7,21 +7,28 @@ const googleDriveRootFolderUrl =
 const googleDrivePhotographyFolderUrl =
   "https://drive.google.com/drive/folders/11QlaOo-vYYHgZh9QWuJtIk34s3eGIk81?usp=sharing";
 
-function buildDriveImageUrl(fileId, width) {
-  const size = width || 2400;
-  return "https://lh3.googleusercontent.com/d/" + encodeURIComponent(fileId) + "=w" + size;
+function buildDriveImageUrl(fileId, width, useWebp = true) {
+  const size = width || 1600;
+  const suffix = useWebp === false ? "" : "-rw";
+  return "https://lh3.googleusercontent.com/d/" + encodeURIComponent(fileId) + "=w" + size + suffix;
 }
 
 function buildDriveGallerySet(fileIds, coverFileId) {
   const resolvedCoverId = coverFileId || fileIds[0];
   return {
-    coverImage: buildDriveImageUrl(resolvedCoverId, 2400),
-    previewCoverImage: buildDriveImageUrl(resolvedCoverId, 960),
-    images: fileIds.map(function (id) {
-      return buildDriveImageUrl(id, 2400);
+    coverImage: buildDriveImageUrl(resolvedCoverId, 1600),
+    previewCoverImage: buildDriveImageUrl(resolvedCoverId, 720),
+    thumbImages: fileIds.map(function (id) {
+      return buildDriveImageUrl(id, 420);
     }),
     previewImages: fileIds.map(function (id) {
-      return buildDriveImageUrl(id, 960);
+      return buildDriveImageUrl(id, 720);
+    }),
+    images: fileIds.map(function (id) {
+      return buildDriveImageUrl(id, 1600);
+    }),
+    zoomImages: fileIds.map(function (id) {
+      return buildDriveImageUrl(id, 2400);
     })
   };
 }
@@ -457,8 +464,10 @@ window.photographyArchive = [
     folderLink: "https://drive.google.com/drive/folders/15MBMDMBm1nwXZnqcYywys93gueJ2IjPi?usp=sharing",
     coverImage: january2026TeamBuildingSet.coverImage,
     previewCoverImage: january2026TeamBuildingSet.previewCoverImage,
+    thumbImages: january2026TeamBuildingSet.thumbImages,
+    previewImages: january2026TeamBuildingSet.previewImages,
     images: january2026TeamBuildingSet.images,
-    previewImages: january2026TeamBuildingSet.previewImages
+    zoomImages: january2026TeamBuildingSet.zoomImages
   },
   {
     year: 2026,
@@ -472,8 +481,10 @@ window.photographyArchive = [
     folderLink: "https://drive.google.com/drive/folders/10n9W2Mv6-DovS9pPLOHvzSr8M87xy9Ub?usp=sharing",
     coverImage: january2026HaflahSet.coverImage,
     previewCoverImage: january2026HaflahSet.previewCoverImage,
+    thumbImages: january2026HaflahSet.thumbImages,
+    previewImages: january2026HaflahSet.previewImages,
     images: january2026HaflahSet.images,
-    previewImages: january2026HaflahSet.previewImages
+    zoomImages: january2026HaflahSet.zoomImages
   },
   {
     year: 2025,
@@ -487,8 +498,10 @@ window.photographyArchive = [
     folderLink: "https://drive.google.com/drive/folders/1mWzdbQojIV9fJrcZFQJjRvVzAD5pumRB?usp=sharing",
     coverImage: november2025HaflahSet.coverImage,
     previewCoverImage: november2025HaflahSet.previewCoverImage,
+    thumbImages: november2025HaflahSet.thumbImages,
+    previewImages: november2025HaflahSet.previewImages,
     images: november2025HaflahSet.images,
-    previewImages: november2025HaflahSet.previewImages
+    zoomImages: november2025HaflahSet.zoomImages
   },
   {
     year: 2024,
@@ -502,8 +515,10 @@ window.photographyArchive = [
     folderLink: "https://drive.google.com/drive/folders/1ow0nRlWZW5C2WXh5lsH9n3BmA48iK7sl?usp=sharing",
     coverImage: cosplayDraft2024RandomSet.coverImage,
     previewCoverImage: cosplayDraft2024RandomSet.previewCoverImage,
-    images: cosplayDraft2024RandomSet.images,
+    thumbImages: cosplayDraft2024RandomSet.thumbImages,
     previewImages: cosplayDraft2024RandomSet.previewImages,
+    images: cosplayDraft2024RandomSet.images,
+    zoomImages: cosplayDraft2024RandomSet.zoomImages,
     sorts: [
       {
         id: "random-photography",
@@ -513,8 +528,10 @@ window.photographyArchive = [
         folderLink: "https://drive.google.com/drive/folders/1ow0nRlWZW5C2WXh5lsH9n3BmA48iK7sl?usp=sharing",
         coverImage: cosplayDraft2024RandomSet.coverImage,
         previewCoverImage: cosplayDraft2024RandomSet.previewCoverImage,
+        thumbImages: cosplayDraft2024RandomSet.thumbImages,
+        previewImages: cosplayDraft2024RandomSet.previewImages,
         images: cosplayDraft2024RandomSet.images,
-        previewImages: cosplayDraft2024RandomSet.previewImages
+        zoomImages: cosplayDraft2024RandomSet.zoomImages
       },
       {
         id: "fe-d-ri",
@@ -524,8 +541,10 @@ window.photographyArchive = [
         folderLink: "https://drive.google.com/drive/folders/1GGKAHgsmnUFOnlGNBIgVPhzrhmefWge9?usp=sharing",
         coverImage: cosplayDraftFedriSet.coverImage,
         previewCoverImage: cosplayDraftFedriSet.previewCoverImage,
+        thumbImages: cosplayDraftFedriSet.thumbImages,
+        previewImages: cosplayDraftFedriSet.previewImages,
         images: cosplayDraftFedriSet.images,
-        previewImages: cosplayDraftFedriSet.previewImages
+        zoomImages: cosplayDraftFedriSet.zoomImages
       },
       {
         id: "marcelia-ellia",
@@ -535,8 +554,10 @@ window.photographyArchive = [
         folderLink: "https://drive.google.com/drive/folders/1pOuhOvAqekCsbNbYQt_OWX4RHhrZV4WQ?usp=sharing",
         coverImage: cosplayDraftMarceliaSet.coverImage,
         previewCoverImage: cosplayDraftMarceliaSet.previewCoverImage,
+        thumbImages: cosplayDraftMarceliaSet.thumbImages,
+        previewImages: cosplayDraftMarceliaSet.previewImages,
         images: cosplayDraftMarceliaSet.images,
-        previewImages: cosplayDraftMarceliaSet.previewImages
+        zoomImages: cosplayDraftMarceliaSet.zoomImages
       },
       {
         id: "mrizky-04",
@@ -546,8 +567,10 @@ window.photographyArchive = [
         folderLink: "https://drive.google.com/drive/folders/1OsvnQW64KpSU0o7D6x1OUGS7KblmHlFM?usp=sharing",
         coverImage: cosplayDraftMrizkySet.coverImage,
         previewCoverImage: cosplayDraftMrizkySet.previewCoverImage,
+        thumbImages: cosplayDraftMrizkySet.thumbImages,
+        previewImages: cosplayDraftMrizkySet.previewImages,
         images: cosplayDraftMrizkySet.images,
-        previewImages: cosplayDraftMrizkySet.previewImages
+        zoomImages: cosplayDraftMrizkySet.zoomImages
       },
       {
         id: "fina-rina",
@@ -557,8 +580,10 @@ window.photographyArchive = [
         folderLink: "https://drive.google.com/drive/folders/1baULtvczJAj8PFoxw-lFjBaEjQmvakgL?usp=sharing",
         coverImage: cosplayDraftFinaRinaSet.coverImage,
         previewCoverImage: cosplayDraftFinaRinaSet.previewCoverImage,
+        thumbImages: cosplayDraftFinaRinaSet.thumbImages,
+        previewImages: cosplayDraftFinaRinaSet.previewImages,
         images: cosplayDraftFinaRinaSet.images,
-        previewImages: cosplayDraftFinaRinaSet.previewImages
+        zoomImages: cosplayDraftFinaRinaSet.zoomImages
       }
     ]
   }

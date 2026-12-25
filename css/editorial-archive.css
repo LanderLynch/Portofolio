@@ -569,20 +569,25 @@ body.desktop-nav-topbar .nav-link-item {
 }
 
 .project-card {
+  position: relative;
+  cursor: pointer;
   border-radius: 3px !important;
   background: var(--ed-card) !important;
   border: 1px solid var(--ed-line) !important;
   box-shadow: none !important;
   padding: 0.75rem !important;
-  transition: border-color 0.2s ease !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
 }
 
-.project-card:hover {
+.project-card:hover,
+.project-card:focus-within {
   transform: none !important;
   border-color: var(--ed-accent) !important;
+  box-shadow: 0 10px 26px rgba(48, 34, 29, 0.08) !important;
 }
 
-.project-image {
+.project-card .project-image {
+  position: static !important;
   border-radius: 2px !important;
   overflow: hidden;
   border: 1px solid #DFDAD0;
@@ -595,6 +600,7 @@ body.desktop-nav-topbar .nav-link-item {
   height: auto !important;
 }
 
+.project-card .project-image.project-image-logo-white,
 .project-image.project-image-logo-white {
   background: #FFFFFF !important;
   padding: 0 !important;
@@ -608,7 +614,17 @@ body.desktop-nav-topbar .nav-link-item {
   display: block;
 }
 
-.project-content {
+.project-card .project-image,
+.project-card .project-image img {
+  pointer-events: none;
+}
+
+.project-card .project-overlay {
+  pointer-events: none;
+}
+
+.project-card .project-content {
+  position: static !important;
   padding: 0.85rem 0.2rem 0.25rem !important;
   gap: 0.45rem !important;
 }
@@ -650,6 +666,43 @@ body.desktop-nav-topbar .nav-link-item {
 .view-project-btn {
   padding: 0.55rem 0.85rem !important;
   margin-top: 0.3rem !important;
+}
+
+.project-card .view-project-btn {
+  position: static !important;
+  transform: none !important;
+  will-change: auto !important;
+}
+
+.project-card .view-project-btn:hover,
+.project-card .view-project-btn:focus,
+.project-card .view-project-btn:active {
+  transform: none !important;
+}
+
+.project-card:hover .view-project-btn {
+  border-color: var(--ed-accent) !important;
+  color: var(--ed-accent) !important;
+}
+
+.project-card .view-project-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.project-card .view-project-btn:focus-visible {
+  outline: 2px solid var(--ed-accent);
+  outline-offset: 3px;
+}
+
+.project-card .quick-action-btn,
+.project-card .project-delete-btn {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
 }
 
 /* Pause Motion Support */
@@ -810,6 +863,7 @@ body.archive-reduced-motion *::after {
 .footer-archive-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.75rem 1.5rem;
   padding: 1.25rem 0;
   margin-bottom: 1.25rem;

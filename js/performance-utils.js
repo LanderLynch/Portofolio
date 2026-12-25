@@ -135,36 +135,77 @@
     });
   }
 
-  function registerServiceWorker() {
+  function cleanupLegacyServiceWorkerAndCaches() {
+    const RELOAD_GUARD_KEY = "portfolio-sw-cleaned-v56";
+    let reloaded = false;
+
+    function reloadOnce() {
+      if (reloaded) {
+        return;
+      }
+
+      try {
+        if (window.sessionStorage.getItem(RELOAD_GUARD_KEY) === "1") {
+          return;
+        }
+        window.sessionStorage.setItem(RELOAD_GUARD_KEY, "1");
+      } catch (error) {
+        // Ignore storage errors in private/restricted browsing contexts.
+      }
+
+      reloaded = true;
+      window.location.reload();
+    }
+
+    if ("caches" in window && typeof window.caches.keys === "function") {
+      window.caches.keys()
+        .then((keys) =>
+          Promise.all(
+            keys
+              .filter((key) => key.startsWith("portfolio-"))
+              .map((key) => window.caches.delete(key))
+          )
+        )
+        .catch(() => {
+          // Ignore Cache Storage access errors.
+        });
+    }
+
     if (!("serviceWorker" in navigator) || window.location.protocol === "file:") {
       return;
     }
 
     const hadController = Boolean(navigator.serviceWorker.controller);
-    let refreshing = false;
 
-    navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (!hadController || refreshing) {
-        return;
+    navigator.serviceWorker.addEventListener("message", (event) => {
+      if (hadController && event.data && event.data.type === "SW_CACHE_CLEARED") {
+        reloadOnce();
       }
-      refreshing = true;
-      window.location.reload();
-    });
-
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/performance-sw.js", { updateViaCache: "none" })
-        .then((registration) => registration.update())
-        .catch((error) => {
-          console.warn("Performance service worker registration failed.", error);
-        });
     }, { once: true });
+
+    navigator.serviceWorker.getRegistrations()
+      .then((registrations) => {
+        if (!registrations.length) {
+          return false;
+        }
+        return Promise.all(registrations.map((registration) => registration.unregister()))
+          .then((results) => results.some(Boolean));
+      })
+      .then((didUnregister) => {
+        if (didUnregister && hadController) {
+          reloadOnce();
+        }
+      })
+      .catch(() => {
+        // Ignore service worker cleanup errors.
+      });
   }
 
   function initPerformanceUtilities() {
     applyImageOptimizations(document);
     observeDeferredImages(document);
     observeMutations();
-    registerServiceWorker();
+    cleanupLegacyServiceWorkerAndCaches();
   }
 
   if (document.readyState === "loading") {

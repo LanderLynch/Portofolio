@@ -4,407 +4,1498 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="../assets/logo-preview/logo-lemon.png" />
-  <title>Honkai: Star Rail E-Money Transit Series - Jona Setiawan</title>
+  <title>Honkai: Star Rail E-Money Transit Series: Jona Setiawan</title>
   <script src="../../js/theme-init.js"></script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="../../css/zoom-controls.css">
-  <link rel="stylesheet" href="../../css/theme-palettes.css">
   <style>
     :root,
     :root[data-theme="light"],
     :root[data-theme="blue"],
     :root[data-theme="galaxy"] {
-      color-scheme: light;
-      --bg: #F3EDE3;
-      --bg-alt: #EFE7DC;
-      --surface: #FBF8F3;
-      --panel-bg: #F8F4ED;
-      --panel-bg-strong: rgba(248, 244, 237, 0.96);
-      --panel-soft: #F3EDE3;
-      --panel-soft-alt: #EFE7DC;
-      --border: #DCCFC0;
-      --border-strong: #C8B6A5;
-      --text: #30221D;
-      --muted: #76655A;
-      --accent: #B84F38;
-      --accent-strong: #983E2B;
-      --accent-soft: rgba(184, 79, 56, 0.11);
-      --accent-label-text: #983E2B;
-      --button-primary-text: #FAF6F0;
-      --secondary-button-bg: #EFE7DC;
-      --shadow: 0 8px 24px rgba(65, 43, 31, 0.045);
+      color-scheme: dark;
+      --bg: #090D18;
+      --bg-deep: #060911;
+      --surface: #11172A;
+      --panel-bg: #11172A;
+      --panel-bg-strong: rgba(9, 13, 24, 0.88);
+      --card-stage: #172038;
+      --border: rgba(230, 194, 122, 0.20);
+      --border-strong: rgba(230, 194, 122, 0.44);
+      --border-subtle: rgba(166, 179, 202, 0.16);
+      --text: #F2F5FB;
+      --muted: #A6B3CA;
+      --accent: #E6C27A;
+      --accent-strong: #F2D492;
+      --accent-soft: rgba(230, 194, 122, 0.12);
+      --cyan: #6CC2EB;
+      --cyan-soft: rgba(108, 194, 235, 0.11);
+      --cyan-border: rgba(108, 194, 235, 0.30);
+      --button-primary-text: #090D18;
+      --secondary-button-bg: #172038;
+      --shadow: 0 22px 54px rgba(2, 5, 12, 0.50);
+      --font-display: "Space Grotesk", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-pill: 999px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
+
     body {
-      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
+      font-family: var(--font-body);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.65;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 68% 42% at 82% -6%, rgba(108, 194, 235, 0.085), transparent 62%),
+        radial-gradient(ellipse 62% 38% at 14% 2%, rgba(230, 194, 122, 0.075), transparent 58%),
+        linear-gradient(180deg, #0C1222 0%, var(--bg) 46%, var(--bg-deep) 100%);
+      overflow-x: clip;
     }
-    a { color: inherit; }
-    img { display: block; max-width: 100%; height: auto; }
 
+    a {
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a[href],
+    button,
+    summary,
+    select,
+    [role="button"] {
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 1rem;
+      z-index: 2000;
+      padding: 0.65rem 1.1rem;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: var(--button-primary-text);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    /* Native bridge for css/zoom-controls.css */
     .project-detail-page .page-zoom-toggle,
     .project-detail-page .page-zoom-step,
     .project-detail-page .page-zoom-value,
     .project-detail-page .page-zoom-panel,
     .project-detail-page .zoom-theme-btn {
-      border-color: var(--border-strong) !important;
-      color: var(--text) !important;
-      background: var(--panel-bg) !important;
-      box-shadow: var(--shadow) !important;
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--panel-bg);
+      box-shadow: var(--shadow);
     }
 
-    .project-detail-page .page-zoom-panel { background: var(--panel-bg) !important; }
-    .project-detail-page .page-zoom-label { color: var(--muted) !important; }
-    .project-detail-page .page-zoom-value { background: var(--secondary-button-bg) !important; }
+    .project-detail-page .page-zoom-label {
+      color: var(--muted);
+    }
+
+    .project-detail-page .page-zoom-value {
+      background: var(--secondary-button-bg);
+    }
+
     .project-detail-page .page-zoom-toggle:hover,
     .project-detail-page .page-zoom-step:hover,
     .project-detail-page .page-zoom-value:hover,
-    .project-detail-page .zoom-theme-btn:hover { border-color: var(--accent) !important; }
-    .project-detail-page .zoom-theme-btn.is-active {
-      background: var(--accent-strong) !important;
-      color: var(--button-primary-text) !important;
-      border-color: transparent !important;
+    .project-detail-page .zoom-theme-btn:hover {
+      border-color: var(--accent);
     }
 
+    .project-detail-page .zoom-theme-btn.is-active {
+      background: var(--accent);
+      color: var(--button-primary-text);
+      border-color: transparent;
+    }
+
+    /* Sticky Topbar (blur strictly limited to floating chrome + dialog backdrop) */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 1000;
-      padding: 0.9rem 2rem;
       background: var(--panel-bg-strong);
       border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
 
     .nav-container,
     .hero-shell,
     .story-shell,
-    .closing-shell { width: min(1200px, calc(100% - 3rem)); margin: 0 auto; }
+    .closing-wrap,
+    .site-footer-inner {
+      width: min(1240px, calc(100% - 3rem));
+      margin-inline: auto;
+    }
 
-    .nav-container { display: flex; align-items: center; justify-content: space-between; }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 0;
+    }
 
     .back-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.65rem;
       min-height: 44px;
-      padding: 0.55rem 1.25rem;
-      border-radius: 999px;
+      padding: 0.45rem 1.15rem 0.45rem 0.55rem;
+      border-radius: var(--radius-pill);
       text-decoration: none;
-      color: var(--text);
       background: var(--surface);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
+      color: var(--text);
       font-size: 0.88rem;
       font-weight: 600;
+      white-space: nowrap;
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .back-btn:hover { border-color: var(--accent); background: var(--panel-soft-alt); }
-    .back-btn-logo { width: 1.55rem; height: 1.55rem; border-radius: 50%; object-fit: cover; }
+    .back-btn:hover {
+      border-color: var(--accent);
+      background: var(--card-stage);
+    }
 
+    .back-btn-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .chapter-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      border: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .chapter-link:hover {
+      color: var(--text);
+      border-color: var(--border);
+      background: var(--surface);
+    }
+
+    .chapter-link span {
+      color: var(--cyan);
+    }
+
+    /* Hero Split Showcase */
     .hero {
-      padding: 4.5rem 0 2.5rem;
-      background: transparent;
+      padding: 3.25rem 0 2.25rem;
     }
 
     .hero-shell {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: 1.75rem;
-      align-items: stretch;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 2.25rem;
+      align-items: center;
     }
 
-    .hero-copy,
-    .meta-card,
-    .summary-card,
-    .section-card,
-    .process-card,
-    .gallery-card,
-    .note-card,
-    .closing-shell {
-      background: var(--panel-bg);
-      border: 1px solid var(--border);
-      box-shadow: none;
-      border-radius: 3px;
+    .hero-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
     }
-
-    .hero-copy { display: flex; flex-direction: column; justify-content: center; gap: 1.15rem; padding: 2.25rem; }
 
     .hero-kicker {
-      color: var(--accent-strong);
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
+      color: var(--cyan);
     }
 
-    .hero h1,
-    .section-title,
-    .closing-copy h2 {
-      font-family: "Cormorant Garamond", "Georgia", serif;
-      font-weight: 600;
-      color: var(--text);
+    .kicker-rail {
+      width: 1.5rem;
+      height: 1px;
+      background: var(--cyan);
+      display: inline-block;
     }
 
     .hero h1 {
-      font-size: clamp(2.5rem, 4.6vw, 3.9rem);
-      line-height: 1.03;
-      letter-spacing: -0.02em;
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 3.85vw, 3.45rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: var(--text);
     }
 
     .hero-description {
       max-width: 58ch;
-      font-family: "Lora", "Georgia", serif;
-      font-size: 1.02rem;
-      line-height: 1.65;
+      font-size: 1rem;
+      line-height: 1.7;
       color: var(--muted);
     }
 
     .hero-meta {
+      width: 100%;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.75rem;
-      padding-top: 0.5rem;
+      padding: 1rem 0;
       border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
 
-    .meta-card {
-      padding: 0.85rem 1rem;
-      background: var(--surface);
-      display: grid;
-      gap: 0.25rem;
+    .meta-item {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
     }
 
-    .meta-label { color: var(--muted); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; }
-    .meta-value { color: var(--text); font-weight: 700; font-size: 0.96rem; }
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
 
-    .tech-stack { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .meta-value {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
     .tech-tag {
       display: inline-flex;
       align-items: center;
-      padding: 0.38rem 0.85rem;
-      border-radius: 999px;
-      background: var(--panel-soft-alt);
+      padding: 0.36rem 0.78rem;
+      border-radius: var(--radius-md);
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 500;
     }
 
-    .hero-image {
-      padding: 0.85rem;
-      background: var(--panel-bg);
-      border: 1px solid var(--border);
-      border-radius: 3px;
+    .tech-tag--mono {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border-color: var(--cyan-border);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 0.2rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.7rem 1.35rem;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--button-primary-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: var(--card-stage);
+    }
+
+    /* Collector Card Showcase + Interactive Inspector */
+    .collector-showcase {
+      min-width: 0;
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .collector-header {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1.15rem;
+      background: rgba(23, 32, 56, 0.85);
+      border-bottom: 1px solid var(--border);
     }
 
-    .hero-image img {
+    .collector-route {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      min-width: 0;
+    }
+
+    .collector-route-code {
+      color: var(--cyan);
+    }
+
+    .inspector-zoom-hint {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .collector-stage {
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(230, 194, 122, 0.08), transparent 68%),
+        var(--card-stage);
+      padding: 1.15rem;
+    }
+
+    .stage-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0D1322;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Corner registration ticks evoking physical print crop marks */
+    .stage-frame::before,
+    .stage-frame::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      pointer-events: none;
+      z-index: 2;
+      border-color: rgba(230, 194, 122, 0.55);
+      border-style: solid;
+    }
+
+    .stage-frame::before {
+      top: 8px;
+      left: 8px;
+      border-width: 1px 0 0 1px;
+    }
+
+    .stage-frame::after {
+      bottom: 8px;
+      right: 8px;
+      border-width: 0 1px 1px 0;
+    }
+
+    .stage-zoom-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+    }
+
+    .stage-zoom-btn img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 2px;
-      aspect-ratio: 16 / 10;
+      transition: transform 0.35s ease, opacity 0.25s ease;
     }
 
-    .story-shell { padding: 1.5rem 0 4rem; display: grid; gap: 2rem; }
+    .stage-zoom-btn img.is-contain {
+      object-fit: contain;
+      padding: 0.75rem;
+      background: #0D1322;
+    }
 
-    .summary-card { padding: 2rem; display: grid; gap: 2rem; grid-template-columns: 1.05fr 0.95fr; align-items: start; }
-    .summary-points { display: grid; gap: 1rem; align-content: start; }
+    .stage-zoom-btn img.is-loading {
+      opacity: 0.25;
+    }
+
+    .stage-zoom-btn:hover img {
+      transform: scale(1.02);
+    }
+
+    .stage-zoom-pill {
+      position: absolute;
+      right: 0.75rem;
+      bottom: 0.75rem;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: rgba(9, 13, 24, 0.88);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.05em;
+      pointer-events: none;
+    }
+
+    .stage-spinner {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      opacity: 0;
+      pointer-events: none;
+      animation: spin 0.75s linear infinite;
+    }
+
+    .stage-frame.is-loading .stage-spinner {
+      opacity: 1;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Interactive Inspector Controls & Spec Readout */
+    .inspector-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      padding: 1rem 1.15rem 1.15rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .inspector-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .inspector-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .inspector-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.4rem;
+      width: 100%;
+    }
+
+    .inspector-btn {
+      min-height: 44px;
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--card-stage);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .inspector-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .inspector-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--button-primary-text);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .spec-readout {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.6rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .spec-cell {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .spec-key {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .spec-val {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .spec-val--cyan {
+      color: var(--cyan);
+    }
+
+    .spec-val--gold {
+      color: var(--accent);
+    }
+
+    .inspector-caption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Main Content Rhythm */
+    .story-shell {
+      padding: 1.5rem 0 3.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    .section-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.65rem;
+      scroll-margin-top: 5.25rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-head-main {
+      min-width: 0;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .section-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      max-width: 68ch;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.72;
+    }
+
+    /* Section 1: Overview Asymmetric Split */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    .overview-narrative {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .overview-narrative p {
+      color: var(--muted);
+      font-size: 0.99rem;
+      line-height: 1.72;
+      max-width: 62ch;
+    }
+
+    .overview-points {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
 
     .point-row {
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
-      gap: 0.9rem;
+      gap: 1rem;
       align-items: start;
-      padding-bottom: 0.9rem;
-      border-bottom: 1px solid var(--border);
+      padding: 1.05rem 0;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .point-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .point-row:first-child {
+      padding-top: 0;
+    }
+
+    .point-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
 
     .point-number {
-      width: 1.85rem;
-      height: 1.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      min-width: 2.15rem;
+      height: 2.15rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border-radius: 3px;
-      background: var(--panel-soft-alt);
-      border: 1px solid var(--border-strong);
-      color: var(--accent-strong);
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .section-card { padding: 2rem; display: grid; gap: 1.4rem; }
-    .section-kicker { color: var(--accent-strong); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
-    .section-title { font-size: clamp(1.9rem, 3.2vw, 2.7rem); margin-top: 0.3rem; line-height: 1.08; }
-    .section-copy { display: grid; gap: 0.9rem; color: var(--muted); font-family: "Lora", "Georgia", serif; font-size: 0.98rem; line-height: 1.65; }
-
-    .process-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); gap: 1.25rem; align-items: start; }
-    .process-stack,
-    .note-stack { display: grid; gap: 1rem; align-items: start; }
-
-    .process-card,
-    .gallery-card,
-    .note-card {
-      min-width: 0;
-      padding: 1.25rem;
-      background: var(--surface);
-      display: grid;
-      gap: 0.85rem;
-    }
-
-    .media-frame {
-      min-width: 0;
-      overflow: hidden;
-      background: var(--panel-soft);
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
       border: 1px solid var(--border);
-      border-radius: 2px;
     }
 
-    .media-frame img {
-      width: 100%;
-      aspect-ratio: 3 / 2;
-      object-fit: contain;
-      background: #FFFFFF;
-      padding: 0.75rem;
-    }
-
-    .process-card h3,
-    .gallery-card h3,
-    .note-card h3 {
-      font-family: "Cormorant Garamond", "Georgia", serif;
+    .point-row p {
       color: var(--text);
-      font-size: 1.35rem;
-      font-weight: 600;
-    }
-
-    .process-card p,
-    .gallery-card p,
-    .note-card p,
-    .summary-card p {
-      font-family: "Lora", "Georgia", serif;
       font-size: 0.94rem;
-      color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.62;
     }
 
-    .layout-highlight {
+    /* Section 2: Character Adaptation & Layout */
+    .process-grid {
       display: grid;
-      gap: 1.25rem;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
+      gap: 1.5rem;
       align-items: start;
     }
 
-    .process-chip-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .plate-card,
+    .note-panel {
+      min-width: 0;
+      background: var(--card-stage);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
 
-    .process-chip {
+    .plate-card h3,
+    .note-panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .plate-card p,
+    .note-panel p {
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .media-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #0C1220;
+      cursor: zoom-in;
+      transition: border-color 0.2s ease;
+    }
+
+    .media-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .media-btn img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      padding: 0.65rem;
+      background: #0C1220;
+      transition: transform 0.3s ease;
+    }
+
+    .media-btn--cover img {
+      object-fit: cover;
+      padding: 0;
+      aspect-ratio: 1921 / 1083;
+    }
+
+    .media-btn--card img {
+      aspect-ratio: 6667 / 4146;
+    }
+
+    .media-btn:hover img {
+      transform: scale(1.018);
+    }
+
+    .media-caption-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.5rem 0.75rem;
+      background: rgba(9, 13, 24, 0.92);
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .media-caption-action {
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .process-stack {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .note-panel--accent {
+      border-top: 2px solid var(--cyan);
+    }
+
+    .note-panel--gold {
+      border-top: 2px solid var(--accent);
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .chip {
       display: inline-flex;
       align-items: center;
-      padding: 0.34rem 0.78rem;
-      border-radius: 999px;
+      padding: 0.32rem 0.72rem;
+      border-radius: var(--radius-md);
+      background: var(--surface);
       border: 1px solid var(--border);
-      background: var(--panel-soft-alt);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       color: var(--text);
-      font-size: 0.8rem;
-      font-weight: 600;
     }
 
+    /* Section 3: Technical Specs Strip + Production Setup */
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--card-stage);
+      overflow: hidden;
+    }
+
+    .spec-strip-item {
+      min-width: 0;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .spec-strip-item:last-child {
+      border-right: 0;
+    }
+
+    .spec-strip-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .spec-strip-value {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .spec-strip-item:nth-child(even) .spec-strip-value {
+      color: var(--cyan);
+    }
+
+    .two-col-notes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* Section 4: Final Merchandise Gallery */
     .gallery-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
-      gap: 1.25rem;
+      grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+      gap: 1.35rem;
       align-items: start;
     }
 
-    .gallery-stack { display: grid; gap: 1rem; }
-
-    .gallery-card .media-frame img,
-    .note-card .media-frame img {
-      width: 100%;
-      border-radius: 2px;
-      object-fit: contain;
-      padding: 0.7rem;
+    .gallery-stack {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
     }
 
-    .gallery-card.hero-merch .media-frame img { aspect-ratio: 16 / 10; }
-    .gallery-card.card-face .media-frame img { aspect-ratio: 4 / 3; }
-
-    .note-list {
+    .opportunities-list {
       display: grid;
-      gap: 0.65rem;
-      padding-left: 1.15rem;
-      font-family: "Lora", "Georgia", serif;
-      font-size: 0.94rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      list-style: none;
+    }
+
+    .opportunity-item {
+      min-width: 0;
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.9rem;
       color: var(--muted);
+      line-height: 1.58;
+    }
+
+    .opportunity-code {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+    }
+
+    /* Closing CTA Band */
+    .closing-wrap {
+      margin-bottom: 3rem;
     }
 
     .closing-shell {
-      margin-bottom: 4rem;
-      padding: 2rem;
+      padding: 2.25rem;
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(ellipse 60% 100% at 95% 50%, rgba(230, 194, 122, 0.10), transparent 65%),
+        var(--surface);
+      border: 1px solid var(--border-strong);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1.5rem;
-      background: var(--panel-bg);
+      gap: 1.75rem;
     }
 
-    .closing-copy { display: grid; gap: 0.4rem; }
-    .closing-copy h2 { font-size: clamp(1.65rem, 2.8vw, 2.2rem); line-height: 1.12; }
-    .closing-copy p { font-family: "Lora", "Georgia", serif; color: var(--muted); font-size: 0.98rem; }
+    .closing-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      max-width: 60ch;
+    }
 
-    .cta-btn {
+    .closing-copy h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--text);
+    }
+
+    .closing-copy p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 1.5rem 0 2.25rem;
+    }
+
+    .site-footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .site-footer-inner a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .site-footer-inner a:hover {
+      text-decoration: underline;
+    }
+
+    /* Native <dialog> Cursor-Zoom Lightbox */
+    .card-lightbox {
+      width: min(94vw, 1180px);
+      max-width: 1180px;
+      height: min(90vh, 840px);
+      max-height: 90vh;
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      background: #0A0F1D;
+      color: var(--text);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+    }
+
+    .card-lightbox[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-lightbox:modal {
+      overscroll-behavior: contain;
+    }
+
+    .card-lightbox::backdrop {
+      background: rgba(5, 8, 16, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .lightbox-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 1rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .lightbox-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .lightbox-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lightbox-counter {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .lb-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      min-width: 44px;
       min-height: 44px;
-      padding: 0.7rem 1.45rem;
-      border-radius: 999px;
-      text-decoration: none;
+      padding: 0 0.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--card-stage);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
       font-weight: 600;
-      font-size: 0.9rem;
-      white-space: nowrap;
-      color: var(--button-primary-text);
-      background: var(--accent-strong);
-      transition: background-color 0.2s ease;
+      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
     }
 
-    .cta-btn:hover { background: #7F3121; }
+    .lb-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
 
-    @media (max-width: 960px) {
+    .lb-btn--close {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--button-primary-text);
+    }
+
+    .lb-btn--close:hover {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+      color: var(--button-primary-text);
+    }
+
+    .lightbox-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #060911;
+      touch-action: none;
+      cursor: zoom-in;
+      user-select: none;
+    }
+
+    .lightbox-stage.is-zoomed {
+      cursor: grab;
+    }
+
+    .lightbox-stage.is-dragging {
+      cursor: grabbing;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      transform-origin: center center;
+      transform: translate(0px, 0px) scale(1);
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .lightbox-img.is-loading {
+      opacity: 0.15;
+    }
+
+    .lb-status {
+      position: absolute;
+      inset: auto auto 1rem 50%;
+      transform: translateX(-50%);
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background: rgba(17, 23, 42, 0.94);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .lb-error {
+      position: absolute;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      text-align: center;
+    }
+
+    .lightbox-stage.is-error .lb-error {
+      display: flex;
+    }
+
+    .lightbox-stage.is-error .lightbox-img {
+      visibility: hidden;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: rgba(17, 23, 42, 0.90);
+      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .lb-nav:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--button-primary-text);
+    }
+
+    .lb-nav--prev {
+      left: 0.85rem;
+    }
+
+    .lb-nav--next {
+      right: 0.85rem;
+    }
+
+    .lightbox-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 1rem;
+      background: var(--surface);
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--muted);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
       .hero-shell,
-      .summary-card,
+      .overview-grid,
       .process-grid,
-      .layout-highlight,
-      .gallery-grid { grid-template-columns: 1fr; }
-      .closing-shell { flex-direction: column; align-items: flex-start; }
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .spec-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .spec-strip-item:nth-child(2) {
+        border-right: 0;
+      }
+
+      .spec-strip-item:nth-child(1),
+      .spec-strip-item:nth-child(2) {
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .opportunities-list {
+        grid-template-columns: 1fr;
+      }
+
+      .closing-shell {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
 
     @media (max-width: 720px) {
       .nav-container,
       .hero-shell,
       .story-shell,
-      .closing-shell { width: min(1200px, calc(100% - 2rem)); }
-      .navbar { padding: 0.85rem 1rem; }
-      .hero { padding-top: 3.5rem; }
-      .hero-copy,
-      .section-card,
-      .summary-card,
-      .closing-shell { padding: 1.25rem; }
-      .hero-meta { grid-template-columns: 1fr; }
-      .media-frame img { padding: 0.5rem; }
+      .closing-wrap,
+      .site-footer-inner {
+        width: min(1240px, calc(100% - 1.5rem));
+      }
+
+      .nav-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.4rem;
+        padding: 0.65rem 0;
+      }
+
+      .back-btn {
+        align-self: flex-start;
+      }
+
+      .chapter-nav {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.15rem;
+      }
+
+      .chapter-link {
+        flex: 0 0 auto;
+        padding: 0.45rem 0.7rem;
+      }
+
+      .hero {
+        padding: 2rem 0 1.5rem;
+      }
+
+      .hero-meta,
+      .two-col-notes,
+      .spec-readout {
+        grid-template-columns: 1fr;
+      }
+
+      .spec-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .spec-strip-item {
+        border-right: 0;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .spec-strip-item:last-child {
+        border-bottom: 0;
+      }
+
+      .section-block,
+      .closing-shell {
+        padding: 1.35rem;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+      }
+
+      .inspector-tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .card-lightbox {
+        width: 96vw;
+        height: 92vh;
+        max-height: 92vh;
+      }
+
+      .lightbox-topbar {
+        padding: 0.55rem 0.75rem;
+      }
+
+      .lightbox-title {
+        font-size: 0.9rem;
+      }
+
+      .lb-status {
+        display: none;
+      }
+
+      .lb-nav {
+        width: 44px;
+        height: 44px;
+      }
+
+      .lb-nav--prev {
+        left: 0.45rem;
+      }
+
+      .lb-nav--next {
+        right: 0.45rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body class="project-detail-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
   <div class="page-zoom-control" id="page-zoom-control" data-zoom-default="80" data-zoom-storage-key="portfolio-hsr-emoney-page-zoom">
     <button class="page-zoom-toggle" id="page-zoom-toggle" type="button" aria-label="Open zoom controls" aria-expanded="false" aria-controls="page-zoom-panel">
-      <svg class="page-zoom-icon" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35"></path><path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"></path><path d="M10.5 7.5v6"></path><path d="M7.5 10.5h6"></path></svg>
+      <svg class="page-zoom-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35"></path><path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"></path><path d="M10.5 7.5v6"></path><path d="M7.5 10.5h6"></path></svg>
     </button>
     <div class="page-zoom-panel" id="page-zoom-panel" aria-hidden="true">
       <div class="page-zoom-panel-group">
@@ -418,75 +1509,183 @@
     </div>
   </div>
 
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Case study navigation">
     <div class="nav-container">
       <a class="back-btn" href="../../index.html#projects">
-        <img src="../assets/logo-preview/logo-lemon.png" alt="" class="back-btn-logo">
+        <img src="../assets/logo-preview/logo-lemon.png" alt="" class="back-btn-logo" width="28" height="28">
         <span>Back to Portfolio</span>
       </a>
+      <div class="chapter-nav">
+        <a class="chapter-link" href="#overview"><span>01</span> Overview</a>
+        <a class="chapter-link" href="#layout"><span>02</span> Layout</a>
+        <a class="chapter-link" href="#print-spec"><span>03</span> Print Spec</a>
+        <a class="chapter-link" href="#final-merch"><span>04</span> Final Set</a>
+      </div>
     </div>
   </nav>
 
   <header class="hero">
     <div class="hero-shell">
       <div class="hero-copy">
-        <span class="hero-kicker">Client Work / Transit Card Series</span>
+        <span class="hero-kicker"><span class="kicker-rail" aria-hidden="true"></span>Client Work / Transit Card Series</span>
         <h1>Turning a Daily Commute Into a Collectible Honkai: Star Rail Moment</h1>
         <p class="hero-description">For this e-money transit series, my goal was to merge the visual energy of Honkai: Star Rail with the compact, everyday function of a public transportation card. I designed the system to feel collectible without losing the practical clarity needed for a real transit product people would carry, tap, and use every day.</p>
         <div class="hero-meta">
-          <div class="meta-card"><span class="meta-label">Date</span><span class="meta-value">2 February 2026</span></div>
-          <div class="meta-card"><span class="meta-label">Status</span><span class="meta-value">Completed</span></div>
-          <div class="meta-card"><span class="meta-label">Category</span><span class="meta-value">Client Work</span></div>
+          <div class="meta-item">
+            <span class="meta-label">Date</span>
+            <span class="meta-value">2 February 2026</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Status</span>
+            <span class="meta-value">Completed</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Category</span>
+            <span class="meta-value">Client Work</span>
+          </div>
         </div>
         <div class="tech-stack">
           <span class="tech-tag">Adobe Illustrator</span>
           <span class="tech-tag">Adobe Photoshop</span>
+          <span class="tech-tag tech-tag--mono">ISO/IEC 7810 ID-1</span>
+          <span class="tech-tag tech-tag--mono">85.6 x 53.98 mm</span>
+          <span class="tech-tag tech-tag--mono">CMYK · 3mm Bleed</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#card-inspector">Inspect Front &amp; Back</a>
+          <a class="btn-secondary" href="#final-merch">View Final Set</a>
         </div>
       </div>
-      <div class="hero-image">
-        <img src="../assets/E-Money card Design Honkai star rail/E-money hsr.jpg" alt="Honkai Star Rail e-money transit series hero mockup" width="1280" height="800" decoding="async" fetchpriority="high">
-      </div>
+
+      <section class="collector-showcase" id="card-inspector" aria-label="Interactive card pass showcase and front back inspector">
+        <div class="collector-header">
+          <span class="collector-route">
+            <span class="collector-route-code">PASS</span>
+            <span id="inspector-route-label">01 / 03 · SERIES MOCKUP</span>
+          </span>
+          <span class="inspector-zoom-hint">Click frame to zoom</span>
+        </div>
+
+        <div class="collector-stage">
+          <div class="stage-frame" id="inspector-stage-frame">
+            <button type="button" class="stage-zoom-btn" id="inspector-zoom-trigger" aria-label="Open full-size zoom view for Series Presentation Mockup">
+              <img
+                id="inspector-image"
+                src="../assets/E-Money card Design Honkai star rail/E-money hsr.jpg"
+                alt="Honkai Star Rail e-money transit series hero mockup"
+                width="1921"
+                height="1083"
+                decoding="async"
+                fetchpriority="high"
+              >
+            </button>
+            <div class="stage-spinner" aria-hidden="true"></div>
+            <span class="stage-zoom-pill" aria-hidden="true">Zoom 1x to 4x</span>
+          </div>
+        </div>
+
+        <div class="inspector-bar">
+          <div class="inspector-toggle-row">
+            <span class="inspector-label">Card Inspector</span>
+            <span class="inspector-label" id="inspector-active-file">E-money hsr.jpg</span>
+          </div>
+          <div class="inspector-tabs" role="group" aria-label="Switch card preview view">
+            <button type="button" class="inspector-btn" data-view="mockup" aria-pressed="true">Series Mockup</button>
+            <button type="button" class="inspector-btn" data-view="front" aria-pressed="false">Front Card</button>
+            <button type="button" class="inspector-btn" data-view="back" aria-pressed="false">Back Card</button>
+          </div>
+          <p class="inspector-caption" id="inspector-caption" aria-live="polite">Full transit series presentation showing the collectible finish in context.</p>
+          <dl class="spec-readout">
+            <div class="spec-cell">
+              <dt class="spec-key">Standard</dt>
+              <dd class="spec-val spec-val--cyan" id="spec-standard">ISO/IEC 7810 ID-1</dd>
+            </div>
+            <div class="spec-cell">
+              <dt class="spec-key">Dimensions</dt>
+              <dd class="spec-val" id="spec-dimensions">85.6 x 53.98 mm</dd>
+            </div>
+            <div class="spec-cell">
+              <dt class="spec-key">Print Profile</dt>
+              <dd class="spec-val spec-val--gold" id="spec-profile">CMYK · 3mm Bleed</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
     </div>
   </header>
 
-  <main class="story-shell">
-    <section class="summary-card" aria-labelledby="hsr-overview-title">
-      <div class="summary-points">
-        <div><span class="section-kicker">Section 1</span><h2 class="section-title" id="hsr-overview-title">Project Overview</h2></div>
-        <p>I developed this project as a custom e-money card series for public transportation, built around the appeal of Honkai: Star Rail characters and the ritual of daily commuting. My objective was to make the card feel like more than a payment tool. I wanted it to behave like a small piece of character merchandise that still fits naturally into real-world transit use.</p>
+  <main class="story-shell" id="main-content">
+    <section class="section-block" id="overview" aria-labelledby="hsr-overview-title">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="section-kicker">Section 1</span>
+          <h2 class="section-title" id="hsr-overview-title">Project Overview</h2>
+        </div>
+        <span class="section-index">Boarding Brief</span>
       </div>
-      <div class="summary-points">
-        <div class="point-row"><span class="point-number">1</span><p>I decided to treat the card as a bridge between fan culture and product utility, so the design had to feel collectible and practical at the same time.</p></div>
-        <div class="point-row"><span class="point-number">2</span><p>My goal was to carry the atmosphere of the game into a format people could use in a daily commute without the composition feeling overworked.</p></div>
-        <div class="point-row"><span class="point-number">3</span><p>The final result frames transit merchandise as part of a lifestyle system, not just a novelty print on plastic.</p></div>
+      <div class="overview-grid">
+        <div class="overview-narrative">
+          <p>I developed this project as a custom e-money card series for public transportation, built around the appeal of Honkai: Star Rail characters and the ritual of daily commuting. My objective was to make the card feel like more than a payment tool. I wanted it to behave like a small piece of character merchandise that still fits naturally into real-world transit use.</p>
+        </div>
+        <div class="overview-points">
+          <div class="point-row">
+            <span class="point-number">01</span>
+            <p>I decided to treat the card as a bridge between fan culture and product utility, so the design had to feel collectible and practical at the same time.</p>
+          </div>
+          <div class="point-row">
+            <span class="point-number">02</span>
+            <p>My goal was to carry the atmosphere of the game into a format people could use in a daily commute without the composition feeling overworked.</p>
+          </div>
+          <div class="point-row">
+            <span class="point-number">03</span>
+            <p>The final result frames transit merchandise as part of a lifestyle system, not just a novelty print on plastic.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section-card" aria-labelledby="hsr-layout-title">
-      <div><span class="section-kicker">Section 2</span><h2 class="section-title" id="hsr-layout-title">Character Adaptation &amp; Layout</h2></div>
+    <section class="section-block" id="layout" aria-labelledby="hsr-layout-title">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="section-kicker">Section 2</span>
+          <h2 class="section-title" id="hsr-layout-title">Character Adaptation &amp; Layout</h2>
+        </div>
+        <span class="section-index">Front Plate Study</span>
+      </div>
       <div class="section-copy">
         <p>I approached the layout phase by translating high-energy game visuals into the narrow proportions of a standard transit card. The artwork had to hold the identity of the featured characters while still leaving space for the physical smart chip area, transit authority placement, and the visual breathing room needed for a clean final product.</p>
         <p>That meant I could not simply drop full character illustrations onto the card. I had to crop, scale, and reposition the imagery so the character presence still felt dramatic, but the layout stayed readable and production-ready. I also used UI-inspired accents from the game to reinforce the Honkai: Star Rail feeling without making the card too crowded for an everyday object.</p>
       </div>
       <div class="process-grid">
-        <article class="process-card">
-          <div class="media-frame">
-            <img src="../assets/E-Money card Design Honkai star rail/Preview depan E-money HSR.jpg" alt="Front design preview for Honkai Star Rail e-money transit card" loading="lazy" decoding="async">
-          </div>
+        <article class="plate-card">
+          <button type="button" class="media-btn media-btn--card" data-lightbox-index="1" aria-label="Zoom front design preview for Honkai Star Rail e-money transit card">
+            <img
+              src="../assets/E-Money card Design Honkai star rail/Preview depan E-money HSR.jpg"
+              alt="Front design preview for Honkai Star Rail e-money transit card"
+              width="6667"
+              height="4146"
+              loading="lazy"
+              decoding="async"
+            >
+            <div class="media-caption-bar">
+              <span>FRONT PLATE · 85.6 x 53.98 MM</span>
+              <span class="media-caption-action">Inspect</span>
+            </div>
+          </button>
           <h3>Front Layout Adaptation</h3>
           <p>I organized the front side around character impact first, then carefully balanced the empty zones needed for the smart chip and supporting transport marks. The goal was to keep the card expressive without sacrificing functionality.</p>
-          <div class="process-chip-list">
-            <span class="process-chip">Character Cropping</span>
-            <span class="process-chip">Transit Chip Clearance</span>
-            <span class="process-chip">UI Motif Balance</span>
+          <div class="chip-list">
+            <span class="chip">Character Cropping</span>
+            <span class="chip">Transit Chip Clearance</span>
+            <span class="chip">UI Motif Balance</span>
           </div>
         </article>
         <div class="process-stack">
-          <article class="note-card">
+          <article class="note-panel note-panel--gold">
             <h3>Why the Layout Needed Restraint</h3>
             <p>I wanted the card to feel vibrant, but transit cards have almost no tolerance for clutter. Keeping selective negative space was important because the hardware elements and service branding still needed a clear visual home.</p>
           </article>
-          <article class="note-card">
+          <article class="note-panel note-panel--accent">
             <h3>Visual Translation Strategy</h3>
             <p>Rather than replicating a full game screen, I distilled the artwork into a tighter composition. That helped the final design retain the tone of the source material while still looking like a professionally manufactured object.</p>
           </article>
@@ -494,76 +1693,587 @@
       </div>
     </section>
 
-    <section class="section-card" aria-labelledby="hsr-tech-title">
-      <div><span class="section-kicker">Section 3</span><h2 class="section-title" id="hsr-tech-title">Technical Setup &amp; Print Preparation</h2></div>
+    <section class="section-block" id="print-spec" aria-labelledby="hsr-tech-title">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="section-kicker">Section 3</span>
+          <h2 class="section-title" id="hsr-tech-title">Technical Setup &amp; Print Preparation</h2>
+        </div>
+        <span class="section-index">Production Sheet</span>
+      </div>
+      <div class="spec-strip" aria-label="Physical transit card specifications">
+        <div class="spec-strip-item">
+          <span class="spec-strip-label">Format Standard</span>
+          <span class="spec-strip-value">ISO/IEC 7810 ID-1</span>
+        </div>
+        <div class="spec-strip-item">
+          <span class="spec-strip-label">Trim Size</span>
+          <span class="spec-strip-value">85.6 x 53.98 mm</span>
+        </div>
+        <div class="spec-strip-item">
+          <span class="spec-strip-label">Color &amp; Bleed</span>
+          <span class="spec-strip-value">CMYK · 3mm Bleed</span>
+        </div>
+        <div class="spec-strip-item">
+          <span class="spec-strip-label">Pipeline</span>
+          <span class="spec-strip-value">Illustrator + Photoshop</span>
+        </div>
+      </div>
       <div class="section-copy">
         <p>I set up the production files between Adobe Illustrator and Adobe Photoshop so the card series would be ready for physical output, not just screen presentation. Illustrator handled the core vector layout and precise placement logic, while Photoshop helped me refine artwork treatment, tonal balance, and mockup presentation.</p>
         <p>For print readiness, I configured CMYK-safe color decisions, added proper bleed space, and kept the exported assets high resolution so the details would remain crisp on the plastic card surface. That production discipline mattered because transit card merchandise becomes very unforgiving once it moves from screen to print.</p>
       </div>
-      <div class="layout-highlight">
-        <article class="note-card">
+      <div class="two-col-notes">
+        <article class="note-panel note-panel--gold">
           <h3>Illustrator Setup</h3>
           <p>I used Illustrator to control card dimensions, alignment, vector sharpness, and the placement of mandatory production zones. That gave the layout a reliable technical foundation before any mockup styling was introduced.</p>
         </article>
-        <article class="note-card">
+        <article class="note-panel note-panel--accent">
           <h3>Photoshop &amp; Output Prep</h3>
           <p>I used Photoshop to refine the final presentation, test material feel, and make sure colors stayed cohesive once translated toward print conditions. Bleed, resolution, and export discipline were all part of making the design production-aware.</p>
         </article>
       </div>
     </section>
 
-    <section class="section-card" aria-labelledby="hsr-final-title">
-      <div><span class="section-kicker">Section 4</span><h2 class="section-title" id="hsr-final-title">The Final Merchandise</h2></div>
+    <section class="section-block" id="final-merch" aria-labelledby="hsr-final-title">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="section-kicker">Section 4</span>
+          <h2 class="section-title" id="hsr-final-title">The Final Merchandise</h2>
+        </div>
+        <span class="section-index">03 Plates</span>
+      </div>
       <div class="section-copy">
         <p>I concluded the project by presenting the card series as finished merchandise rather than isolated flat artwork. Showing the front and back together helps communicate the system as a complete object, while the wider mockup frame suggests how the card could live in real use, whether it is being held, stored in a wallet, or tapped at a station gate.</p>
         <p>If additional lifestyle renders are created later, this section can expand naturally with scenarios that place the card in a hand, against a wallet slot, or beside a transit turnstile. The current layout already reserves space for that kind of real-world storytelling.</p>
       </div>
       <div class="gallery-grid">
-        <article class="gallery-card hero-merch">
-          <div class="media-frame">
-            <img src="../assets/E-Money card Design Honkai star rail/E-money hsr.jpg" alt="Honkai Star Rail e-money card series mockup presentation" loading="lazy" decoding="async">
-          </div>
+        <article class="plate-card">
+          <button type="button" class="media-btn media-btn--cover" data-lightbox-index="0" aria-label="Zoom Honkai Star Rail e-money card series mockup presentation">
+            <img
+              src="../assets/E-Money card Design Honkai star rail/E-money hsr.jpg"
+              alt="Honkai Star Rail e-money card series mockup presentation"
+              width="1921"
+              height="1083"
+              loading="lazy"
+              decoding="async"
+            >
+            <div class="media-caption-bar">
+              <span>PLATE 01 · SERIES MOCKUP</span>
+              <span class="media-caption-action">Zoom</span>
+            </div>
+          </button>
           <h3>Series Presentation Mockup</h3>
           <p>I used the wider mockup to frame the set as premium fan merchandise, not just a single printed card. It helps communicate how the design feels as a finished collectible transit accessory.</p>
         </article>
         <div class="gallery-stack">
-          <article class="gallery-card card-face">
-            <div class="media-frame">
-              <img src="../assets/E-Money card Design Honkai star rail/Preview depan E-money HSR.jpg" alt="Front side design for Honkai Star Rail e-money transit card" loading="lazy" decoding="async">
-            </div>
+          <article class="plate-card">
+            <button type="button" class="media-btn media-btn--card" data-lightbox-index="1" aria-label="Zoom front side design for Honkai Star Rail e-money transit card">
+              <img
+                src="../assets/E-Money card Design Honkai star rail/Preview depan E-money HSR.jpg"
+                alt="Front side design for Honkai Star Rail e-money transit card"
+                width="6667"
+                height="4146"
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="media-caption-bar">
+                <span>PLATE 02 · FRONT DESIGN</span>
+                <span class="media-caption-action">Zoom</span>
+              </div>
+            </button>
             <h3>Front Design</h3>
             <p>The front side carries the strongest character impression while still protecting the practical transit-card hierarchy.</p>
           </article>
-          <article class="gallery-card card-face">
-            <div class="media-frame">
-              <img src="../assets/E-Money card Design Honkai star rail/Preview belakang E-money HSR.jpg" alt="Back side design for Honkai Star Rail e-money transit card" loading="lazy" decoding="async">
-            </div>
+          <article class="plate-card">
+            <button type="button" class="media-btn media-btn--card" data-lightbox-index="2" aria-label="Zoom back side design for Honkai Star Rail e-money transit card">
+              <img
+                src="../assets/E-Money card Design Honkai star rail/Preview belakang E-money HSR.jpg"
+                alt="Back side design for Honkai Star Rail e-money transit card"
+                width="6667"
+                height="4146"
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="media-caption-bar">
+                <span>PLATE 03 · BACK DESIGN</span>
+                <span class="media-caption-action">Zoom</span>
+              </div>
+            </button>
             <h3>Back Design</h3>
             <p>The reverse side completes the set with a cleaner supporting structure, helping the series feel intentional from both sides.</p>
           </article>
         </div>
       </div>
-      <article class="note-card">
+
+      <article class="note-panel">
         <h3>Future Mockup Opportunities</h3>
-        <ul class="note-list">
-          <li>A hand-held lifestyle render to show the transit card as a personal everyday object.</li>
-          <li>A wallet-placement scene to reinforce scale, portability, and collectible appeal.</li>
-          <li>A tap-at-turnstile mockup to connect the design directly to public transportation use.</li>
+        <ul class="opportunities-list">
+          <li class="opportunity-item">
+            <span class="opportunity-code">NEXT 01</span>
+            <span>A hand-held lifestyle render to show the transit card as a personal everyday object.</span>
+          </li>
+          <li class="opportunity-item">
+            <span class="opportunity-code">NEXT 02</span>
+            <span>A wallet-placement scene to reinforce scale, portability, and collectible appeal.</span>
+          </li>
+          <li class="opportunity-item">
+            <span class="opportunity-code">NEXT 03</span>
+            <span>A tap-at-turnstile mockup to connect the design directly to public transportation use.</span>
+          </li>
         </ul>
       </article>
     </section>
   </main>
 
-  <section class="closing-shell">
-    <div class="closing-copy">
-      <h2>Need character-driven merchandise that still feels production-ready?</h2>
-      <p>I can build card, packaging, and promotional layouts that stay collectible without losing print logic.</p>
+  <section class="closing-wrap" aria-label="Contact call to action">
+    <div class="closing-shell">
+      <div class="closing-copy">
+        <h2>Need character-driven merchandise that still feels production-ready?</h2>
+        <p>I can build card, packaging, and promotional layouts that stay collectible without losing print logic.</p>
+      </div>
+      <a class="btn-primary" href="../../index.html#contact">Open Contact Section</a>
     </div>
-    <a class="cta-btn" href="../../index.html#contact">Open Contact Section</a>
   </section>
 
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>Honkai: Star Rail E-Money Transit Series · ISO/IEC 7810 ID-1</span>
+      <a href="../../index.html#projects">Return to Project Archive</a>
+    </div>
+  </footer>
+
+  <dialog class="card-lightbox" id="card-lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-topbar">
+      <div class="lightbox-meta">
+        <h2 class="lightbox-title" id="lightbox-title">Series Presentation Mockup</h2>
+        <span class="lightbox-counter" id="lightbox-counter">01 / 03</span>
+      </div>
+      <div class="lightbox-controls">
+        <button type="button" class="lb-btn" id="lb-zoom-out" aria-label="Zoom out">-</button>
+        <button type="button" class="lb-btn" id="lb-zoom-reset" aria-label="Reset zoom to 100 percent">100%</button>
+        <button type="button" class="lb-btn" id="lb-zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" class="lb-btn lb-btn--close" id="lb-close" aria-label="Close image viewer">Close</button>
+      </div>
+    </div>
+
+    <div class="lightbox-stage" id="lightbox-stage">
+      <button type="button" class="lb-nav lb-nav--prev" id="lb-prev" aria-label="Previous plate">&lt;</button>
+      <img class="lightbox-img" id="lightbox-img" src="../assets/E-Money card Design Honkai star rail/E-money hsr.jpg" alt="Honkai Star Rail e-money card series mockup presentation" width="1921" height="1083">
+      <button type="button" class="lb-nav lb-nav--next" id="lb-next" aria-label="Next plate">&gt;</button>
+      <div class="lb-error" id="lb-error" role="alert">
+        <span>Unable to load this card plate.</span>
+        <button type="button" class="lb-btn" id="lb-retry">Retry</button>
+      </div>
+      <span class="lb-status" aria-hidden="true">Wheel to zoom · Click for 2.2x · Drag to pan · Double-click to reset</span>
+    </div>
+
+    <div class="lightbox-footer">
+      <span id="lightbox-caption">Series presentation mockup showing the collectible transit pass set.</span>
+      <span id="lightbox-spec">ISO/IEC 7810 ID-1 · 85.6 x 53.98 mm · CMYK · 3mm Bleed</span>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const plates = [
+        {
+          key: "mockup",
+          code: "01 / 03 · SERIES MOCKUP",
+          file: "E-money hsr.jpg",
+          title: "Series Presentation Mockup",
+          src: "../assets/E-Money card Design Honkai star rail/E-money hsr.jpg",
+          alt: "Honkai Star Rail e-money transit series hero mockup",
+          width: 1921,
+          height: 1083,
+          contain: false,
+          caption: "Full transit series presentation showing the collectible finish in context.",
+          standard: "ISO/IEC 7810 ID-1",
+          dimensions: "85.6 x 53.98 mm",
+          profile: "CMYK · 3mm Bleed"
+        },
+        {
+          key: "front",
+          code: "02 / 03 · FRONT CARD",
+          file: "Preview depan E-money HSR.jpg",
+          title: "Front Design Preview",
+          src: "../assets/E-Money card Design Honkai star rail/Preview depan E-money HSR.jpg",
+          alt: "Front side design for Honkai Star Rail e-money transit card",
+          width: 6667,
+          height: 4146,
+          contain: true,
+          caption: "Front face focused on character impact with reserved clearance for smart chip and transit marks.",
+          standard: "ISO/IEC 7810 ID-1",
+          dimensions: "85.6 x 53.98 mm",
+          profile: "Front Face · 3mm Bleed"
+        },
+        {
+          key: "back",
+          code: "03 / 03 · BACK CARD",
+          file: "Preview belakang E-money HSR.jpg",
+          title: "Back Design Preview",
+          src: "../assets/E-Money card Design Honkai star rail/Preview belakang E-money HSR.jpg",
+          alt: "Back side design for Honkai Star Rail e-money transit card",
+          width: 6667,
+          height: 4146,
+          contain: true,
+          caption: "Reverse side built with a cleaner supporting structure to complete the two-sided collectible pass.",
+          standard: "ISO/IEC 7810 ID-1",
+          dimensions: "85.6 x 53.98 mm",
+          profile: "Back Face · 3mm Bleed"
+        }
+      ];
+
+      // Hero Front / Back Card Inspector
+      const inspectorFrame = document.getElementById("inspector-stage-frame");
+      const inspectorImage = document.getElementById("inspector-image");
+      const inspectorTrigger = document.getElementById("inspector-zoom-trigger");
+      const inspectorRoute = document.getElementById("inspector-route-label");
+      const inspectorFile = document.getElementById("inspector-active-file");
+      const inspectorCaption = document.getElementById("inspector-caption");
+      const specStandard = document.getElementById("spec-standard");
+      const specDimensions = document.getElementById("spec-dimensions");
+      const specProfile = document.getElementById("spec-profile");
+      const inspectorButtons = Array.from(document.querySelectorAll(".inspector-btn"));
+
+      let activePlateIndex = 0;
+
+      function setInspectorView(index) {
+        const safeIndex = Math.max(0, Math.min(plates.length - 1, index));
+        const plate = plates[safeIndex];
+        activePlateIndex = safeIndex;
+
+        inspectorButtons.forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.view === plate.key));
+        });
+
+        inspectorRoute.textContent = plate.code;
+        inspectorFile.textContent = plate.file;
+        inspectorCaption.textContent = plate.caption;
+        specStandard.textContent = plate.standard;
+        specDimensions.textContent = plate.dimensions;
+        specProfile.textContent = plate.profile;
+        inspectorTrigger.setAttribute("aria-label", "Open full-size zoom view for " + plate.title);
+
+        inspectorImage.classList.toggle("is-contain", plate.contain);
+        inspectorImage.alt = plate.alt;
+        inspectorImage.width = plate.width;
+        inspectorImage.height = plate.height;
+
+        if (inspectorImage.getAttribute("src") !== plate.src) {
+          inspectorFrame.classList.add("is-loading");
+          inspectorImage.classList.add("is-loading");
+          const onDone = () => {
+            inspectorFrame.classList.remove("is-loading");
+            inspectorImage.classList.remove("is-loading");
+          };
+          inspectorImage.addEventListener("load", onDone, { once: true });
+          inspectorImage.addEventListener("error", onDone, { once: true });
+          inspectorImage.setAttribute("src", plate.src);
+          if (inspectorImage.complete && inspectorImage.naturalWidth > 0) {
+            onDone();
+          }
+        }
+      }
+
+      inspectorButtons.forEach((btn, idx) => {
+        btn.addEventListener("click", () => setInspectorView(idx));
+      });
+
+      // Native <dialog> Cursor-Zoom Lightbox
+      const dialog = document.getElementById("card-lightbox");
+      const stage = document.getElementById("lightbox-stage");
+      const lbImg = document.getElementById("lightbox-img");
+      const lbTitle = document.getElementById("lightbox-title");
+      const lbCounter = document.getElementById("lightbox-counter");
+      const lbCaption = document.getElementById("lightbox-caption");
+      const lbSpec = document.getElementById("lightbox-spec");
+      const lbZoomOut = document.getElementById("lb-zoom-out");
+      const lbZoomReset = document.getElementById("lb-zoom-reset");
+      const lbZoomIn = document.getElementById("lb-zoom-in");
+      const lbClose = document.getElementById("lb-close");
+      const lbPrev = document.getElementById("lb-prev");
+      const lbNext = document.getElementById("lb-next");
+      const lbRetry = document.getElementById("lb-retry");
+
+      const state = {
+        index: 0,
+        scale: 1,
+        tx: 0,
+        ty: 0,
+        minScale: 1,
+        maxScale: 4,
+        dragging: false,
+        moved: false,
+        pointerId: null,
+        startX: 0,
+        startY: 0,
+        startTx: 0,
+        startTy: 0,
+        lastTrigger: null
+      };
+
+      function getEffectiveZoom() {
+        const rect = stage.getBoundingClientRect();
+        return stage.offsetWidth ? rect.width / stage.offsetWidth : 1;
+      }
+
+      function clampPan() {
+        if (state.scale <= 1.001) {
+          state.tx = 0;
+          state.ty = 0;
+          return;
+        }
+        const rect = stage.getBoundingClientRect();
+        const eff = getEffectiveZoom();
+        const w = (lbImg.offsetWidth || rect.width / eff) * state.scale;
+        const h = (lbImg.offsetHeight || rect.height / eff) * state.scale;
+        const stageW = stage.offsetWidth || rect.width / eff;
+        const stageH = stage.offsetHeight || rect.height / eff;
+        const maxX = Math.max(0, (w - stageW) / 2 + 80);
+        const maxY = Math.max(0, (h - stageH) / 2 + 80);
+        state.tx = Math.max(-maxX, Math.min(maxX, state.tx));
+        state.ty = Math.max(-maxY, Math.min(maxY, state.ty));
+      }
+
+      function applyTransform() {
+        clampPan();
+        lbImg.style.transform = `translate(${state.tx.toFixed(1)}px, ${state.ty.toFixed(1)}px) scale(${state.scale.toFixed(3)})`;
+        lbZoomReset.textContent = `${Math.round(state.scale * 100)}%`;
+        stage.classList.toggle("is-zoomed", state.scale > 1.01);
+        stage.classList.toggle("is-dragging", state.dragging);
+      }
+
+      function resetZoom() {
+        state.scale = 1;
+        state.tx = 0;
+        state.ty = 0;
+        applyTransform();
+      }
+
+      function zoomAtPoint(targetScale, clientX, clientY) {
+        const nextScale = Math.max(state.minScale, Math.min(state.maxScale, targetScale));
+        if (Math.abs(nextScale - state.scale) < 0.001) {
+          return;
+        }
+        const rect = stage.getBoundingClientRect();
+        const eff = getEffectiveZoom();
+        const mx = (clientX - (rect.left + rect.width / 2)) / eff;
+        const my = (clientY - (rect.top + rect.height / 2)) / eff;
+        const ratio = nextScale / state.scale;
+        state.tx = mx - (mx - state.tx) * ratio;
+        state.ty = my - (my - state.ty) * ratio;
+        state.scale = nextScale;
+        applyTransform();
+      }
+
+      function loadLightboxSlide(index) {
+        const wrapped = (index + plates.length) % plates.length;
+        state.index = wrapped;
+        const plate = plates[wrapped];
+
+        resetZoom();
+        stage.classList.remove("is-error");
+        lbTitle.textContent = plate.title;
+        lbCounter.textContent = `${String(wrapped + 1).padStart(2, "0")} / ${String(plates.length).padStart(2, "0")}`;
+        lbCaption.textContent = plate.caption;
+        lbSpec.textContent = `${plate.standard} · ${plate.dimensions} · ${plate.profile}`;
+        lbImg.alt = plate.alt;
+        lbImg.width = plate.width;
+        lbImg.height = plate.height;
+
+        lbImg.classList.add("is-loading");
+        const onLoad = () => {
+          lbImg.classList.remove("is-loading");
+          stage.classList.remove("is-error");
+        };
+        const onError = () => {
+          lbImg.classList.remove("is-loading");
+          stage.classList.add("is-error");
+        };
+        lbImg.onload = onLoad;
+        lbImg.onerror = onError;
+        lbImg.src = plate.src;
+        if (lbImg.complete && lbImg.naturalWidth > 0) {
+          onLoad();
+        }
+
+        // Preload adjacent slides
+        const nextPlate = plates[(wrapped + 1) % plates.length];
+        const prevPlate = plates[(wrapped - 1 + plates.length) % plates.length];
+        [nextPlate, prevPlate].forEach((p) => {
+          const preload = new Image();
+          preload.src = p.src;
+        });
+      }
+
+      function openLightbox(index, triggerEl) {
+        state.lastTrigger = triggerEl || document.activeElement;
+        loadLightboxSlide(index);
+        if (typeof dialog.showModal === "function") {
+          if (!dialog.open) {
+            dialog.showModal();
+          }
+        }
+      }
+
+      inspectorTrigger.addEventListener("click", () => {
+        openLightbox(activePlateIndex, inspectorTrigger);
+      });
+
+      document.querySelectorAll("[data-lightbox-index]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.lightboxIndex);
+          openLightbox(Number.isFinite(idx) ? idx : 0, btn);
+        });
+      });
+
+      lbPrev.addEventListener("click", (event) => {
+        event.stopPropagation();
+        loadLightboxSlide(state.index - 1);
+      });
+
+      lbNext.addEventListener("click", (event) => {
+        event.stopPropagation();
+        loadLightboxSlide(state.index + 1);
+      });
+
+      lbZoomOut.addEventListener("click", () => {
+        const rect = stage.getBoundingClientRect();
+        zoomAtPoint(state.scale - 0.5, rect.left + rect.width / 2, rect.top + rect.height / 2);
+      });
+
+      lbZoomIn.addEventListener("click", () => {
+        const rect = stage.getBoundingClientRect();
+        zoomAtPoint(state.scale + 0.5, rect.left + rect.width / 2, rect.top + rect.height / 2);
+      });
+
+      lbZoomReset.addEventListener("click", resetZoom);
+      lbClose.addEventListener("click", () => dialog.close());
+      lbRetry.addEventListener("click", () => loadLightboxSlide(state.index));
+
+      stage.addEventListener("wheel", (event) => {
+        if (!dialog.open) return;
+        event.preventDefault();
+        const factor = event.deltaY < 0 ? 1.2 : 1 / 1.2;
+        zoomAtPoint(state.scale * factor, event.clientX, event.clientY);
+      }, { passive: false });
+
+      stage.addEventListener("pointerdown", (event) => {
+        if (event.target.closest("button")) return;
+        state.moved = false;
+        state.startX = event.clientX;
+        state.startY = event.clientY;
+        state.startTx = state.tx;
+        state.startTy = state.ty;
+        if (state.scale > 1.01) {
+          state.dragging = true;
+          state.pointerId = event.pointerId;
+          stage.setPointerCapture(event.pointerId);
+          applyTransform();
+        }
+      });
+
+      stage.addEventListener("pointermove", (event) => {
+        if (Math.hypot(event.clientX - state.startX, event.clientY - state.startY) > 5) {
+          state.moved = true;
+        }
+        if (!state.dragging || state.pointerId !== event.pointerId) return;
+        const eff = getEffectiveZoom();
+        state.tx = state.startTx + (event.clientX - state.startX) / eff;
+        state.ty = state.startTy + (event.clientY - state.startY) / eff;
+        applyTransform();
+      });
+
+      function endPointer(event) {
+        if (state.dragging && state.pointerId === event.pointerId) {
+          state.dragging = false;
+          try {
+            stage.releasePointerCapture(event.pointerId);
+          } catch (_) {
+            // Pointer capture already released
+          }
+          state.pointerId = null;
+          applyTransform();
+        }
+      }
+
+      stage.addEventListener("pointerup", (event) => {
+        const wasDragging = state.dragging;
+        const wasMoved = state.moved;
+        endPointer(event);
+        if (event.target.closest("button")) return;
+        if (!wasMoved && !wasDragging && state.scale <= 1.01) {
+          zoomAtPoint(2.2, event.clientX, event.clientY);
+        }
+      });
+
+      stage.addEventListener("pointercancel", endPointer);
+
+      stage.addEventListener("dblclick", (event) => {
+        if (event.target.closest("button")) return;
+        resetZoom();
+      });
+
+      dialog.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          loadLightboxSlide(state.index - 1);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          loadLightboxSlide(state.index + 1);
+        } else if (event.key === "+" || event.key === "=") {
+          event.preventDefault();
+          const rect = stage.getBoundingClientRect();
+          zoomAtPoint(state.scale + 0.5, rect.left + rect.width / 2, rect.top + rect.height / 2);
+        } else if (event.key === "-") {
+          event.preventDefault();
+          const rect = stage.getBoundingClientRect();
+          zoomAtPoint(state.scale - 0.5, rect.left + rect.width / 2, rect.top + rect.height / 2);
+        } else if (event.key === "0") {
+          event.preventDefault();
+          resetZoom();
+        }
+      });
+
+      dialog.addEventListener("close", () => {
+        resetZoom();
+        if (state.lastTrigger && typeof state.lastTrigger.focus === "function") {
+          state.lastTrigger.focus();
+        }
+      });
+
+      // Safari fallback for closedby="any"
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        let pointerDownOutside = false;
+        dialog.addEventListener("pointerdown", (event) => {
+          const rect = dialog.getBoundingClientRect();
+          pointerDownOutside = (
+            event.clientX < rect.left ||
+            event.clientX > rect.right ||
+            event.clientY < rect.top ||
+            event.clientY > rect.bottom
+          );
+        });
+        dialog.addEventListener("pointerup", (event) => {
+          if (!pointerDownOutside) return;
+          const rect = dialog.getBoundingClientRect();
+          const upOutside = (
+            event.clientX < rect.left ||
+            event.clientX > rect.right ||
+            event.clientY < rect.top ||
+            event.clientY > rect.bottom
+          );
+          pointerDownOutside = false;
+          if (upOutside) {
+            dialog.close();
+          }
+        });
+      }
+    })();
+  </script>
   <script defer src="../../js/language-controls.js?v=20260410-2"></script>
-  <script defer src="../../js/performance-utils.js"></script>
+  <script defer src="../../js/performance-utils.js?v=20261225-1"></script>
   <script defer src="../../js/theme-controls.js"></script>
   <script defer src="../../js/zoom-controls.js"></script>
 </body>

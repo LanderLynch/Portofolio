@@ -1503,6 +1503,10 @@
 
       <div class="filter-summary">
         <p class="results-total" id="results-total">Total: 20</p>
+        <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+          <button type="button" id="batch-download-pdf-btn" class="certificate-link" style="margin:0;min-height:2.25rem;padding:0.4rem 0.95rem;font-size:0.8rem;">Batch Download PDF (Kecuali Trainee)</button>
+          <span id="batch-download-status" style="font-size:0.78rem;color:var(--color-muted);font-weight:600;"></span>
+        </div>
         <p class="section-note" id="results-note">Showing all certification groups and files.</p>
       </div>
 
@@ -2819,13 +2823,83 @@
   </script>
   <script defer src="js/language-controls.js?v=20261125-1"></script>
   <script defer src="js/theme-controls.js"></script>
-  <script defer src="js/performance-utils.js"></script>
+  <script defer src="js/performance-utils.js?v=20261225-1"></script>
   <script defer src="js/zoom-controls.js"></script>
   <script defer src="webmeji-main/config.js"></script>
   <script defer src="webmeji-main/webmeji.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script>
+    (function () {
+      const batchBtn = document.getElementById("batch-download-pdf-btn");
+      const batchStatus = document.getElementById("batch-download-status");
+      if (!batchBtn) return;
+
+      batchBtn.addEventListener("click", async () => {
+        if (!window.PDFLib) {
+          if (batchStatus) batchStatus.textContent = "Library PDF belum siap, coba lagi.";
+          return;
+        }
+
+        batchBtn.disabled = true;
+        if (batchStatus) batchStatus.textContent = "Mengumpulkan semua sertifikat PDF (kecuali Trainee)...";
+
+        try {
+          const urls = new Set();
+          document
+            .querySelectorAll('.certificate-card[data-type="certificate"]:not([data-category="trainee"]) a.certificate-link')
+            .forEach((a) => {
+              const href = a.getAttribute("href");
+              if (href && /\.pdf(?:$|\?)/i.test(href)) urls.add(href);
+            });
+
+          document.querySelectorAll("#toefl-folder-modal .folder-file a.certificate-link").forEach((a) => {
+            const href = a.getAttribute("href");
+            if (href && /\.pdf(?:$|\?)/i.test(href)) urls.add(href);
+          });
+
+          if (typeof businessItems !== "undefined" && Array.isArray(businessItems)) {
+            businessItems.forEach((item) => {
+              if (item && item.url && /\.pdf(?:$|\?)/i.test(item.url)) urls.add(item.url);
+            });
+          }
+
+          const urlList = Array.from(urls);
+          const mergedPdf = await window.PDFLib.PDFDocument.create();
+          let done = 0;
+
+          for (const url of urlList) {
+            done += 1;
+            if (batchStatus) batchStatus.textContent = `Menggabungkan ${done}/${urlList.length} PDF...`;
+            const res = await fetch(url);
+            if (!res.ok) continue;
+            const bytes = await res.arrayBuffer();
+            const srcDoc = await window.PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+            const pages = await mergedPdf.copyPages(srcDoc, srcDoc.getPageIndices());
+            pages.forEach((p) => mergedPdf.addPage(p));
+          }
+
+          const mergedBytes = await mergedPdf.save();
+          const blob = new Blob([mergedBytes], { type: "application/pdf" });
+          const blobUrl = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = blobUrl;
+          link.download = "Jona_Setiawan_All_Certificates.pdf";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+          if (batchStatus) batchStatus.textContent = `Selesai! ${urlList.length} PDF digabung.`;
+        } catch (err) {
+          if (batchStatus) batchStatus.textContent = "Gagal menggabungkan PDF: " + (err?.message || "unknown error");
+        } finally {
+          batchBtn.disabled = false;
+        }
+      });
+    })();
+  </script>
   <script defer src="js/motion-scroll.js?v=20261129-1"></script>
 </body>
 </html>

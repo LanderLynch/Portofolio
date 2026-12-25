@@ -3,604 +3,1642 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="../assets/logo-preview/logo-lemon.png" />
+  <link rel="icon" type="image/png" href="../assets/logo-preview/logo-lemon.png">
   <title>Documentary Kota Tua UKK - Jona Setiawan</title>
-  <script src="../../js/theme-init.js"></script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../../css/zoom-controls.css">
-  <link rel="stylesheet" href="../../css/theme-palettes.css">
   <style>
-    * {
+    :root {
+      color-scheme: dark;
+      /* Heritage Sepia-Ink & Archival Film palette */
+      --bg: #14110E;
+      --bg-alt: #1A1511;
+      --surface: #1D1814;
+      --surface-elevated: #251F19;
+      --panel-bg: #1D1814;
+      --text: #F6F0E6;
+      --muted: #B7AB9C;
+      --accent: #D69E4E;
+      --accent-strong: #ECC17D;
+      --accent-soft: rgba(214, 158, 78, 0.14);
+      --border: rgba(218, 178, 114, 0.18);
+      --border-strong: rgba(218, 178, 114, 0.36);
+      --shadow: 0 22px 52px rgba(0, 0, 0, 0.44);
+      --secondary-button-bg: #251F19;
+      --button-primary-text: #14110E;
+      --paper-mat: #F3ECE0;
+      --theater-well: #0B0907;
+
+      /* Typography */
+      --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+      /* Spacing & layout */
+      --container: 1200px;
+      --topbar-height: 68px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: clip;
+    }
+
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #0f172a;
-      color: #cbd5e1;
-      line-height: 1.7;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.68;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100svh;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
-    .navbar {
-      background: rgba(15, 23, 42, 0.94);
-      backdrop-filter: blur(10px);
-      padding: 1rem 2rem;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      border-bottom: 1px solid rgba(147, 197, 253, 0.18);
+    /* Base interactive affordance & focus indicator (R-32, R-39) */
+    a[href],
+    button:not(:disabled),
+    summary,
+    select,
+    label[for] {
+      cursor: pointer;
     }
 
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
     }
 
-    .back-btn {
-      background: linear-gradient(45deg, #1e40af, #3b82f6);
-      color: #fff;
-      padding: 0.75rem 1.4rem;
-      border-radius: 999px;
+    :focus-visible {
+      outline: 2px solid var(--accent-strong);
+      outline-offset: 3px;
+    }
+
+    img,
+    video {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 2000;
+      padding: 0.65rem 1rem;
+      background: var(--accent-strong);
+      color: var(--button-primary-text);
+      font-weight: 700;
+      font-size: 0.9rem;
       text-decoration: none;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      border-radius: var(--radius-sm);
+      transform: translateY(-220%);
+      transition: transform 0.2s var(--ease-out);
     }
 
-    .back-btn:hover {
-      transform: translateX(-4px);
-      box-shadow: 0 10px 28px rgba(59, 130, 246, 0.35);
+    .skip-link:focus-visible {
+      transform: translateY(0);
     }
 
+    /* Bridge zoom controls & floating language toggle to archival palette */
     .project-detail-page .page-zoom-toggle,
     .project-detail-page .page-zoom-step,
     .project-detail-page .page-zoom-value,
-    .project-detail-page .page-zoom-panel,
-    .project-detail-page .zoom-theme-btn {
-      border-color: color-mix(in srgb, var(--accent) 34%, var(--border)) !important;
+    .project-detail-page .page-zoom-panel {
+      border-color: var(--border-strong) !important;
       color: var(--text) !important;
       background: var(--panel-bg) !important;
       box-shadow: var(--shadow) !important;
+      backdrop-filter: none !important;
     }
 
-    .project-detail-page .page-zoom-panel {
-      background: color-mix(in srgb, var(--panel-bg) 94%, transparent) !important;
+    .project-detail-page .page-zoom-value {
+      background: var(--secondary-button-bg) !important;
+      color: var(--text) !important;
     }
 
     .project-detail-page .page-zoom-label {
       color: var(--muted) !important;
     }
 
-    .project-detail-page .page-zoom-value {
-      background: var(--secondary-button-bg) !important;
-    }
-
     .project-detail-page .page-zoom-toggle:hover,
     .project-detail-page .page-zoom-step:hover,
-    .project-detail-page .page-zoom-value:hover,
-    .project-detail-page .zoom-theme-btn:hover {
-      border-color: color-mix(in srgb, var(--accent) 45%, var(--border)) !important;
+    .project-detail-page .page-zoom-value:hover {
+      border-color: var(--accent-strong) !important;
+      color: var(--accent-strong) !important;
     }
 
-    .project-detail-page .zoom-theme-btn.is-active {
-      background: linear-gradient(135deg, var(--accent-strong), var(--accent)) !important;
-      color: var(--button-primary-text) !important;
-      border-color: transparent !important;
-      box-shadow: 0 14px 28px color-mix(in srgb, var(--accent-strong) 22%, transparent) !important;
-    }
-
-    .project-detail-page .cta-shell {
-      background: linear-gradient(
-        135deg,
-        color-mix(in srgb, var(--accent-strong) 24%, var(--bg-alt)) 0%,
-        color-mix(in srgb, var(--accent) 16%, var(--bg)) 100%
-      ) !important;
-      border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border)) !important;
+    .project-detail-page .floating-language-toggle {
+      background: var(--surface) !important;
+      border: 1px solid var(--border-strong) !important;
       box-shadow: var(--shadow) !important;
+      backdrop-filter: none !important;
+      border-radius: var(--radius-md) !important;
     }
 
-    .project-detail-page .cta-shell h2 {
-      color: var(--text) !important;
-    }
-
-    .project-detail-page .cta-shell p {
+    .project-detail-page .floating-language-toggle .mobile-language-btn {
+      min-width: 44px !important;
+      min-height: 44px !important;
+      background: var(--surface-elevated) !important;
       color: var(--muted) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: var(--radius-sm) !important;
+      font-family: var(--font-mono) !important;
+      font-size: 0.78rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.08em !important;
+      transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
     }
 
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at top, rgba(59, 130, 246, 0.16), transparent 45%),
-        linear-gradient(135deg, #18263f 0%, #0f172a 100%);
-      padding: 6rem 2rem 4rem;
-      text-align: center;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: url("../assets/logo-preview/yuppentek-logo-kota-tua-version-banner.jpg") center center / cover no-repeat;
-      pointer-events: none;
-    }
-
-    .hero-content {
-      max-width: 920px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-
-    :root[data-theme="light"] .hero::before {
-      background: url("../assets/logo-preview/yuppentek-logo-kota-tua-version-banner.jpg") center center / cover no-repeat;
-    }
-
-    :root[data-theme="light"] .project-category,
-    :root[data-theme="light"] .meta-item,
-    :root[data-theme="light"] .tech-tag,
-    :root[data-theme="blue"] .project-category,
-    :root[data-theme="blue"] .meta-item,
-    :root[data-theme="blue"] .tech-tag {
-      border: 1px solid #ffffff !important;
-      box-shadow:
-        0 0 0 1px #ffffff,
-        0 16px 34px rgba(15, 23, 42, 0.12);
-    }
-
-    :root[data-theme="light"] .project-category,
-    :root[data-theme="blue"] .project-category {
-      background: rgba(255, 255, 255, 0.72);
-    }
-
-    :root[data-theme="light"] .meta-item,
-    :root[data-theme="light"] .tech-tag,
-    :root[data-theme="blue"] .meta-item,
-    :root[data-theme="blue"] .tech-tag {
-      background: rgba(255, 255, 255, 0.82);
-    }
-
-    :root[data-theme="light"] .hero h1,
-    :root[data-theme="light"] .hero-description,
-    :root[data-theme="light"] .project-category,
-    :root[data-theme="light"] .meta-label,
-    :root[data-theme="light"] .meta-value,
-    :root[data-theme="light"] .tech-tag,
-    :root[data-theme="blue"] .hero h1,
-    :root[data-theme="blue"] .hero-description,
-    :root[data-theme="blue"] .project-category,
-    :root[data-theme="blue"] .meta-label,
-    :root[data-theme="blue"] .meta-value,
-    :root[data-theme="blue"] .tech-tag {
-      color: #ffffff !important;
-      -webkit-text-fill-color: #ffffff !important;
-      text-shadow:
-        0 2px 6px rgba(15, 23, 42, 0.72),
-        0 8px 20px rgba(15, 23, 42, 0.42),
-        0 16px 38px rgba(15, 23, 42, 0.28);
-    }
-
-    :root[data-theme="light"] .hero h1,
-    :root[data-theme="blue"] .hero h1 {
-      background: none;
-    }
-
-    :root[data-theme="galaxy"] .project-category,
-    :root[data-theme="galaxy"] .meta-item,
-    :root[data-theme="galaxy"] .tech-tag {
-      border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border)) !important;
-      box-shadow:
-        0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent),
-        0 16px 34px rgba(33, 6, 53, 0.2);
-    }
-
-    :root[data-theme="galaxy"] .project-category {
-      background: color-mix(in srgb, var(--tag-bg-soft) 90%, rgba(33, 6, 53, 0.2)) !important;
-      color: var(--accent-label-text) !important;
-      -webkit-text-fill-color: var(--accent-label-text) !important;
-    }
-
-    :root[data-theme="galaxy"] .meta-item,
-    :root[data-theme="galaxy"] .tech-tag {
-      background: color-mix(in srgb, var(--surface) 92%, transparent) !important;
-    }
-
-    :root[data-theme="galaxy"] .hero h1 {
-      background: linear-gradient(135deg, #f5d5e0 0%, #b7b2e7 45%, #6667ab 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent !important;
-      color: transparent !important;
-      text-shadow: none;
-    }
-
-    :root[data-theme="galaxy"] .hero-description,
-    :root[data-theme="galaxy"] .meta-label,
-    :root[data-theme="galaxy"] .meta-value,
-    :root[data-theme="galaxy"] .tech-tag {
+    .project-detail-page .floating-language-toggle .mobile-language-btn:hover {
       color: var(--text) !important;
-      -webkit-text-fill-color: initial !important;
-      text-shadow: 0 2px 12px rgba(33, 6, 53, 0.32);
+      border-color: var(--border-strong) !important;
     }
 
-    .project-category {
-      display: inline-block;
-      padding: 0.5rem 1.3rem;
-      border-radius: 999px;
-      background: rgba(59, 130, 246, 0.14);
-      color: #93c5fd;
-      border: 1px solid rgba(147, 197, 253, 0.25);
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 1.4rem;
+    .project-detail-page .floating-language-toggle .mobile-language-btn.is-active {
+      background: var(--accent) !important;
+      color: var(--button-primary-text) !important;
+      border-color: var(--accent) !important;
     }
 
-    .hero h1 {
-      font-size: 3.4rem;
-      line-height: 1.12;
-      margin-bottom: 1.2rem;
-      background: linear-gradient(45deg, #ffffff, #93c5fd);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    /* Sticky Chapter Topbar (blur surface 1 of 2) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(20, 17, 14, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .hero-description {
-      font-size: 1.15rem;
-      color: #dbe7ff;
-      max-width: 780px;
-      margin: 0 auto 2rem;
-    }
-
-    .project-meta,
-    .tech-stack,
-    .cta-buttons,
-    .video-actions {
+    .topbar-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0.65rem 1.75rem;
       display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      min-height: var(--topbar-height);
     }
 
-    .meta-item,
-    .tech-tag,
-    .story-card,
-    .info-panel,
-    .video-note,
-    .closing-card {
-      background: linear-gradient(135deg, rgba(17, 24, 39, 0.92), rgba(31, 41, 55, 0.92));
-      border: 1px solid rgba(147, 197, 253, 0.18);
-      border-radius: 1.4rem;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
-    }
-
-    .meta-item {
-      min-width: 170px;
-      padding: 1rem 1.2rem;
-    }
-
-    .meta-label {
-      display: block;
-      color: #94a3b8;
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 0.35rem;
-    }
-
-    .meta-value {
-      color: #93c5fd;
-      font-weight: 600;
-      font-size: 1rem;
-    }
-
-    .tech-stack {
-      margin-top: 1.75rem;
-    }
-
-    .tech-tag {
-      padding: 0.65rem 1.1rem;
-      color: #bfdbfe;
-      font-size: 0.92rem;
-      font-weight: 500;
-    }
-
-    .featured-video {
-      max-width: 1200px;
-      margin: -2rem auto 4rem;
-      padding: 0 2rem;
-    }
-
-    .video-shell {
-      background: linear-gradient(135deg, rgba(17, 24, 39, 0.96), rgba(30, 41, 59, 0.96));
-      border-radius: 1.8rem;
-      border: 1px solid rgba(147, 197, 253, 0.18);
-      overflow: hidden;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
-    }
-
-    .video-container {
-      position: relative;
-      width: 100%;
-      height: 0;
-      padding-bottom: 56.25%;
-      background: #020617;
-    }
-
-    .video-container iframe,
-    .video-container video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .video-note {
-      margin: 1.5rem;
-      padding: 1.4rem;
-    }
-
-    .video-note h3 {
-      color: #93c5fd;
-      margin-bottom: 0.75rem;
-      font-size: 1.25rem;
-    }
-
-    .video-note p {
-      color: #d1d9e6;
-      margin-bottom: 1rem;
-    }
-
-    .video-btn,
-    .cta-btn {
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-height: 44px;
+      padding: 0.45rem 0.9rem 0.45rem 0.55rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
       text-decoration: none;
-      border-radius: 999px;
+      font-size: 0.88rem;
       font-weight: 600;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+    }
+
+    .back-link:hover {
+      border-color: var(--accent-strong);
+      background: var(--surface-elevated);
+      color: var(--accent-strong);
+      transform: translateX(-2px);
+    }
+
+    .back-link:active {
+      transform: translateX(0);
+    }
+
+    .back-link-logo {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .chapter-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .chapter-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+    }
+
+    .chapter-link .chapter-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .chapter-link:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .chapter-link.is-active {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+
+    .chapter-link.is-active .chapter-num {
+      color: var(--accent-strong);
+    }
+
+    /* Container & Section Anchor Offset */
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-inline: 1.75rem;
+    }
+
+    section[id] {
+      scroll-margin-top: calc(var(--topbar-height) + 1.5rem);
+    }
+
+    /* Shared typography tokens */
+    .reel-index {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-strong);
+      margin-bottom: 0.7rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin-bottom: 0.9rem;
+      text-wrap: balance;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.72;
+      max-width: 64ch;
+    }
+
+    /* Buttons */
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.72rem 1.35rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
     }
 
-    .video-btn,
-    .cta-btn-primary {
-      background: #eff6ff;
-      color: #1e3a8a;
-      padding: 0.85rem 1.4rem;
+    .btn:active {
+      transform: translateY(1px);
     }
 
-    .video-btn:hover,
-    .cta-btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(255, 255, 255, 0.18);
+    .btn-primary {
+      background: var(--accent);
+      color: var(--button-primary-text);
+      border-color: var(--accent);
     }
 
-    .cta-btn-secondary {
-      border: 1px solid rgba(147, 197, 253, 0.4);
-      color: #e2e8f0;
+    .btn-primary:hover {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+      color: var(--button-primary-text);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
       background: transparent;
-      padding: 0.85rem 1.4rem;
+      color: var(--text);
+      border-color: var(--border-strong);
     }
 
-    .cta-btn-secondary:hover {
-      background: rgba(147, 197, 253, 0.1);
-      transform: translateY(-2px);
+    .btn-secondary:hover {
+      background: var(--surface-elevated);
+      border-color: var(--accent-strong);
+      color: var(--accent-strong);
+      transform: translateY(-1px);
     }
 
-    .content-section {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 2rem 4rem;
+    /* Split Cinema Hero */
+    .hero {
+      padding: clamp(2.5rem, 5vw, 4.75rem) 0 clamp(2.75rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--border);
     }
 
-    .section-header {
-      max-width: 820px;
-      margin-bottom: 1.6rem;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(2rem, 4vw, 3.75rem);
+      align-items: center;
     }
 
-    .eyebrow {
+    .hero-text {
+      min-width: 0;
+    }
+
+    .hero-category {
       display: inline-block;
-      margin-bottom: 0.65rem;
-      color: #60a5fa;
-      font-size: 0.86rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-strong);
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.65rem, 5vw, 4.4rem);
       font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+      text-wrap: balance;
+    }
+
+    .hero-description {
+      font-size: 1.06rem;
+      line-height: 1.72;
+      color: var(--muted);
+      max-width: 58ch;
+      margin-bottom: 1.9rem;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-cell {
+      min-width: 0;
+      padding: 1rem 1rem 1rem 0;
+    }
+
+    .meta-cell + .meta-cell {
+      padding-left: 1rem;
+      border-left: 1px solid var(--border);
+    }
+
+    .meta-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .meta-value {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .tool-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+    }
+
+    .tool-chip {
+      padding: 0.32rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* Right hero framed banner plate */
+    .hero-plate {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 0.95rem;
+      box-shadow: var(--shadow);
+    }
+
+    .plate-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.85rem;
     }
 
-    .section-title {
-      font-size: 2.3rem;
-      color: #f8fbff;
-      margin-bottom: 0.8rem;
-      line-height: 1.2;
+    .plate-meta-bar--bottom {
+      padding-bottom: 0;
+      padding-top: 0.7rem;
+      border-bottom: 0;
+      border-top: 1px solid var(--border);
+      margin-bottom: 0;
+      margin-top: 0.85rem;
     }
 
-    .section-intro,
-    .body-copy,
-    .story-card p,
-    .gallery-copy,
-    .closing-card p,
-    .info-panel p {
-      color: #cbd5e1;
-      font-size: 1.02rem;
+    .plate-accent {
+      color: var(--accent-strong);
     }
 
-    .story-card,
-    .info-panel,
-    .closing-card {
-      padding: 1.6rem;
-    }
-
-    .story-card h3,
-    .info-panel h3,
-    .closing-card h3 {
-      color: #93c5fd;
-      font-size: 1.2rem;
-      margin-bottom: 0.7rem;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 1.5rem;
-      margin-top: 1.8rem;
-    }
-
-    .gallery-item {
-      grid-column: span 4;
-      overflow: hidden;
-      border-radius: 1.5rem;
-      background: linear-gradient(135deg, rgba(17, 24, 39, 0.94), rgba(30, 41, 59, 0.94));
-      border: 1px solid rgba(147, 197, 253, 0.18);
-      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.22);
-    }
-
-    .gallery-item.gallery-wide,
-    .gallery-item.gallery-half {
-      grid-column: span 6;
-    }
-
-    .gallery-item.gallery-full,
-    .gallery-item.gallery-cover {
-      grid-column: span 12;
-    }
-
-    .gallery-item img {
+    .hero-plate-frame {
       width: 100%;
-      height: 320px;
+      aspect-ratio: 2880 / 900;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      background: var(--theater-well);
+      border: 1px solid var(--border);
+    }
+
+    .hero-plate-img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
+    }
+
+    /* Section 01: Screening Room Theater + Opening */
+    .screening-section {
+      padding: clamp(3rem, 5.5vw, 5rem) 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .theater-shell {
+      background: var(--theater-well);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .theater-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 1.25rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .theater-header .reel-tag {
+      color: var(--accent-strong);
+    }
+
+    .video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #080605;
+    }
+
+    .video-stage video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #080605;
+    }
+
+    .theater-footer {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) auto;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 1.4rem 1.5rem;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .theater-copy {
+      min-width: 0;
+    }
+
+    .theater-copy h2 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .theater-copy p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 60ch;
+    }
+
+    .theater-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    /* Opening editorial spread */
+    .opening-spread {
+      margin-top: clamp(2.75rem, 5vw, 4.25rem);
+      padding-top: clamp(2.25rem, 4vw, 3.25rem);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(1.75rem, 4vw, 3.5rem);
+      align-items: start;
+    }
+
+    .opening-lead {
+      min-width: 0;
+    }
+
+    .opening-narrative {
+      min-width: 0;
+      padding-left: 1.75rem;
+      border-left: 2px solid var(--accent);
+    }
+
+    .opening-narrative p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.78;
+      margin-bottom: 1.25rem;
+    }
+
+    .opening-narrative h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.55rem;
+    }
+
+    .opening-narrative p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Lightbox trigger button */
+    .lightbox-trigger {
+      appearance: none;
+      background: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      width: 100%;
       display: block;
-      background: #0b1220;
+      position: relative;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      overflow: hidden;
     }
 
-    .gallery-item.no-crop img {
+    .lightbox-trigger:focus-visible {
+      outline: 2px solid var(--accent-strong);
+      outline-offset: -3px;
+    }
+
+    .lightbox-trigger img {
+      transition: transform 0.45s var(--ease-out);
+    }
+
+    .lightbox-trigger:hover img,
+    .lightbox-trigger:focus-visible img {
+      transform: scale(1.025);
+    }
+
+    .inspect-cue {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-sm);
+      background: rgba(20, 17, 14, 0.9);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-strong);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.22s var(--ease-out), transform 0.22s var(--ease-out);
+      pointer-events: none;
+    }
+
+    .lightbox-trigger:hover .inspect-cue,
+    .lightbox-trigger:focus-visible .inspect-cue {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (hover: none) {
+      .inspect-cue {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* Section 02: Identitas (Physical Media Artifacts) */
+    .dossier-section {
+      padding: clamp(3.25rem, 6vw, 5.25rem) 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dossier-section--alt {
+      background: var(--bg-alt);
+    }
+
+    .section-header-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(1.25rem, 3vw, 2.5rem);
+      align-items: end;
+      margin-bottom: clamp(2rem, 4vw, 3rem);
+    }
+
+    .section-header-split > * {
+      min-width: 0;
+    }
+
+    .artifact-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .artifact-plate {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .artifact-plate-media {
+      background: var(--paper-mat);
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1.5rem, 3.5vw, 2.75rem);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .artifact-plate-media img {
+      width: 100%;
+      height: 100%;
+      max-width: 340px;
+      max-height: 340px;
       object-fit: contain;
-      padding: 1rem;
-      background: linear-gradient(135deg, rgba(6, 17, 31, 0.96), rgba(11, 18, 32, 0.96));
     }
 
-    .gallery-item.gallery-cover img,
-    .gallery-item.gallery-poster img {
-      height: 420px;
+    .artifact-caption {
+      padding: 1.2rem 1.35rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
     }
 
-    .gallery-body {
-      padding: 1.25rem 1.25rem 1.4rem;
+    .caption-meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
     }
 
-    .gallery-body h4 {
-      color: #eff6ff;
-      font-size: 1.08rem;
-      margin-bottom: 0.45rem;
+    .artifact-caption h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text);
     }
 
-    .gallery-copy {
+    .artifact-caption p {
+      color: var(--muted);
+      font-size: 0.95rem;
       line-height: 1.65;
     }
 
-    .two-column {
+    /* Wide DVD Cover spread */
+    .dvd-spread {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .dvd-spread-media {
+      background: var(--theater-well);
+      padding: clamp(1rem, 2.5vw, 1.75rem);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dvd-spread-media img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 737 / 397;
+      object-fit: contain;
+      margin: 0 auto;
+      border-radius: var(--radius-sm);
+    }
+
+    .dvd-spread-caption {
+      padding: 1.35rem 1.5rem;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 1.25rem;
+      align-items: baseline;
+    }
+
+    .dvd-spread-caption > * {
+      min-width: 0;
+    }
+
+    .dvd-spread-caption h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .dvd-spread-caption p {
+      color: var(--muted);
+      font-size: 0.97rem;
+      line-height: 1.68;
+    }
+
+    /* Inline editorial note (no boxed card repetition) */
+    .editorial-footnote {
+      margin-top: 2rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
       gap: 1.5rem;
       align-items: start;
     }
 
-    .closing-card {
-      margin-top: 1rem;
+    .editorial-footnote > * {
+      min-width: 0;
     }
 
-    .cta-section {
-      max-width: 1200px;
-      margin: 0 auto 4rem;
-      padding: 0 2rem;
+    .editorial-footnote h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--accent-strong);
+      line-height: 1.25;
     }
 
-    .cta-shell {
-      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
-      border-radius: 1.8rem;
-      padding: 2.5rem 2rem;
-      text-align: center;
-      box-shadow: 0 22px 46px rgba(37, 99, 235, 0.22);
+    .editorial-footnote p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.72;
+      max-width: 66ch;
     }
 
-    .cta-shell h2 {
-      color: #fff;
-      font-size: 2rem;
-      margin-bottom: 0.85rem;
+    /* Section 03: Promosi (Editorial Split with portrait poster) */
+    .poster-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
     }
 
-    .cta-shell p {
-      color: rgba(255, 255, 255, 0.9);
+    .poster-frame {
+      min-width: 0;
+      background: var(--paper-mat);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      box-shadow: var(--shadow);
+    }
+
+    .poster-crop {
+      width: 100%;
+      aspect-ratio: 3508 / 4961;
+      overflow: hidden;
+      border-radius: 10px;
+      background: var(--paper-mat);
+    }
+
+    .poster-crop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .poster-editorial {
+      min-width: 0;
+      position: sticky;
+      top: calc(var(--topbar-height) + 2rem);
+    }
+
+    .spec-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.5rem;
+      padding: 1rem 0;
+      margin: 1.5rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .spec-row strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .poster-detail-block {
+      margin-top: 1.5rem;
+    }
+
+    .poster-detail-block h3 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .poster-detail-block p {
+      color: var(--muted);
+      font-size: 0.99rem;
+      line-height: 1.74;
+      max-width: 60ch;
+    }
+
+    .poster-note-divider {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .poster-note-divider h3 {
+      color: var(--accent-strong);
+    }
+
+    /* Section 04: Field Documentation Director Note (pacing breather) */
+    .director-note-band {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: clamp(3.75rem, 7vw, 6rem) 0;
+    }
+
+    .director-note {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .director-note .section-title {
+      margin-bottom: 1.1rem;
+    }
+
+    .director-lead {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.38rem, 2.3vw, 1.8rem);
+      line-height: 1.48;
+      color: var(--text);
+      margin-bottom: 2rem;
+    }
+
+    .director-memo {
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--accent);
+    }
+
+    .director-memo h3 {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-strong);
+      margin-bottom: 0.65rem;
+    }
+
+    .director-memo p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.78;
+    }
+
+    /* Section 05A: Cosplayer 2x2 Film-Still Grid */
+    .stills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .film-still {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .film-still-media {
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      background: var(--theater-well);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .film-still-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .film-still-body {
+      padding: 1.1rem 1.25rem 1.3rem;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.9rem;
+      align-items: baseline;
+    }
+
+    .frame-code {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .film-still-text {
+      min-width: 0;
+    }
+
+    .film-still-text h3 {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 0.25rem;
+    }
+
+    .film-still-text p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.62;
+    }
+
+    /* Section 05B: Heritage Architecture 3-up Frame Strip */
+    .contact-strip-wrap {
+      margin-top: clamp(3rem, 5.5vw, 4.75rem);
+      padding-top: clamp(2.5rem, 4.5vw, 3.75rem);
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .strip-frame {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .strip-frame-media {
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      background: var(--theater-well);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .strip-frame-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .strip-frame-body {
+      padding: 1.1rem 1.2rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .strip-frame-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .strip-frame-body p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.62;
+    }
+
+    /* Closing Dossier 2-column ledger */
+    .closing-dossier {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border);
+      margin-top: 1.5rem;
+    }
+
+    .closing-col {
+      min-width: 0;
+      padding: 2rem 2.25rem 2rem 0;
+    }
+
+    .closing-col + .closing-col {
+      padding-left: 2.25rem;
+      padding-right: 0;
+      border-left: 1px solid var(--border);
+    }
+
+    .closing-col h3 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--accent-strong);
+      margin-bottom: 0.75rem;
+    }
+
+    .closing-col p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .closing-col strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Final CTA Band */
+    .cta-band {
+      padding: clamp(3.5rem, 6vw, 5.25rem) 0;
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cta-inner {
       max-width: 720px;
-      margin: 0 auto 1.5rem;
-    }
-
-    .footer {
-      border-top: 1px solid rgba(147, 197, 253, 0.14);
-      padding: 2rem;
+      margin: 0 auto;
       text-align: center;
-      color: #94a3b8;
     }
 
-    @media (max-width: 900px) {
-      .hero h1 {
-        font-size: 2.6rem;
+    .cta-inner h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 0.9rem;
+      text-wrap: balance;
+    }
+
+    .cta-inner p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.7;
+      margin-bottom: 1.8rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 2rem 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer-top-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-sm);
+      color: var(--accent-strong);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+    }
+
+    .footer-top-link:hover {
+      border-color: var(--accent-strong);
+      background: var(--surface);
+    }
+
+    /* Native <dialog> Cursor-Zoom Lightbox (blur surface 2 of 2 on ::backdrop) */
+    dialog.archive-lightbox {
+      width: min(94vw, 1320px);
+      height: min(92dvh, 920px);
+      max-width: none;
+      max-height: none;
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      color: var(--text);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+    }
+
+    dialog.archive-lightbox:modal {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      overscroll-behavior: contain;
+    }
+
+    dialog.archive-lightbox::backdrop {
+      background: rgba(10, 8, 6, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .lb-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 1rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .lb-nav-group,
+    .lb-zoom-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .lb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 0.75rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: border-color 0.18s var(--ease-out), background-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
+    }
+
+    .lb-btn:hover {
+      border-color: var(--accent-strong);
+      color: var(--accent-strong);
+    }
+
+    .lb-btn-close {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--button-primary-text);
+      font-weight: 700;
+    }
+
+    .lb-btn-close:hover {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+      color: var(--button-primary-text);
+    }
+
+    .lb-counter,
+    .lb-zoom-readout {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      min-width: 3.6rem;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .lb-stage {
+      position: relative;
+      min-height: 0;
+      overflow: hidden;
+      background: var(--theater-well);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: zoom-in;
+    }
+
+    .lb-stage.is-light-mat {
+      background: var(--paper-mat);
+    }
+
+    .lb-stage.is-zoomed {
+      cursor: grab;
+    }
+
+    .lb-stage.is-dragging {
+      cursor: grabbing;
+    }
+
+    .lb-image {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      transform-origin: 0 0;
+      will-change: transform;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    .lb-status {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1.5rem;
+      text-align: center;
+      background: rgba(11, 9, 7, 0.9);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .lb-status.is-visible {
+      display: flex;
+    }
+
+    .lb-status a {
+      color: var(--accent-strong);
+      text-decoration: underline;
+    }
+
+    .lb-footer {
+      padding: 0.85rem 1.25rem;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .lb-meta {
+      min-width: 0;
+      flex: 1 1 320px;
+    }
+
+    .lb-plate-code {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent-strong);
+      margin-right: 0.65rem;
+    }
+
+    .lb-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--text);
+      display: inline;
+    }
+
+    .lb-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0.2rem;
+    }
+
+    .lb-hint {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Responsive breakpoints (content-driven, 3 states: mobile, tablet, desktop) */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
       }
 
-      .two-column {
+      .hero-plate {
+        max-width: 720px;
+      }
+
+      .section-header-split,
+      .opening-spread {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+      }
+
+      .opening-narrative {
+        padding-left: 1.25rem;
+      }
+
+      .theater-footer {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .poster-split {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+      }
+
+      .poster-frame {
+        max-width: 520px;
+      }
+
+      .poster-editorial {
+        position: static;
+      }
+
+      .contact-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-strip .strip-frame:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .dvd-spread-caption,
+      .editorial-footnote {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.65rem;
+      }
+    }
+
+    @media (max-width: 820px) {
+      :root {
+        --topbar-height: 100px;
+      }
+
+      .topbar-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.35rem;
+        padding: 0.5rem 1rem 0.4rem;
+      }
+
+      .back-link {
+        align-self: flex-start;
+      }
+
+      .chapter-nav {
+        padding-bottom: 0.1rem;
+      }
+
+      .artifact-pair,
+      .stills-grid,
+      .contact-strip,
+      .closing-dossier {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .contact-strip .strip-frame:last-child {
+        grid-column: auto;
+      }
+
+      .closing-col {
+        padding: 1.5rem 0;
+      }
+
+      .closing-col + .closing-col {
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid var(--border);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding-inline: 1rem;
+      }
+
+      .hero-meta {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .meta-cell {
+        padding: 0.85rem 0;
+      }
+
+      .meta-cell + .meta-cell {
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .theater-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
+        padding: 0.65rem 1rem;
+      }
+
+      .theater-footer {
+        padding: 1.15rem 1rem;
+      }
+
+      .theater-actions,
+      .cta-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .theater-actions .btn,
+      .cta-actions .btn {
+        width: 100%;
+      }
+
+      .film-still-body {
         grid-template-columns: 1fr;
+        gap: 0.3rem;
       }
 
-      .gallery-item,
-      .gallery-item.gallery-wide,
-      .gallery-item.gallery-full,
-      .gallery-item.gallery-half,
-      .gallery-item.gallery-cover {
-        grid-column: span 12;
+      .lb-hint {
+        display: none;
+      }
+
+      .lb-toolbar {
+        padding: 0.5rem 0.6rem;
+      }
+
+      .lb-btn {
+        padding: 0 0.55rem;
+        font-size: 0.75rem;
+      }
+
+      dialog.archive-lightbox {
+        width: 98vw;
+        height: 94dvh;
       }
     }
 
-    @media (max-width: 640px) {
-      .navbar,
-      .hero,
-      .content-section,
-      .featured-video,
-      .cta-section {
-        padding-left: 1rem;
-        padding-right: 1rem;
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
       }
 
-      .hero {
-        padding-top: 5.5rem;
-      }
-
-      .hero h1 {
-        font-size: 2.1rem;
-      }
-
-      .section-title {
-        font-size: 1.8rem;
-      }
-
-      .gallery-item img {
-        height: 260px;
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
       }
     }
   </style>
 </head>
-<body class="project-detail-page">
+<body class="project-detail-page" id="top">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <div class="page-zoom-control" id="page-zoom-control">
     <button class="page-zoom-toggle" id="page-zoom-toggle" type="button" aria-label="Open zoom controls" aria-expanded="false" aria-controls="page-zoom-panel">
-      <svg class="page-zoom-icon" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35"></path><path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"></path><path d="M10.5 7.5v6"></path><path d="M7.5 10.5h6"></path></svg>
+      <svg class="page-zoom-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35"></path><path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"></path><path d="M10.5 7.5v6"></path><path d="M7.5 10.5h6"></path></svg>
     </button>
     <div class="page-zoom-panel" id="page-zoom-panel" aria-hidden="true">
       <div class="page-zoom-panel-group">
@@ -614,270 +1652,970 @@
     </div>
   </div>
 
-  <nav class="navbar">
-    <div class="nav-container">
-      <a href="../../index.html" class="back-btn">
-        <img src="../assets/logo-preview/logo-lemon.png" alt="" class="back-btn-logo">
-        <span>&larr; Back to Portfolio</span>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../../index.html" class="back-link">
+        <img src="../assets/logo-preview/logo-lemon.png" alt="" width="24" height="24" class="back-link-logo">
+        <span>Back to Portfolio</span>
       </a>
+      <nav class="chapter-nav" aria-label="Chapter navigation">
+        <a href="#screening" class="chapter-link is-active" data-chapter="screening"><span class="chapter-num">01</span><span>Screening</span></a>
+        <a href="#identitas" class="chapter-link" data-chapter="identitas"><span class="chapter-num">02</span><span>Identitas</span></a>
+        <a href="#promosi" class="chapter-link" data-chapter="promosi"><span class="chapter-num">03</span><span>Promosi</span></a>
+        <a href="#lapangan" class="chapter-link" data-chapter="lapangan"><span class="chapter-num">04</span><span>Lapangan</span></a>
+        <a href="#atmosfer" class="chapter-link" data-chapter="atmosfer"><span class="chapter-num">05</span><span>Atmosfer</span></a>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <section class="hero">
-    <div class="hero-content">
-      <span class="project-category">School Project</span>
-      <h1>Documentary Kota Tua UKK</h1>
-      <p class="hero-description">Eksplorasi visual di kawasan Kota Tua yang menggabungkan dokumentasi lapangan, identitas visual, dan pendekatan desain untuk membangun storytelling yang terstruktur dan bermakna.</p>
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="hero-category">School Project</span>
+          <h1>Documentary Kota Tua UKK</h1>
+          <p class="hero-description">Eksplorasi visual di kawasan Kota Tua yang menggabungkan dokumentasi lapangan, identitas visual, dan pendekatan desain untuk membangun storytelling yang terstruktur dan bermakna.</p>
 
-      <div class="project-meta">
-        <div class="meta-item">
-          <span class="meta-label">Project Type</span>
-          <span class="meta-value">UKK School Assignment</span>
+          <dl class="hero-meta">
+            <div class="meta-cell">
+              <dt class="meta-label">Project Type</dt>
+              <dd class="meta-value">UKK School Assignment</dd>
+            </div>
+            <div class="meta-cell">
+              <dt class="meta-label">Focus</dt>
+              <dd class="meta-value">Documentation, Branding, Promotion</dd>
+            </div>
+            <div class="meta-cell">
+              <dt class="meta-label">Main Tools</dt>
+              <dd class="meta-value">Premiere Pro, Photoshop</dd>
+            </div>
+          </dl>
+
+          <ul class="tool-chips" aria-label="Project tags">
+            <li class="tool-chip">School Project</li>
+            <li class="tool-chip">Photoshop</li>
+            <li class="tool-chip">Documentary</li>
+            <li class="tool-chip">Visual Branding</li>
+          </ul>
         </div>
-        <div class="meta-item">
-          <span class="meta-label">Focus</span>
-          <span class="meta-value">Documentation, Branding, Promotion</span>
+
+        <figure class="hero-plate">
+          <div class="plate-meta-bar">
+            <span class="plate-accent">ARCHIVE PLATE 00</span>
+            <span>BATAVIA, JAKARTA</span>
+          </div>
+          <div class="hero-plate-frame">
+            <img
+              src="../assets/logo-preview/yuppentek-logo-kota-tua-version-banner.jpg"
+              alt="SMK Yuppentek 1 Tangerang and Budaya Indonesia Monas banner set over Kota Tua architecture"
+              width="2880"
+              height="900"
+              fetchpriority="high"
+              decoding="sync"
+              class="hero-plate-img">
+          </div>
+          <figcaption class="plate-meta-bar plate-meta-bar--bottom">
+            <span>SMK YUPPENTEK 1 TANGERANG</span>
+            <span>2880 x 900</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="screening-section" id="screening">
+      <div class="container">
+        <div class="theater-shell">
+          <div class="theater-header">
+            <span class="reel-tag">REEL 01 · SCREENING ROOM</span>
+            <span>16:9 · MP4 STREAM</span>
+          </div>
+          <div class="video-stage">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              poster="../assets/kota-tua/bangunan-kota-tua-1.jpg"
+              width="1776"
+              height="1184"
+              title="Kota Tua Documentary Video">
+              <source src="https://cdn.videy.co/nrpCDtrK1.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div class="theater-footer">
+            <div class="theater-copy">
+              <h2>Project Video</h2>
+              <p>Cuplikan suasana Kota Tua yang memperlihatkan aktivitas pengunjung, detail arsitektur, serta dinamika lingkungan secara langsung.</p>
+            </div>
+            <div class="theater-actions">
+              <a href="https://cdn.videy.co/nrpCDtrK1.mp4" target="_blank" rel="noreferrer" class="btn btn-primary">Open Video Link</a>
+              <a href="#opening" class="btn btn-secondary">Read Project Story</a>
+            </div>
+          </div>
         </div>
-        <div class="meta-item">
-          <span class="meta-label">Main Tools</span>
-          <span class="meta-value">Premiere Pro, Photoshop</span>
+
+        <div class="opening-spread" id="opening">
+          <div class="opening-lead">
+            <span class="reel-index">Opening</span>
+            <h2 class="section-title">Eksplorasi Visual yang Menyatukan Sejarah, Aktivitas, dan Desain</h2>
+          </div>
+          <div class="opening-narrative">
+            <p>Project ini merupakan eksplorasi visual yang dilakukan di kawasan Kota Tua, dengan tujuan menangkap perpaduan antara nilai historis, aktivitas masyarakat, dan pendekatan desain yang kami kembangkan menjadi satu kesatuan karya.</p>
+            <h3>Opening Narrative</h3>
+            <p>Setiap elemen yang ditampilkan tidak hanya berfungsi sebagai dokumentasi, tetapi juga sebagai bagian dari storytelling visual yang terstruktur. Melalui perpaduan media cetak, elemen branding, dokumentasi video, dan pengamatan langsung di lapangan, project ini disusun untuk membangun pengalaman visual yang utuh dan mudah dipahami.</p>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="tech-stack">
-        <span class="tech-tag">School Project</span>
-        <span class="tech-tag">Photoshop</span>
-        <span class="tech-tag">Documentary</span>
-        <span class="tech-tag">Visual Branding</span>
-      </div>
-    </div>
-  </section>
+    <section class="dossier-section dossier-section--alt" id="identitas">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="reel-index">REEL 02 · Visual Section 1</span>
+            <h2 class="section-title">Identitas Project</h2>
+          </div>
+          <p class="section-intro">Bagian awal project berfokus pada pembentukan identitas visual yang konsisten melalui media fisik dan simbol budaya yang mudah dikenali.</p>
+        </div>
 
-  <section class="featured-video">
-    <div class="video-shell">
-      <div class="video-container">
-        <video controls playsinline preload="metadata" poster="../assets/kota-tua/bangunan-kota-tua-1.jpg" title="Kota Tua Documentary Video">
-          <source src="https://cdn.videy.co/nrpCDtrK1.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-      </div>
-      <div class="video-note">
-        <h3>Project Video</h3>
-        <p>Cuplikan suasana Kota Tua yang memperlihatkan aktivitas pengunjung, detail arsitektur, serta dinamika lingkungan secara langsung.</p>
-        <div class="video-actions">
-          <a href="https://cdn.videy.co/nrpCDtrK1.mp4" target="_blank" rel="noreferrer" class="video-btn">Open Video Link</a>
-          <a href="#opening" class="cta-btn cta-btn-secondary">Read Project Story</a>
+        <div class="artifact-pair">
+          <article class="artifact-plate">
+            <button
+              type="button"
+              class="lightbox-trigger"
+              data-lightbox-src="../assets/kota-tua/label-dvd.jpg"
+              data-lightbox-alt="DVD Label Disc"
+              data-lightbox-code="PLATE 01"
+              data-lightbox-title="DVD Label Disc"
+              data-lightbox-desc="Label disc yang dirancang dengan tampilan minimalis namun tetap konsisten dengan identitas visual utama project."
+              data-lightbox-mat="light"
+              aria-label="Inspect DVD Label Disc in zoom viewer">
+              <div class="artifact-plate-media">
+                <img
+                  src="../assets/kota-tua/label-dvd.jpg"
+                  alt="DVD Label Disc"
+                  width="425"
+                  height="425"
+                  loading="lazy"
+                  decoding="async">
+              </div>
+              <span class="inspect-cue" aria-hidden="true">Inspect</span>
+            </button>
+            <div class="artifact-caption">
+              <span class="caption-meta">PLATE 01 · DISC PRINT · 425 x 425</span>
+              <h3>DVD Label Disc</h3>
+              <p>Label disc yang dirancang dengan tampilan minimalis namun tetap konsisten dengan identitas visual utama project.</p>
+            </div>
+          </article>
+
+          <article class="artifact-plate">
+            <button
+              type="button"
+              class="lightbox-trigger"
+              data-lightbox-src="../assets/kota-tua/logo-monas.png"
+              data-lightbox-alt="Logo Monas Budaya Indonesia"
+              data-lightbox-code="PLATE 02"
+              data-lightbox-title="Logo Monas / Budaya Indonesia"
+              data-lightbox-desc="Logo terinspirasi dari Monas sebagai simbol budaya Indonesia, dengan pendekatan visual yang sederhana namun mudah dikenali."
+              data-lightbox-mat="light"
+              aria-label="Inspect Logo Monas / Budaya Indonesia in zoom viewer">
+              <div class="artifact-plate-media">
+                <img
+                  src="../assets/kota-tua/logo-monas.png"
+                  alt="Logo Monas Budaya Indonesia"
+                  width="425"
+                  height="425"
+                  loading="lazy"
+                  decoding="async">
+              </div>
+              <span class="inspect-cue" aria-hidden="true">Inspect</span>
+            </button>
+            <div class="artifact-caption">
+              <span class="caption-meta">PLATE 02 · EMBLEM MARK · 425 x 425</span>
+              <h3>Logo Monas / Budaya Indonesia</h3>
+              <p>Logo terinspirasi dari Monas sebagai simbol budaya Indonesia, dengan pendekatan visual yang sederhana namun mudah dikenali.</p>
+            </div>
+          </article>
+        </div>
+
+        <article class="dvd-spread">
+          <button
+            type="button"
+            class="lightbox-trigger"
+            data-lightbox-src="../assets/kota-tua/dvd-cover.jpg"
+            data-lightbox-alt="DVD Cover"
+            data-lightbox-code="PLATE 03"
+            data-lightbox-title="DVD Cover"
+            data-lightbox-desc="Desain cover DVD dengan komposisi visual yang menonjolkan suasana Kota Tua melalui elemen warna klasik dan tipografi yang tegas."
+            aria-label="Inspect DVD Cover in zoom viewer">
+            <div class="dvd-spread-media">
+              <img
+                src="../assets/kota-tua/dvd-cover.jpg"
+                alt="DVD Cover"
+                width="737"
+                height="397"
+                loading="lazy"
+                decoding="async">
+            </div>
+            <span class="inspect-cue" aria-hidden="true">Inspect</span>
+          </button>
+          <div class="dvd-spread-caption">
+            <div>
+              <span class="caption-meta">PLATE 03 · WRAP COVER · 737 x 397</span>
+              <h3>DVD Cover</h3>
+            </div>
+            <p>Desain cover DVD dengan komposisi visual yang menonjolkan suasana Kota Tua melalui elemen warna klasik dan tipografi yang tegas.</p>
+          </div>
+        </article>
+
+        <div class="editorial-footnote">
+          <h3>Poin 1 - Konsep Visual &amp; Branding</h3>
+          <p>Elemen desain seperti cover, label, dan logo dirancang untuk membangun identitas visual yang konsisten. Pendekatan ini bertujuan agar seluruh bagian project memiliki kesatuan yang kuat dan mudah dikenali sebagai satu karya utuh.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="content-section" id="opening">
-    <div class="section-header">
-      <span class="eyebrow">Opening</span>
-      <h2 class="section-title">Eksplorasi Visual yang Menyatukan Sejarah, Aktivitas, dan Desain</h2>
-      <p class="section-intro">Project ini merupakan eksplorasi visual yang dilakukan di kawasan Kota Tua, dengan tujuan menangkap perpaduan antara nilai historis, aktivitas masyarakat, dan pendekatan desain yang kami kembangkan menjadi satu kesatuan karya.</p>
-    </div>
-    <div class="story-card">
-      <h3>Opening Narrative</h3>
-      <p>Setiap elemen yang ditampilkan tidak hanya berfungsi sebagai dokumentasi, tetapi juga sebagai bagian dari storytelling visual yang terstruktur. Melalui perpaduan media cetak, elemen branding, dokumentasi video, dan pengamatan langsung di lapangan, project ini disusun untuk membangun pengalaman visual yang utuh dan mudah dipahami.</p>
-    </div>
-  </section>
-
-  <section class="content-section">
-    <div class="section-header">
-      <span class="eyebrow">Visual Section 1</span>
-      <h2 class="section-title">Identitas Project</h2>
-      <p class="section-intro">Bagian awal project berfokus pada pembentukan identitas visual yang konsisten melalui media fisik dan simbol budaya yang mudah dikenali.</p>
-    </div>
-
-    <div class="gallery-grid">
-      <article class="gallery-item gallery-half no-crop">
-        <img src="../assets/kota-tua/label-dvd.jpg" alt="DVD Label Disc">
-        <div class="gallery-body">
-          <h4>DVD Label Disc</h4>
-          <p class="gallery-copy">Label disc yang dirancang dengan tampilan minimalis namun tetap konsisten dengan identitas visual utama project.</p>
+    <section class="dossier-section" id="promosi">
+      <div class="container poster-split">
+        <div class="poster-frame">
+          <button
+            type="button"
+            class="lightbox-trigger"
+            data-lightbox-src="../assets/kota-tua/poster.jpg"
+            data-lightbox-alt="Poster Promosi"
+            data-lightbox-code="PLATE 04"
+            data-lightbox-title="Poster Promosi"
+            data-lightbox-desc="Poster promosi dengan komposisi visual yang fokus pada daya tarik utama project, memadukan elemen tipografi dan gambar untuk menarik perhatian audiens."
+            aria-label="Inspect Poster Promosi in zoom viewer">
+            <div class="poster-crop">
+              <img
+                src="../assets/kota-tua/poster.jpg"
+                alt="Poster Promosi"
+                width="3508"
+                height="4961"
+                loading="lazy"
+                decoding="async">
+            </div>
+            <span class="inspect-cue" aria-hidden="true">Inspect</span>
+          </button>
         </div>
-      </article>
 
-      <article class="gallery-item gallery-half no-crop">
-        <img src="../assets/kota-tua/logo-monas.png" alt="Logo Monas Budaya Indonesia">
-        <div class="gallery-body">
-          <h4>Logo Monas / Budaya Indonesia</h4>
-          <p class="gallery-copy">Logo terinspirasi dari Monas sebagai simbol budaya Indonesia, dengan pendekatan visual yang sederhana namun mudah dikenali.</p>
+        <div class="poster-editorial">
+          <span class="reel-index">REEL 03 · Visual Section 2</span>
+          <h2 class="section-title">Promosi</h2>
+          <p class="section-intro">Media promosi dipakai untuk memperjelas inti project sekaligus menarik perhatian audiens dengan pendekatan visual yang ringkas dan terarah.</p>
+
+          <div class="spec-row">
+            <span>FORMAT: <strong>A-Series Print</strong></span>
+            <span>SIZE: <strong>3508 x 4961 px</strong></span>
+            <span>ARCHIVE: <strong>PLATE 04</strong></span>
+          </div>
+
+          <div class="poster-detail-block">
+            <h3>Poster Promosi</h3>
+            <p>Poster promosi dengan komposisi visual yang fokus pada daya tarik utama project, memadukan elemen tipografi dan gambar untuk menarik perhatian audiens.</p>
+          </div>
+
+          <div class="poster-detail-block poster-note-divider">
+            <h3>Poin 2 - Pendekatan Promosi</h3>
+            <p>Poster dirancang sebagai media komunikasi visual untuk menyampaikan inti project secara cepat dan menarik. Fokus utama terletak pada keseimbangan antara estetika dan kejelasan informasi.</p>
+          </div>
         </div>
-      </article>
-
-      <article class="gallery-item gallery-cover no-crop">
-        <img src="../assets/kota-tua/dvd-cover.jpg" alt="DVD Cover">
-        <div class="gallery-body">
-          <h4>DVD Cover</h4>
-          <p class="gallery-copy">Desain cover DVD dengan komposisi visual yang menonjolkan suasana Kota Tua melalui elemen warna klasik dan tipografi yang tegas.</p>
-        </div>
-      </article>
-    </div>
-
-    <div class="story-card" style="margin-top: 1.8rem;">
-      <h3>Poin 1 - Konsep Visual &amp; Branding</h3>
-      <p>Elemen desain seperti cover, label, dan logo dirancang untuk membangun identitas visual yang konsisten. Pendekatan ini bertujuan agar seluruh bagian project memiliki kesatuan yang kuat dan mudah dikenali sebagai satu karya utuh.</p>
-    </div>
-  </section>
-
-  <section class="content-section">
-    <div class="section-header">
-      <span class="eyebrow">Visual Section 2</span>
-      <h2 class="section-title">Promosi</h2>
-      <p class="section-intro">Media promosi dipakai untuk memperjelas inti project sekaligus menarik perhatian audiens dengan pendekatan visual yang ringkas dan terarah.</p>
-    </div>
-
-    <div class="gallery-grid">
-      <article class="gallery-item gallery-full gallery-poster no-crop">
-        <img src="../assets/kota-tua/poster.jpg" alt="Poster Promosi">
-        <div class="gallery-body">
-          <h4>Poster Promosi</h4>
-          <p class="gallery-copy">Poster promosi dengan komposisi visual yang fokus pada daya tarik utama project, memadukan elemen tipografi dan gambar untuk menarik perhatian audiens.</p>
-        </div>
-      </article>
-    </div>
-
-    <div class="story-card" style="margin-top: 1.8rem;">
-      <h3>Poin 2 - Pendekatan Promosi</h3>
-      <p>Poster dirancang sebagai media komunikasi visual untuk menyampaikan inti project secara cepat dan menarik. Fokus utama terletak pada keseimbangan antara estetika dan kejelasan informasi.</p>
-    </div>
-  </section>
-
-  <section class="content-section">
-    <div class="section-header">
-      <span class="eyebrow">Poin 3</span>
-      <h2 class="section-title">Dokumentasi Lapangan</h2>
-      <p class="section-intro">Proses dokumentasi dilakukan secara langsung di lokasi untuk menangkap momen yang autentik dan mewakili karakter kawasan secara nyata.</p>
-    </div>
-
-    <div class="info-panel">
-      <h3>Poin 3 - Dokumentasi Lapangan</h3>
-      <p>Setiap pengambilan gambar difokuskan pada detail yang mampu merepresentasikan suasana dan karakter kawasan. Mulai dari aktivitas pengunjung, ritme ruang publik, hingga komposisi visual arsitektur, semuanya diarahkan untuk menghadirkan dokumentasi yang terasa hidup dan relevan dengan konteks Kota Tua.</p>
-    </div>
-  </section>
-
-  <section class="content-section">
-    <div class="section-header">
-      <span class="eyebrow">Visual Section 3</span>
-      <h2 class="section-title">Aktivitas &amp; Karakter</h2>
-      <p class="section-intro">Interaksi manusia menjadi bagian penting dari identitas kawasan. Dokumentasi cosplayer membantu menunjukkan bagaimana ruang bersejarah juga hidup sebagai tempat hiburan, ekspresi, dan pertemuan sosial.</p>
-    </div>
-
-    <div class="gallery-grid">
-      <article class="gallery-item gallery-wide">
-        <img src="../assets/kota-tua/cosplayer-1.jpg" alt="Cosplayer 1">
-        <div class="gallery-body">
-          <h4>Cosplayer 1</h4>
-          <p class="gallery-copy">Cosplayer dengan kostum karakter yang mencolok, menarik perhatian pengunjung di area terbuka.</p>
-        </div>
-      </article>
-
-      <article class="gallery-item gallery-wide">
-        <img src="../assets/kota-tua/cosplayer-2.jpg" alt="Cosplayer 2">
-        <div class="gallery-body">
-          <h4>Cosplayer 2</h4>
-          <p class="gallery-copy">Interaksi cosplayer dengan pengunjung yang menciptakan suasana yang lebih hidup dan dinamis.</p>
-        </div>
-      </article>
-
-      <article class="gallery-item gallery-wide">
-        <img src="../assets/kota-tua/cosplayer-3.jpg" alt="Cosplayer 3">
-        <div class="gallery-body">
-          <h4>Cosplayer 3</h4>
-          <p class="gallery-copy">Detail kostum yang menunjukkan kreativitas dan dedikasi dalam menampilkan karakter tertentu.</p>
-        </div>
-      </article>
-
-      <article class="gallery-item gallery-wide">
-        <img src="../assets/kota-tua/cosplayer-4.jpg" alt="Cosplayer 4">
-        <div class="gallery-body">
-          <h4>Cosplayer 4</h4>
-          <p class="gallery-copy">Pose karakter yang memperkuat nuansa hiburan di tengah kawasan bersejarah.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="content-section">
-    <div class="section-header">
-      <span class="eyebrow">Visual Section 4</span>
-      <h2 class="section-title">Lingkungan</h2>
-      <p class="section-intro">Bagian ini menyoroti suasana ruang dan arsitektur Kota Tua sebagai latar utama yang membangun atmosfer historis sekaligus aktif secara sosial.</p>
-    </div>
-
-    <div class="gallery-grid">
-      <article class="gallery-item">
-        <img src="../assets/kota-tua/bangunan-kota-tua-1.jpg" alt="Tempat Dalam 1">
-        <div class="gallery-body">
-          <h4>Tempat Dalam 1</h4>
-          <p class="gallery-copy">Interior bangunan dengan pencahayaan alami yang menonjolkan tekstur dan struktur klasik.</p>
-        </div>
-      </article>
-
-      <article class="gallery-item">
-        <img src="../assets/kota-tua/bangunan-kota-tua-2.jpg" alt="Tempat Dalam 2">
-        <div class="gallery-body">
-          <h4>Tempat Dalam 2</h4>
-          <p class="gallery-copy">Sudut ruang dengan elemen arsitektur lama yang masih terjaga dengan baik.</p>
-        </div>
-      </article>
-
-      <article class="gallery-item">
-        <img src="../assets/kota-tua/stasiun-kota-tua.jpg" alt="Stasiun Kota Tua">
-        <div class="gallery-body">
-          <h4>Stasiun Kota Tua</h4>
-          <p class="gallery-copy">Area stasiun dengan aktivitas pengunjung yang mencerminkan mobilitas dan kehidupan sehari-hari di kawasan tersebut.</p>
-        </div>
-      </article>
-    </div>
-
-    <div class="story-card" style="margin-top: 1.8rem;">
-      <h3>Poin 4 - Interaksi &amp; Atmosfer</h3>
-      <p>Kawasan Kota Tua tidak hanya menyimpan nilai sejarah, tetapi juga menjadi ruang interaksi sosial yang aktif. Perpaduan antara pengunjung, pelaku aktivitas, dan lingkungan menciptakan atmosfer yang khas dan terus berkembang.</p>
-    </div>
-  </section>
-
-  <section class="content-section">
-    <div class="section-header">
-      <span class="eyebrow">Closing</span>
-      <h2 class="section-title">Penutup</h2>
-    </div>
-
-    <div class="two-column">
-      <div class="closing-card">
-        <h3>Closing Narrative</h3>
-        <p>Melalui project ini, kami tidak hanya mendokumentasikan visual, tetapi juga menyusun narasi yang menggambarkan hubungan antara sejarah, aktivitas, dan pendekatan desain. Hasil akhirnya menjadi representasi visual yang tidak hanya informatif, tetapi juga memiliki nilai estetika dan makna.</p>
       </div>
+    </section>
 
-      <div class="info-panel">
-        <h3>Project Outcome</h3>
-        <p>Seluruh elemen dalam halaman ini menggunakan aset yang tersedia di folder <strong>kota-tua</strong>, sehingga hasil presentasinya selaras dengan proses produksi asli project dan mudah ditelusuri kembali ke sumber dokumentasinya.</p>
+    <section class="director-note-band" id="lapangan">
+      <div class="container">
+        <div class="director-note">
+          <span class="reel-index">REEL 04 · Poin 3</span>
+          <h2 class="section-title">Dokumentasi Lapangan</h2>
+          <p class="director-lead">Proses dokumentasi dilakukan secara langsung di lokasi untuk menangkap momen yang autentik dan mewakili karakter kawasan secara nyata.</p>
+          <div class="director-memo">
+            <h3>Poin 3 - Dokumentasi Lapangan</h3>
+            <p>Setiap pengambilan gambar difokuskan pada detail yang mampu merepresentasikan suasana dan karakter kawasan. Mulai dari aktivitas pengunjung, ritme ruang publik, hingga komposisi visual arsitektur, semuanya diarahkan untuk menghadirkan dokumentasi yang terasa hidup dan relevan dengan konteks Kota Tua.</p>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="cta-section">
-    <div class="cta-shell">
-      <h2>Explore the Full Story of Kota Tua</h2>
-      <p>Halaman ini merangkum dokumentasi lapangan, identitas visual, media promosi, dan atmosfer kawasan menjadi satu presentasi project yang lebih utuh.</p>
-      <div class="cta-buttons">
-        <a href="https://cdn.videy.co/nrpCDtrK1.mp4" target="_blank" rel="noreferrer" class="cta-btn cta-btn-primary">Watch Video</a>
-        <a href="../../index.html" class="cta-btn cta-btn-secondary">Back to Portfolio</a>
+    <section class="dossier-section" id="atmosfer">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="reel-index">REEL 05 · Visual Section 3</span>
+            <h2 class="section-title">Aktivitas &amp; Karakter</h2>
+          </div>
+          <p class="section-intro">Interaksi manusia menjadi bagian penting dari identitas kawasan. Dokumentasi cosplayer membantu menunjukkan bagaimana ruang bersejarah juga hidup sebagai tempat hiburan, ekspresi, dan pertemuan sosial.</p>
+        </div>
+
+        <div class="stills-grid">
+          <article class="film-still">
+            <button
+              type="button"
+              class="lightbox-trigger"
+              data-lightbox-src="../assets/kota-tua/cosplayer-1.jpg"
+              data-lightbox-alt="Cosplayer 1"
+              data-lightbox-code="FRAME 01"
+              data-lightbox-title="Cosplayer 1"
+              data-lightbox-desc="Cosplayer dengan kostum karakter yang mencolok, menarik perhatian pengunjung di area terbuka."
+              aria-label="Inspect Cosplayer 1 film still in zoom viewer">
+              <div class="film-still-media">
+                <img
+                  src="../assets/kota-tua/cosplayer-1.jpg"
+                  alt="Cosplayer 1"
+                  width="6000"
+                  height="4000"
+                  loading="lazy"
+                  decoding="async">
+              </div>
+              <span class="inspect-cue" aria-hidden="true">Inspect</span>
+            </button>
+            <div class="film-still-body">
+              <span class="frame-code">FRAME 01</span>
+              <div class="film-still-text">
+                <h3>Cosplayer 1</h3>
+                <p>Cosplayer dengan kostum karakter yang mencolok, menarik perhatian pengunjung di area terbuka.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="film-still">
+            <button
+              type="button"
+              class="lightbox-trigger"
+              data-lightbox-src="../assets/kota-tua/cosplayer-2.jpg"
+              data-lightbox-alt="Cosplayer 2"
+              data-lightbox-code="FRAME 02"
+              data-lightbox-title="Cosplayer 2"
+              data-lightbox-desc="Interaksi cosplayer dengan pengunjung yang menciptakan suasana yang lebih hidup dan dinamis."
+              aria-label="Inspect Cosplayer 2 film still in zoom viewer">
+              <div class="film-still-media">
+                <img
+                  src="../assets/kota-tua/cosplayer-2.jpg"
+                  alt="Cosplayer 2"
+                  width="6000"
+                  height="4000"
+                  loading="lazy"
+                  decoding="async">
+              </div>
+              <span class="inspect-cue" aria-hidden="true">Inspect</span>
+            </button>
+            <div class="film-still-body">
+              <span class="frame-code">FRAME 02</span>
+              <div class="film-still-text">
+                <h3>Cosplayer 2</h3>
+                <p>Interaksi cosplayer dengan pengunjung yang menciptakan suasana yang lebih hidup dan dinamis.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="film-still">
+            <button
+              type="button"
+              class="lightbox-trigger"
+              data-lightbox-src="../assets/kota-tua/cosplayer-3.jpg"
+              data-lightbox-alt="Cosplayer 3"
+              data-lightbox-code="FRAME 03"
+              data-lightbox-title="Cosplayer 3"
+              data-lightbox-desc="Detail kostum yang menunjukkan kreativitas dan dedikasi dalam menampilkan karakter tertentu."
+              aria-label="Inspect Cosplayer 3 film still in zoom viewer">
+              <div class="film-still-media">
+                <img
+                  src="../assets/kota-tua/cosplayer-3.jpg"
+                  alt="Cosplayer 3"
+                  width="6000"
+                  height="4000"
+                  loading="lazy"
+                  decoding="async">
+              </div>
+              <span class="inspect-cue" aria-hidden="true">Inspect</span>
+            </button>
+            <div class="film-still-body">
+              <span class="frame-code">FRAME 03</span>
+              <div class="film-still-text">
+                <h3>Cosplayer 3</h3>
+                <p>Detail kostum yang menunjukkan kreativitas dan dedikasi dalam menampilkan karakter tertentu.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="film-still">
+            <button
+              type="button"
+              class="lightbox-trigger"
+              data-lightbox-src="../assets/kota-tua/cosplayer-4.jpg"
+              data-lightbox-alt="Cosplayer 4"
+              data-lightbox-code="FRAME 04"
+              data-lightbox-title="Cosplayer 4"
+              data-lightbox-desc="Pose karakter yang memperkuat nuansa hiburan di tengah kawasan bersejarah."
+              aria-label="Inspect Cosplayer 4 film still in zoom viewer">
+              <div class="film-still-media">
+                <img
+                  src="../assets/kota-tua/cosplayer-4.jpg"
+                  alt="Cosplayer 4"
+                  width="6000"
+                  height="4000"
+                  loading="lazy"
+                  decoding="async">
+              </div>
+              <span class="inspect-cue" aria-hidden="true">Inspect</span>
+            </button>
+            <div class="film-still-body">
+              <span class="frame-code">FRAME 04</span>
+              <div class="film-still-text">
+                <h3>Cosplayer 4</h3>
+                <p>Pose karakter yang memperkuat nuansa hiburan di tengah kawasan bersejarah.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="contact-strip-wrap">
+          <div class="section-header-split">
+            <div>
+              <span class="reel-index">REEL 05B · Visual Section 4</span>
+              <h2 class="section-title">Lingkungan</h2>
+            </div>
+            <p class="section-intro">Bagian ini menyoroti suasana ruang dan arsitektur Kota Tua sebagai latar utama yang membangun atmosfer historis sekaligus aktif secara sosial.</p>
+          </div>
+
+          <div class="contact-strip">
+            <article class="strip-frame">
+              <button
+                type="button"
+                class="lightbox-trigger"
+                data-lightbox-src="../assets/kota-tua/bangunan-kota-tua-1.jpg"
+                data-lightbox-alt="Tempat Dalam 1"
+                data-lightbox-code="SCENE 01"
+                data-lightbox-title="Tempat Dalam 1"
+                data-lightbox-desc="Interior bangunan dengan pencahayaan alami yang menonjolkan tekstur dan struktur klasik."
+                aria-label="Inspect Tempat Dalam 1 in zoom viewer">
+                <div class="strip-frame-media">
+                  <img
+                    src="../assets/kota-tua/bangunan-kota-tua-1.jpg"
+                    alt="Tempat Dalam 1"
+                    width="1776"
+                    height="1184"
+                    loading="lazy"
+                    decoding="async">
+                </div>
+                <span class="inspect-cue" aria-hidden="true">Inspect</span>
+              </button>
+              <div class="strip-frame-body">
+                <span class="caption-meta">SCENE 01 · 1776 x 1184</span>
+                <h3>Tempat Dalam 1</h3>
+                <p>Interior bangunan dengan pencahayaan alami yang menonjolkan tekstur dan struktur klasik.</p>
+              </div>
+            </article>
+
+            <article class="strip-frame">
+              <button
+                type="button"
+                class="lightbox-trigger"
+                data-lightbox-src="../assets/kota-tua/bangunan-kota-tua-2.jpg"
+                data-lightbox-alt="Tempat Dalam 2"
+                data-lightbox-code="SCENE 02"
+                data-lightbox-title="Tempat Dalam 2"
+                data-lightbox-desc="Sudut ruang dengan elemen arsitektur lama yang masih terjaga dengan baik."
+                aria-label="Inspect Tempat Dalam 2 in zoom viewer">
+                <div class="strip-frame-media">
+                  <img
+                    src="../assets/kota-tua/bangunan-kota-tua-2.jpg"
+                    alt="Tempat Dalam 2"
+                    width="1776"
+                    height="1184"
+                    loading="lazy"
+                    decoding="async">
+                </div>
+                <span class="inspect-cue" aria-hidden="true">Inspect</span>
+              </button>
+              <div class="strip-frame-body">
+                <span class="caption-meta">SCENE 02 · 1776 x 1184</span>
+                <h3>Tempat Dalam 2</h3>
+                <p>Sudut ruang dengan elemen arsitektur lama yang masih terjaga dengan baik.</p>
+              </div>
+            </article>
+
+            <article class="strip-frame">
+              <button
+                type="button"
+                class="lightbox-trigger"
+                data-lightbox-src="../assets/kota-tua/stasiun-kota-tua.jpg"
+                data-lightbox-alt="Stasiun Kota Tua"
+                data-lightbox-code="SCENE 03"
+                data-lightbox-title="Stasiun Kota Tua"
+                data-lightbox-desc="Area stasiun dengan aktivitas pengunjung yang mencerminkan mobilitas dan kehidupan sehari-hari di kawasan tersebut."
+                aria-label="Inspect Stasiun Kota Tua in zoom viewer">
+                <div class="strip-frame-media">
+                  <img
+                    src="../assets/kota-tua/stasiun-kota-tua.jpg"
+                    alt="Stasiun Kota Tua"
+                    width="6000"
+                    height="3376"
+                    loading="lazy"
+                    decoding="async">
+                </div>
+                <span class="inspect-cue" aria-hidden="true">Inspect</span>
+              </button>
+              <div class="strip-frame-body">
+                <span class="caption-meta">SCENE 03 · 6000 x 3376</span>
+                <h3>Stasiun Kota Tua</h3>
+                <p>Area stasiun dengan aktivitas pengunjung yang mencerminkan mobilitas dan kehidupan sehari-hari di kawasan tersebut.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="editorial-footnote">
+            <h3>Poin 4 - Interaksi &amp; Atmosfer</h3>
+            <p>Kawasan Kota Tua tidak hanya menyimpan nilai sejarah, tetapi juga menjadi ruang interaksi sosial yang aktif. Perpaduan antara pengunjung, pelaku aktivitas, dan lingkungan menciptakan atmosfer yang khas dan terus berkembang.</p>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="dossier-section" aria-labelledby="closing-heading">
+      <div class="container">
+        <span class="reel-index">Closing</span>
+        <h2 class="section-title" id="closing-heading">Penutup</h2>
+        <div class="closing-dossier">
+          <div class="closing-col">
+            <h3>Closing Narrative</h3>
+            <p>Melalui project ini, kami tidak hanya mendokumentasikan visual, tetapi juga menyusun narasi yang menggambarkan hubungan antara sejarah, aktivitas, dan pendekatan desain. Hasil akhirnya menjadi representasi visual yang tidak hanya informatif, tetapi juga memiliki nilai estetika dan makna.</p>
+          </div>
+          <div class="closing-col">
+            <h3>Project Outcome</h3>
+            <p>Seluruh elemen dalam halaman ini menggunakan aset yang tersedia di folder <strong>kota-tua</strong>, sehingga hasil presentasinya selaras dengan proses produksi asli project dan mudah ditelusuri kembali ke sumber dokumentasinya.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-heading">
+      <div class="container cta-inner">
+        <h2 id="cta-heading">Explore the Full Story of Kota Tua</h2>
+        <p>Halaman ini merangkum dokumentasi lapangan, identitas visual, media promosi, dan atmosfer kawasan menjadi satu presentasi project yang lebih utuh.</p>
+        <div class="cta-actions">
+          <a href="https://cdn.videy.co/nrpCDtrK1.mp4" target="_blank" rel="noreferrer" class="btn btn-primary">Watch Video</a>
+          <a href="../../index.html" class="btn btn-secondary">Back to Portfolio</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
-    <p>&copy; 2024 Jona Setiawan. All rights reserved.</p>
+    <div class="container footer-inner">
+      <p>&copy; 2024 Jona Setiawan. All rights reserved.</p>
+      <a href="#top" class="footer-top-link">Back to top</a>
+    </div>
   </footer>
 
+  <dialog id="archive-lightbox" class="archive-lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lb-toolbar">
+      <div class="lb-nav-group">
+        <button type="button" class="lb-btn" id="lb-prev" aria-label="Previous image">Prev</button>
+        <span class="lb-counter" id="lb-counter" aria-live="polite">1 / 11</span>
+        <button type="button" class="lb-btn" id="lb-next" aria-label="Next image">Next</button>
+      </div>
+      <div class="lb-zoom-group">
+        <button type="button" class="lb-btn" id="lb-zoom-out" aria-label="Zoom out">-</button>
+        <span class="lb-zoom-readout" id="lb-zoom-readout" aria-live="polite">100%</span>
+        <button type="button" class="lb-btn" id="lb-zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" class="lb-btn" id="lb-reset" aria-label="Reset zoom">Reset</button>
+        <button type="button" class="lb-btn lb-btn-close" id="lb-close" aria-label="Close viewer">Close</button>
+      </div>
+    </div>
+
+    <div class="lb-stage" id="lb-stage">
+      <img id="lb-image" class="lb-image" alt="" decoding="sync">
+      <div class="lb-status" id="lb-status" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="lb-footer">
+      <div class="lb-meta">
+        <span class="lb-plate-code" id="lb-plate-code"></span>
+        <h2 class="lb-title" id="lightbox-title"></h2>
+        <p class="lb-desc" id="lb-desc"></p>
+      </div>
+      <span class="lb-hint">Wheel or click to zoom, drag to pan, double-click to reset</span>
+    </div>
+  </dialog>
+
   <script defer src="../../js/language-controls.js?v=20260410-2"></script>
-  <script defer src="../../js/performance-utils.js"></script>
-  <script defer src="../../js/theme-controls.js"></script>
+  <script defer src="../../js/performance-utils.js?v=20261225-1"></script>
   <script defer src="../../js/zoom-controls.js"></script>
+  <script>
+    (function () {
+      /* Scroll-spy for sticky chapter navigation */
+      const chapterLinks = Array.from(document.querySelectorAll('.chapter-link[data-chapter]'));
+      const chapterSections = chapterLinks
+        .map((link) => document.getElementById(link.dataset.chapter))
+        .filter(Boolean);
+
+      function setActiveChapter(id) {
+        chapterLinks.forEach((link) => {
+          const isMatch = link.dataset.chapter === id;
+          link.classList.toggle('is-active', isMatch);
+          if (isMatch) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      if ('IntersectionObserver' in window && chapterSections.length) {
+        const visibleMap = new Map();
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            visibleMap.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+          });
+          let bestId = '';
+          let bestRatio = 0;
+          chapterSections.forEach((sec) => {
+            const ratio = visibleMap.get(sec.id) || 0;
+            if (ratio > bestRatio) {
+              bestRatio = ratio;
+              bestId = sec.id;
+            }
+          });
+          if (bestId) {
+            setActiveChapter(bestId);
+          }
+        }, {
+          rootMargin: '-25% 0px -55% 0px',
+          threshold: [0, 0.15, 0.4, 0.7]
+        });
+
+        chapterSections.forEach((sec) => observer.observe(sec));
+      }
+
+      /* Native <dialog closedby="any"> cursor-zoom lightbox */
+      const dialog = document.getElementById('archive-lightbox');
+      const stage = document.getElementById('lb-stage');
+      const imgEl = document.getElementById('lb-image');
+      const statusEl = document.getElementById('lb-status');
+      const plateCodeEl = document.getElementById('lb-plate-code');
+      const titleEl = document.getElementById('lightbox-title');
+      const descEl = document.getElementById('lb-desc');
+      const counterEl = document.getElementById('lb-counter');
+      const zoomReadoutEl = document.getElementById('lb-zoom-readout');
+      const prevBtn = document.getElementById('lb-prev');
+      const nextBtn = document.getElementById('lb-next');
+      const zoomInBtn = document.getElementById('lb-zoom-in');
+      const zoomOutBtn = document.getElementById('lb-zoom-out');
+      const resetBtn = document.getElementById('lb-reset');
+      const closeBtn = document.getElementById('lb-close');
+      const triggers = Array.from(document.querySelectorAll('.lightbox-trigger[data-lightbox-src]'));
+
+      if (!dialog || !stage || !imgEl || !triggers.length) {
+        return;
+      }
+
+      const items = triggers.map((btn) => ({
+        src: btn.dataset.lightboxSrc,
+        alt: btn.dataset.lightboxAlt || '',
+        code: btn.dataset.lightboxCode || '',
+        title: btn.dataset.lightboxTitle || '',
+        desc: btn.dataset.lightboxDesc || '',
+        mat: btn.dataset.lightboxMat || 'dark'
+      }));
+
+      const MIN_SCALE = 1;
+      const MAX_SCALE = 5;
+      const CLICK_ZOOM = 2.2;
+      const WHEEL_STEP = 1.18;
+      const BTN_STEP = 1.35;
+
+      let activeIndex = 0;
+      let scale = 1;
+      let tx = 0;
+      let ty = 0;
+      let lastTrigger = null;
+      let isDragging = false;
+      let dragMoved = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let dragOriginTx = 0;
+      let dragOriginTy = 0;
+      let loadToken = 0;
+
+      function setStatus(html) {
+        if (!statusEl) return;
+        statusEl.innerHTML = html;
+        statusEl.classList.toggle('is-visible', Boolean(html));
+      }
+
+      function getEffectiveZoom() {
+        const bodyZoom = parseFloat(window.getComputedStyle(document.body).zoom);
+        if (Number.isFinite(bodyZoom) && bodyZoom > 0) {
+          return bodyZoom;
+        }
+        return 1;
+      }
+
+      function clampTranslation() {
+        if (scale <= 1) {
+          tx = 0;
+          ty = 0;
+          return;
+        }
+        const stageW = stage.clientWidth;
+        const stageH = stage.clientHeight;
+        const baseW = imgEl.offsetWidth;
+        const baseH = imgEl.offsetHeight;
+        if (!baseW || !baseH || !stageW || !stageH) {
+          tx = 0;
+          ty = 0;
+          return;
+        }
+        const scaledW = baseW * scale;
+        const scaledH = baseH * scale;
+        const maxTx = Math.max(0, (scaledW - stageW) / 2);
+        const maxTy = Math.max(0, (scaledH - stageH) / 2);
+        tx = Math.min(maxTx, Math.max(-maxTx, tx));
+        ty = Math.min(maxTy, Math.max(-maxTy, ty));
+      }
+
+      function renderTransform() {
+        clampTranslation();
+        const baseTransform = 'translate(' + tx.toFixed(1) + 'px, ' + ty.toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
+        imgEl.style.transform = baseTransform;
+        zoomReadoutEl.textContent = Math.round(scale * 100) + '%';
+        stage.classList.toggle('is-zoomed', scale > 1.01);
+        zoomOutBtn.disabled = scale <= MIN_SCALE + 0.01;
+        zoomInBtn.disabled = scale >= MAX_SCALE - 0.01;
+        resetBtn.disabled = scale <= MIN_SCALE + 0.01 && tx === 0 && ty === 0;
+      }
+
+      function resetView() {
+        scale = 1;
+        tx = 0;
+        ty = 0;
+        imgEl.style.transformOrigin = '50% 50%';
+        renderTransform();
+      }
+
+      function zoomAtPoint(nextScale, clientX, clientY) {
+        const clamped = Math.min(MAX_SCALE, Math.max(MIN_SCALE, nextScale));
+        if (Math.abs(clamped - scale) < 0.001) {
+          return;
+        }
+        if (clamped <= 1.01) {
+          resetView();
+          return;
+        }
+        const zoomFactor = getEffectiveZoom();
+        const stageRect = stage.getBoundingClientRect();
+        const cx = (clientX - (stageRect.left + stageRect.width / 2)) / zoomFactor;
+        const cy = (clientY - (stageRect.top + stageRect.height / 2)) / zoomFactor;
+        const ratio = clamped / scale;
+        tx = cx - (cx - tx) * ratio;
+        ty = cy - (cy - ty) * ratio;
+        scale = clamped;
+        imgEl.style.transformOrigin = '50% 50%';
+        renderTransform();
+      }
+
+      function showSlide(index) {
+        const wrapped = ((index % items.length) + items.length) % items.length;
+        activeIndex = wrapped;
+        const item = items[wrapped];
+        const token = ++loadToken;
+
+        plateCodeEl.textContent = item.code;
+        titleEl.textContent = item.title;
+        descEl.textContent = item.desc;
+        counterEl.textContent = (wrapped + 1) + ' / ' + items.length;
+        stage.classList.toggle('is-light-mat', item.mat === 'light');
+        resetView();
+
+        imgEl.alt = item.alt;
+        imgEl.style.visibility = 'hidden';
+        setStatus('<span>Loading archival plate...</span>');
+
+        const reveal = () => {
+          if (token !== loadToken) return;
+          imgEl.style.visibility = 'visible';
+          setStatus('');
+          renderTransform();
+        };
+
+        const handleError = () => {
+          if (token !== loadToken) return;
+          imgEl.style.visibility = 'hidden';
+          setStatus(
+            '<span>Unable to load this plate.</span>' +
+            '<a href="' + item.src + '" target="_blank" rel="noreferrer">Open original image</a>'
+          );
+        };
+
+        imgEl.onload = () => {
+          if (token !== loadToken) return;
+          if (typeof imgEl.decode === 'function') {
+            imgEl.decode().then(reveal).catch(reveal);
+          } else {
+            reveal();
+          }
+        };
+        imgEl.onerror = handleError;
+
+        if (imgEl.getAttribute('src') === item.src && imgEl.complete && imgEl.naturalWidth > 0) {
+          reveal();
+        } else {
+          imgEl.src = item.src;
+        }
+      }
+
+      function openViewer(index, triggerEl) {
+        lastTrigger = triggerEl || document.activeElement;
+        showSlide(index);
+        if (!dialog.open) {
+          dialog.showModal();
+        }
+        closeBtn.focus({ preventScroll: true });
+      }
+
+      triggers.forEach((btn, idx) => {
+        btn.addEventListener('click', () => openViewer(idx, btn));
+      });
+
+      prevBtn.addEventListener('click', () => showSlide(activeIndex - 1));
+      nextBtn.addEventListener('click', () => showSlide(activeIndex + 1));
+
+      zoomInBtn.addEventListener('click', () => {
+        const rect = stage.getBoundingClientRect();
+        zoomAtPoint(scale * BTN_STEP, rect.left + rect.width / 2, rect.top + rect.height / 2);
+      });
+
+      zoomOutBtn.addEventListener('click', () => {
+        const rect = stage.getBoundingClientRect();
+        zoomAtPoint(scale / BTN_STEP, rect.left + rect.width / 2, rect.top + rect.height / 2);
+      });
+
+      resetBtn.addEventListener('click', resetView);
+      closeBtn.addEventListener('click', () => dialog.close());
+
+      dialog.addEventListener('close', () => {
+        isDragging = false;
+        stage.classList.remove('is-dragging');
+        resetView();
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus({ preventScroll: true });
+        }
+      });
+
+      /* Safari closedby="any" fallback */
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        let pointerDownOutside = false;
+        const isOutside = (event) => {
+          const rect = dialog.getBoundingClientRect();
+          return (
+            event.clientX < rect.left ||
+            event.clientX > rect.right ||
+            event.clientY < rect.top ||
+            event.clientY > rect.bottom
+          );
+        };
+        dialog.addEventListener('pointerdown', (event) => {
+          pointerDownOutside = event.target === dialog && isOutside(event);
+        });
+        dialog.addEventListener('pointerup', (event) => {
+          if (pointerDownOutside && event.target === dialog && isOutside(event)) {
+            dialog.close();
+          }
+          pointerDownOutside = false;
+        });
+      }
+
+      /* Mouse-wheel zoom anchored to cursor */
+      stage.addEventListener('wheel', (event) => {
+        event.preventDefault();
+        const factor = event.deltaY < 0 ? WHEEL_STEP : 1 / WHEEL_STEP;
+        zoomAtPoint(scale * factor, event.clientX, event.clientY);
+      }, { passive: false });
+
+      /* Pointer drag pan when zoomed & click-to-toggle 2.2x zoom */
+      stage.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0 || event.target.closest('a, button')) return;
+        isDragging = true;
+        dragMoved = false;
+        dragStartX = event.clientX;
+        dragStartY = event.clientY;
+        dragOriginTx = tx;
+        dragOriginTy = ty;
+        stage.setPointerCapture(event.pointerId);
+        if (scale > 1.01) {
+          stage.classList.add('is-dragging');
+        }
+      });
+
+      stage.addEventListener('pointermove', (event) => {
+        if (!isDragging) return;
+        const dx = event.clientX - dragStartX;
+        const dy = event.clientY - dragStartY;
+        if (Math.hypot(dx, dy) > 5) {
+          dragMoved = true;
+        }
+        if (scale > 1.01 && dragMoved) {
+          const zoomFactor = getEffectiveZoom();
+          tx = dragOriginTx + dx / zoomFactor;
+          ty = dragOriginTy + dy / zoomFactor;
+          renderTransform();
+        }
+      });
+
+      function endPointer(event) {
+        if (!isDragging) return;
+        isDragging = false;
+        stage.classList.remove('is-dragging');
+        if (stage.hasPointerCapture(event.pointerId)) {
+          stage.releasePointerCapture(event.pointerId);
+        }
+        if (!dragMoved && event.type === 'pointerup') {
+          if (scale > 1.01) {
+            resetView();
+          } else {
+            zoomAtPoint(CLICK_ZOOM, event.clientX, event.clientY);
+          }
+        }
+      }
+
+      stage.addEventListener('pointerup', endPointer);
+      stage.addEventListener('pointercancel', endPointer);
+
+      stage.addEventListener('dblclick', (event) => {
+        event.preventDefault();
+        resetView();
+      });
+
+      /* Keyboard shortcuts while dialog is open */
+      dialog.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          showSlide(activeIndex - 1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          showSlide(activeIndex + 1);
+        } else if (event.key === '+' || event.key === '=') {
+          event.preventDefault();
+          const rect = stage.getBoundingClientRect();
+          zoomAtPoint(scale * BTN_STEP, rect.left + rect.width / 2, rect.top + rect.height / 2);
+        } else if (event.key === '-' || event.key === '_') {
+          event.preventDefault();
+          const rect = stage.getBoundingClientRect();
+          zoomAtPoint(scale / BTN_STEP, rect.left + rect.width / 2, rect.top + rect.height / 2);
+        } else if (event.key === '0') {
+          event.preventDefault();
+          resetView();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (dialog.open) {
+          renderTransform();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
-

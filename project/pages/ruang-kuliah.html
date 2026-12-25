@@ -701,6 +701,40 @@
         </article>
       </div>
 
+      <article class="card" style="margin-bottom: 1.5rem;">
+        <div class="card-top">
+          <span class="card-kicker">Official Trailer · Remotion &amp; WillyMascot</span>
+          <span class="status-pill status-shipped">Shipped</span>
+        </div>
+        <h3>Trailer Animasi RuangKuliah (Remotion)</h3>
+        <p style="margin-bottom: 0.9rem;">Video trailer resmi RuangKuliah yang dirender menggunakan Remotion, menampilkan identitas visual, maskot Willy (<code>WillyMascot</code>), dan alur fitur AI belajar mahasiswa.</p>
+        <video controls playsinline preload="metadata" style="width: 100%; max-height: 520px; border-radius: 14px; background: #0b1220; display: block;">
+          <source src="../assets/ruang-kuliah/ruang-kuliah-trailer.mp4" type="video/mp4" />
+          Browser Anda tidak mendukung pemutar video HTML5.
+        </video>
+      </article>
+
+      <div class="grid-2" style="margin-bottom: 1.5rem;">
+        <article class="card">
+          <div class="card-top">
+            <span class="card-kicker">Character Sheet · Willy</span>
+            <span class="status-pill status-shipped">Shipped</span>
+          </div>
+          <h3>Willy — The Penguin Scholar</h3>
+          <p style="margin-bottom: 0.75rem;">Maskot utama RuangKuliah lengkap dengan turnaround 5 sudut, 10 ekspresi, 5 pose aksi belajar, dan palet warna resmi.</p>
+          <img src="../assets/ruang-kuliah/willy-character-sheet.jpg" alt="Character Sheet Willy The Penguin Scholar RuangKuliah" loading="lazy" decoding="async" style="width: 100%; border-radius: 12px; display: block;" />
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <span class="card-kicker">Character Sheet · Wola</span>
+            <span class="status-pill status-shipped">Shipped</span>
+          </div>
+          <h3>Wola — RuangKuliah Universe</h3>
+          <p style="margin-bottom: 0.75rem;">Karakter pendamping Willy di RuangKuliah Universe dengan jubah akademik hijau-krem, turnaround, pose membaca, dan variasi ekspresi.</p>
+          <img src="../assets/ruang-kuliah/wola-character-sheet.jpg" alt="Character Sheet Wola RuangKuliah Universe" loading="lazy" decoding="async" style="width: 100%; border-radius: 12px; display: block;" />
+        </article>
+      </div>
+
       <!-- Demo Videos Backend (Version 1 & Version 2 from Drive) -->
       <div class="grid-2" id="rk-video-showcase"></div>
     </section>
@@ -947,6 +981,45 @@
           <p>Mendukung pengembangan pembuatan soal latihan kontekstual serta ekstraksi isi PDF (<code>pypdf</code>) melalui <code>pdf_analyzer.py</code> untuk membantu mahasiswa membedah modul maupun brief tugas.</p>
         </article>
       </div>
+
+      <div class="grid-3" style="margin-top: 1.25rem;">
+        <article class="card">
+          <div class="card-top">
+            <span class="card-kicker">/ai-assistant · Streaming</span>
+            <span class="status-pill status-shipped">Shipped</span>
+          </div>
+          <h3>AI Tutor &amp; Sandbox Chat</h3>
+          <p>Chat streaming (<code>/api/tutor/stream</code>) dengan dukungan multi-model (<strong>GPT-5.6 Terra</strong>, <strong>Claude Sonnet 4.5</strong>, <strong>DeepSeek</strong>), Web Search <code>Serper.dev</code> aktif, dan input chat dinamis hingga ~200%.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-kicker">/auto-studio · Dual-AI</span>
+            <span class="status-pill status-shipped">Shipped</span>
+          </div>
+          <h3>Auto Tugas &amp; Materi Studio</h3>
+          <p>Ekstraksi soal/materi dari PDF, gambar, dan OCR dengan arsitektur <strong>Dual-AI</strong> (<em>AI Drafter</em> + <em>AI Auditor</em>), preview dokumen A4, serta export ke PDF, Word (DOCX), dan Excel.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-kicker">Video, Mermaid &amp; Editor</span>
+            <span class="status-pill status-shipped">Shipped</span>
+          </div>
+          <h3>Video AI Analyze, Crop &amp; Quiz</h3>
+          <p>Analisis video/transkrip (Drive/YouTube/MP4) dengan fallback <code>ChatGPT → Claude → DeepSeek</code>, fitur <strong>Crop Video</strong> (kunci rentang detik), AI Kesimpulan (diagram Mermaid + Quiz), serta tombol <strong>"Ubah dengan AI"</strong> di editor tugas.</p>
+        </article>
+      </div>
+
+      <article class="card" style="margin-top: 1.25rem;">
+        <span class="card-kicker">UI/UX, Konten &amp; Integrasi Terbaru</span>
+        <h3>Tema Adaptif, Preview Dokumen &amp; Pengelompokan Tugas Cerdas</h3>
+        <ul style="margin-top: 0.5rem;">
+          <li><strong>Desain Responsif &amp; Tema:</strong> Mode Terang, Gelap, dan <em>Black Mode</em>; kartu mata kuliah bergradien dengan penanda warna per hari (2 kolom di HP, 4 kolom di desktop).</li>
+          <li><strong>Preview Dokumen Terintegrasi:</strong> Preview langsung PDF, Slide HTML interaktif, serta tabel Excel interaktif lengkap dengan tombol <em>Download CSV</em>.</li>
+          <li><strong>Integrasi Drive &amp; SIAKAD + Tugas Cerdas:</strong> Upload rekaman ke Google Drive, tautan cepat SIAKAD, serta pemisahan otomatis tugas <em>Minggu Ini</em>, <em>Minggu Depan</em>, dan <em>Terbuka hingga UAS</em>.</li>
+        </ul>
+      </article>
     </section>
 
     <!-- SECTION 06 -->
@@ -1095,7 +1168,7 @@
   </script>
   <script defer src="../../js/language-controls.js?v=20260410-2"></script>
   <script defer src="../../js/theme-controls.js"></script>
-  <script defer src="../../js/performance-utils.js"></script>
+  <script defer src="../../js/performance-utils.js?v=20261225-1"></script>
   <script defer src="../../js/zoom-controls.js"></script>
 </body>
 </html>
