@@ -406,6 +406,115 @@ body.desktop-nav-topbar .nav-link-item {
   border-color: var(--ed-accent);
 }
 
+.featured-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-top: 0.25rem;
+}
+
+.rpl-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border-radius: 2px;
+  border: 1px solid var(--ed-ink);
+  background: var(--ed-card);
+  color: var(--ed-ink);
+  font-family: var(--ed-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.rpl-download-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rpl-download-btn:hover {
+  background: var(--ed-accent);
+  border-color: var(--ed-accent);
+  color: #F7F5F0;
+}
+
+.rpl-download-btn:focus-visible {
+  outline: 2px solid var(--ed-accent);
+  outline-offset: 3px;
+}
+
+.rpl-action-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.42rem;
+}
+
+.rpl-action-stack .rpl-download-btn,
+.rpl-action-stack .rpl-preview-btn {
+  width: 100%;
+}
+
+.rpl-preview-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.46rem;
+  min-height: 44px;
+  padding: 0.48rem 0.92rem;
+  border-radius: 2px;
+  border: 1px solid var(--ed-line);
+  background: var(--ed-mat);
+  color: var(--ed-ink);
+  font-family: var(--ed-font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.rpl-preview-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rpl-preview-btn:hover {
+  background: var(--ed-ink);
+  border-color: var(--ed-ink);
+  color: var(--ed-card);
+}
+
+.rpl-preview-btn:focus-visible {
+  outline: 2px solid var(--ed-accent);
+  outline-offset: 3px;
+}
+
 /* C. Horizontal Artwork Archive */
 .horizontal-archive-block {
   margin-bottom: 4.5rem;
@@ -703,6 +812,392 @@ body.desktop-nav-topbar .nav-link-item {
   position: relative;
   z-index: 2;
   pointer-events: auto;
+}
+
+.project-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.project-card-actions .view-project-btn {
+  margin-top: 0 !important;
+  min-height: 44px;
+  align-items: center;
+}
+
+.project-card .rpl-action-stack--card {
+  margin-left: auto;
+  max-width: 100%;
+}
+
+.project-card .rpl-download-btn,
+.project-card .rpl-preview-btn {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  padding: 0.44rem 0.76rem;
+  font-size: 0.66rem;
+}
+
+.project-card .rpl-download-btn {
+  border-color: var(--ed-line);
+  background: var(--ed-paper);
+}
+
+.project-card .rpl-download-btn:hover {
+  background: var(--ed-accent);
+  border-color: var(--ed-accent);
+  color: #F7F5F0;
+}
+
+.project-card .rpl-preview-btn {
+  border-color: var(--ed-line);
+  background: var(--ed-mat);
+  color: var(--ed-ink);
+}
+
+.project-card .rpl-preview-btn:hover {
+  background: var(--ed-ink);
+  border-color: var(--ed-ink);
+  color: var(--ed-card);
+}
+
+/* Native RPL PDF Slide Preview Dialog */
+dialog.rpl-preview-dialog {
+  width: min(1160px, 94vw);
+  height: min(88dvh, 880px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--ed-line);
+  border-radius: 4px;
+  background: var(--ed-paper);
+  color: var(--ed-ink);
+  box-shadow: 0 28px 64px rgba(20, 20, 16, 0.34);
+  overflow: hidden;
+}
+
+dialog.rpl-preview-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.rpl-preview-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.rpl-preview-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(24, 24, 20, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.rpl-modal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.9rem 1.2rem;
+  background: var(--ed-card);
+  border-bottom: 1px solid var(--ed-line);
+  flex-shrink: 0;
+}
+
+.rpl-modal-title-group {
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.rpl-modal-kicker {
+  display: block;
+  font-family: var(--ed-font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ed-accent);
+  margin-bottom: 0.16rem;
+}
+
+.rpl-modal-title {
+  margin: 0;
+  font-family: var(--ed-font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ed-ink);
+}
+
+.rpl-modal-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.rpl-mode-tabs {
+  display: inline-flex;
+  border: 1px solid var(--ed-line);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--ed-mat);
+}
+
+.rpl-mode-tab {
+  min-height: 38px;
+  padding: 0.35rem 0.72rem;
+  border: 0;
+  background: transparent;
+  color: var(--ed-ink);
+  font-family: var(--ed-font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.rpl-mode-tab[aria-pressed="true"] {
+  background: var(--ed-ink);
+  color: var(--ed-card);
+}
+
+.rpl-mode-tab:focus-visible,
+.rpl-modal-link:focus-visible,
+.rpl-modal-close:focus-visible,
+.rpl-jump-pill:focus-visible {
+  outline: 2px solid var(--ed-accent);
+  outline-offset: 2px;
+}
+
+.rpl-modal-link,
+.rpl-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 38px;
+  padding: 0.35rem 0.72rem;
+  border-radius: 2px;
+  border: 1px solid var(--ed-line);
+  background: var(--ed-paper);
+  color: var(--ed-ink);
+  font-family: var(--ed-font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.rpl-modal-link--primary {
+  background: var(--ed-accent);
+  border-color: var(--ed-accent);
+  color: #F7F5F0;
+}
+
+.rpl-modal-link--primary:hover {
+  background: #8B3D30;
+  border-color: #8B3D30;
+}
+
+.rpl-modal-link:not(.rpl-modal-link--primary):hover,
+.rpl-modal-close:hover {
+  border-color: var(--ed-ink);
+  background: var(--ed-mat);
+}
+
+.rpl-preview-jump {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.55rem 1.2rem;
+  background: var(--ed-mat);
+  border-bottom: 1px solid var(--ed-line);
+  overflow-x: auto;
+  flex-shrink: 0;
+  scrollbar-width: thin;
+}
+
+.rpl-jump-label {
+  font-family: var(--ed-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ed-muted);
+  margin-right: 0.2rem;
+  white-space: nowrap;
+}
+
+.rpl-jump-pill {
+  min-width: 36px;
+  min-height: 32px;
+  padding: 0.25rem 0.58rem;
+  border-radius: 2px;
+  border: 1px solid var(--ed-line);
+  background: var(--ed-card);
+  color: var(--ed-ink);
+  font-family: var(--ed-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.rpl-jump-pill:hover {
+  border-color: var(--ed-accent);
+}
+
+.rpl-jump-pill.is-active {
+  background: var(--ed-ink);
+  border-color: var(--ed-ink);
+  color: var(--ed-card);
+}
+
+.rpl-preview-scroll {
+  display: block;
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 1.25rem;
+  background: #E7E3DA;
+}
+
+.rpl-preview-scroll[hidden],
+.rpl-preview-jump[hidden],
+.rpl-pdf-pane[hidden] {
+  display: none !important;
+}
+
+.rpl-slide-frame {
+  flex: 0 0 auto;
+  margin: 0 auto 1.25rem auto;
+  width: min(100%, 1040px);
+  background: #FFFFFF;
+  border: 1px solid var(--ed-line);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(24, 24, 20, 0.08);
+  scroll-margin-top: 0.75rem;
+}
+
+.rpl-slide-frame:last-child {
+  margin-bottom: 0;
+}
+
+.rpl-slide-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #F5F5F0;
+}
+
+.rpl-slide-cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.9rem;
+  background: var(--ed-card);
+  border-top: 1px solid var(--ed-line);
+  font-family: var(--ed-font-mono);
+  font-size: 0.7rem;
+  color: var(--ed-muted);
+}
+
+.rpl-slide-cap strong {
+  color: var(--ed-ink);
+  font-weight: 600;
+  font-family: var(--ed-font-sans);
+  font-size: 0.8rem;
+}
+
+.rpl-pdf-pane {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #E7E3DA;
+}
+
+.rpl-pdf-note {
+  padding: 0.45rem 1.2rem;
+  background: var(--ed-mat);
+  border-bottom: 1px solid var(--ed-line);
+  font-size: 0.78rem;
+  color: var(--ed-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.rpl-pdf-note a {
+  color: var(--ed-accent);
+  font-weight: 600;
+}
+
+.rpl-pdf-iframe {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: #FFFFFF;
+}
+
+@media (max-width: 720px) {
+  dialog.rpl-preview-dialog {
+    width: 96vw;
+    height: 92dvh;
+  }
+  .rpl-modal-head {
+    padding: 0.75rem 0.9rem;
+  }
+  .rpl-modal-controls {
+    width: 100%;
+  }
+  .rpl-mode-tab,
+  .rpl-modal-link,
+  .rpl-modal-close {
+    min-height: 36px;
+    padding: 0.3rem 0.58rem;
+    font-size: 0.64rem;
+  }
+  .rpl-preview-jump {
+    padding: 0.45rem 0.85rem;
+  }
+  .rpl-preview-scroll {
+    padding: 0.75rem;
+    gap: 0.85rem;
+  }
+  .rpl-slide-cap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+  .rpl-action-stack {
+    width: 100%;
+    align-items: stretch;
+  }
+  .project-card .rpl-action-stack--card {
+    width: 100%;
+    margin-left: 0;
+  }
 }
 
 /* Pause Motion Support */

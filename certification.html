@@ -1372,6 +1372,417 @@
       }
     }
 
+    /* RPL Explanation Button & Native Dialog */
+    .filter-summary-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-summary-actions .certificate-link {
+      margin: 0;
+      min-height: 2.75rem;
+      padding: 0.5rem 1.05rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .rpl-open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 2.75rem;
+      padding: 0.5rem 1.05rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-border-strong);
+      background: var(--color-paper-soft);
+      color: var(--color-ink);
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .rpl-open-btn:hover {
+      border-color: var(--color-terracotta);
+      background: var(--color-paper-deep);
+      color: var(--color-terracotta-btn);
+    }
+
+    .rpl-dialog {
+      width: min(960px, calc(100vw - 2rem));
+      max-width: 960px;
+      max-height: min(88dvh, 860px);
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--color-border-strong);
+      border-radius: 18px;
+      background: var(--color-paper);
+      color: var(--color-ink);
+      box-shadow: 0 28px 80px rgba(48, 34, 29, 0.28);
+      overflow: hidden;
+    }
+
+    .rpl-dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rpl-dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    .rpl-dialog::backdrop {
+      background: rgba(48, 34, 29, 0.56);
+      backdrop-filter: blur(4px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .rpl-dialog-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.35rem 1.5rem 1rem;
+      background: var(--color-paper-soft);
+      border-bottom: 1px solid var(--color-border);
+      flex-shrink: 0;
+    }
+
+    .rpl-dialog-kicker {
+      margin: 0 0 0.25rem;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-terracotta-btn);
+    }
+
+    .rpl-dialog-head h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--color-ink);
+    }
+
+    .rpl-dialog-subtitle {
+      margin: 0.35rem 0 0;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--color-ink-soft);
+    }
+
+    .rpl-dialog-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    .rpl-pdf-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: var(--color-terracotta-btn);
+      color: #FAF6F0;
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.18s ease;
+    }
+
+    .rpl-pdf-link:hover {
+      background: var(--color-terracotta-hover);
+    }
+
+    .rpl-close-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-border-strong);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .rpl-close-btn:hover {
+      border-color: var(--color-terracotta);
+      background: var(--color-paper-deep);
+    }
+
+    .rpl-tabs {
+      display: flex;
+      gap: 0.45rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--color-paper-soft);
+      border-bottom: 1px solid var(--color-border);
+      overflow-x: auto;
+      scrollbar-width: thin;
+      flex-shrink: 0;
+    }
+
+    .rpl-tab-btn {
+      flex: 0 0 auto;
+      min-height: 2.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-border);
+      background: var(--color-paper);
+      color: var(--color-ink-soft);
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .rpl-tab-btn:hover {
+      border-color: var(--color-terracotta);
+      color: var(--color-ink);
+    }
+
+    .rpl-tab-btn.is-active {
+      border-color: var(--color-terracotta-btn);
+      background: var(--color-terracotta-btn);
+      color: #FAF6F0;
+    }
+
+    .rpl-dialog-body {
+      padding: 1.35rem 1.5rem 1.75rem;
+      overflow-y: auto;
+      display: grid;
+      gap: 1.15rem;
+      overscroll-behavior: contain;
+    }
+
+    .rpl-cluster-card {
+      padding: 1.25rem 1.35rem;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--color-border);
+      background: var(--color-paper-soft);
+      display: grid;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .rpl-cluster-card[hidden] {
+      display: none;
+    }
+
+    .rpl-cluster-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 0.7rem;
+    }
+
+    .rpl-cluster-label {
+      margin: 0 0 0.2rem;
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-terracotta-btn);
+    }
+
+    .rpl-cluster-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.5vw, 1.68rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--color-ink);
+    }
+
+    .rpl-cluster-subtitle {
+      margin: 0.2rem 0 0;
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      color: var(--color-muted);
+    }
+
+    .rpl-evidence-count {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.7rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-border-strong);
+      background: var(--color-paper-deep);
+      color: var(--color-ink-soft);
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .rpl-block-title {
+      margin: 0 0 0.3rem;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--color-terracotta-btn);
+    }
+
+    .rpl-prose {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--color-ink-soft);
+    }
+
+    .rpl-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 0.28rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--color-ink-soft);
+    }
+
+    .rpl-course-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .rpl-course-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.68rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-border);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      font-family: var(--font-ui);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .rpl-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .rpl-cert-chip,
+    .rpl-folder-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.35rem;
+      padding: 0.38rem 0.8rem;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--color-border-strong);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .rpl-cert-chip:hover,
+    .rpl-folder-trigger:hover {
+      border-color: var(--color-terracotta);
+      background: var(--color-paper-deep);
+      color: var(--color-terracotta-btn);
+    }
+
+    .rpl-folder-trigger {
+      border-color: var(--color-terracotta);
+      color: var(--color-terracotta-btn);
+      background: rgba(184, 79, 56, 0.08);
+    }
+
+    .rpl-note-box {
+      padding: 0.9rem 1.05rem;
+      border-radius: var(--radius-control);
+      border: 1px solid #C6D5C0;
+      background: #EDF3EA;
+      color: #263622;
+      font-family: var(--font-ui);
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    .rpl-note-box strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #264A21;
+    }
+
+    @media (max-width: 680px) {
+      .rpl-dialog {
+        width: calc(100vw - 1rem);
+        max-height: 92dvh;
+        border-radius: 14px;
+      }
+
+      .rpl-dialog-head {
+        flex-direction: column;
+        padding: 1rem 1rem 0.85rem;
+      }
+
+      .rpl-dialog-head-actions {
+        width: 100%;
+        justify-content: stretch;
+      }
+
+      .rpl-pdf-link,
+      .rpl-close-btn {
+        flex: 1 1 auto;
+      }
+
+      .rpl-tabs {
+        padding: 0.65rem 1rem;
+      }
+
+      .rpl-dialog-body {
+        padding: 1rem 1rem 1.4rem;
+      }
+
+      .rpl-cluster-card {
+        padding: 1rem;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         transition-duration: 0.01ms !important;
@@ -1503,8 +1914,9 @@
 
       <div class="filter-summary">
         <p class="results-total" id="results-total">Total: 20</p>
-        <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
-          <button type="button" id="batch-download-pdf-btn" class="certificate-link" style="margin:0;min-height:2.25rem;padding:0.4rem 0.95rem;font-size:0.8rem;">Batch Download PDF (Kecuali Trainee)</button>
+        <div class="filter-summary-actions">
+          <button type="button" id="batch-download-pdf-btn" class="certificate-link">Batch Download PDF (Kecuali Trainee)</button>
+          <button type="button" id="rpl-explanation-btn" class="rpl-open-btn" aria-haspopup="dialog" aria-controls="rpl-explanation-dialog">Penjelasan Sertifikat (RPL)</button>
           <span id="batch-download-status" style="font-size:0.78rem;color:var(--color-muted);font-weight:600;"></span>
         </div>
         <p class="section-note" id="results-note">Showing all certification groups and files.</p>
@@ -2898,6 +3310,417 @@
           batchBtn.disabled = false;
         }
       });
+    })();
+  </script>
+  <dialog class="rpl-dialog" id="rpl-explanation-dialog" closedby="any" aria-labelledby="rpl-dialog-title">
+    <div class="rpl-dialog-head">
+      <div>
+        <p class="rpl-dialog-kicker">Rekap Sertifikat · Manajemen Pemasaran (RPL)</p>
+        <h1 id="rpl-dialog-title">Penjelasan Sertifikat &amp; Relevansi RPL</h1>
+        <p class="rpl-dialog-subtitle">Ringkasan 6 kelompok kompetensi dan keterkaitan kurikulum sebagai bahan pendukung asesmen RPL dan tinjauan dekan.</p>
+      </div>
+      <div class="rpl-dialog-head-actions">
+        <a class="rpl-pdf-link" href="project/assets/certification-files/rekap-sertifikat-rpl-manajemen-pemasaran.pdf" target="_blank" rel="noopener noreferrer">Buka / Unduh PDF Rekap (7 Hal.)</a>
+        <button type="button" class="rpl-close-btn" id="rpl-dialog-close" aria-label="Tutup penjelasan sertifikat RPL">Tutup</button>
+      </div>
+    </div>
+
+    <div class="rpl-tabs" role="tablist" aria-label="Kelompok kompetensi RPL">
+      <button type="button" class="rpl-tab-btn is-active" role="tab" aria-selected="true" data-rpl-filter="all">Semua (6 Kelompok)</button>
+      <button type="button" class="rpl-tab-btn" role="tab" aria-selected="false" data-rpl-filter="k1">01 Strategi &amp; AI</button>
+      <button type="button" class="rpl-tab-btn" role="tab" aria-selected="false" data-rpl-filter="k2">02 Pemasaran &amp; UX</button>
+      <button type="button" class="rpl-tab-btn" role="tab" aria-selected="false" data-rpl-filter="k3">03 Business Dev</button>
+      <button type="button" class="rpl-tab-btn" role="tab" aria-selected="false" data-rpl-filter="k4">04 Akuntansi &amp; Data</button>
+      <button type="button" class="rpl-tab-btn" role="tab" aria-selected="false" data-rpl-filter="k5">05 Inggris &amp; TOEFL</button>
+      <button type="button" class="rpl-tab-btn" role="tab" aria-selected="false" data-rpl-filter="k6">06 Integritas &amp; Publik</button>
+      <button type="button" class="rpl-tab-btn" role="tab" aria-selected="false" data-rpl-filter="kesimpulan">Kesimpulan</button>
+    </div>
+
+    <div class="rpl-dialog-body" id="rpl-dialog-body">
+      <article class="rpl-cluster-card" data-rpl-section="k1">
+        <div class="rpl-cluster-head">
+          <div>
+            <p class="rpl-cluster-label">Rekap Sertifikat / Kelompok 01</p>
+            <h2 class="rpl-cluster-title">Strategi, AI, Produk &amp; Manajemen Proyek</h2>
+            <p class="rpl-cluster-subtitle">Perencanaan, pemanfaatan teknologi, dan pengelolaan pekerjaan</p>
+          </div>
+          <span class="rpl-evidence-count">4 bukti</span>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Ringkasan Hubungan Materi</h3>
+          <p class="rpl-prose">Kelompok ini menunjukkan pembelajaran tentang penyusunan rencana strategis, pemanfaatan AI dalam pekerjaan bisnis, pendekatan Agile, serta pengenalan pengelolaan produk dan dasar pengembangan web. Benang merahnya adalah kemampuan menerjemahkan tujuan menjadi rencana kerja, memilih pendekatan yang sesuai, dan memahami bagaimana teknologi mendukung proses bisnis.</p>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Kompetensi yang Terlihat</h3>
+          <ul class="rpl-list">
+            <li>Menyusun arah dan prioritas strategis</li>
+            <li>Memahami penggunaan AI dan penyusunan prompt secara bertanggung jawab</li>
+            <li>Mengenali prinsip Agile, MVP, Scrum, dan Kanban</li>
+            <li>Memahami dasar product management dan pengembangan antarmuka web</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Keterkaitan dengan Kurikulum</h3>
+          <div class="rpl-course-pills">
+            <span class="rpl-course-pill">Manajemen Strategi</span>
+            <span class="rpl-course-pill">Pengantar Manajemen</span>
+            <span class="rpl-course-pill">Sistem Informasi Manajemen</span>
+            <span class="rpl-course-pill">Digital Operation</span>
+            <span class="rpl-course-pill">Inovasi Sosial dan Perancangan Model Bisnis</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Contoh Penerapan</h3>
+          <p class="rpl-prose">Dalam proyek bisnis, kompetensi ini dapat digunakan untuk merancang prioritas pengembangan produk, membagi pekerjaan menjadi tahapan, dan memanfaatkan AI sebagai alat bantu analisis, bukan pengganti keputusan manusia.</p>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Bukti Sertifikat Terkait</h3>
+          <div class="rpl-links-row">
+            <a class="rpl-cert-chip" href="project/assets/certification-files/hp-life-perencanaan-strategis-di-era-ai.pdf" target="_blank" rel="noopener noreferrer">Perencanaan Strategis di Era AI</a>
+            <a class="rpl-cert-chip" href="project/assets/certification-files/hp-life-ai-for-business-professionals.pdf" target="_blank" rel="noopener noreferrer">AI for Business Professionals</a>
+            <a class="rpl-cert-chip" href="project/assets/certification-files/hp-life-manajemen-proyek-agile.pdf" target="_blank" rel="noopener noreferrer">Manajemen Proyek Agile</a>
+            <a class="rpl-cert-chip" href="project/assets/certification-files/Jona Saevuddyn Setiawan E-Sertifikat peserta SC Webdev MySkill.pdf" target="_blank" rel="noopener noreferrer">Frontend Development (MySkill)</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="rpl-cluster-card" data-rpl-section="k2">
+        <div class="rpl-cluster-head">
+          <div>
+            <p class="rpl-cluster-label">Rekap Sertifikat / Kelompok 02</p>
+            <h2 class="rpl-cluster-title">Pemasaran, Branding, Desain &amp; Pengalaman Pengguna</h2>
+            <p class="rpl-cluster-subtitle">Membangun identitas, komunikasi, dan pengalaman pelanggan</p>
+          </div>
+          <span class="rpl-evidence-count">5 bukti</span>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Ringkasan Hubungan Materi</h3>
+          <p class="rpl-prose">Sertifikat dalam kelompok ini berkaitan dengan desain visual, identitas merek, riset pengalaman pengguna, serta strategi konten pemasaran. Materinya saling melengkapi: memahami kebutuhan audiens, membentuk citra merek, lalu menyampaikan pesan melalui konten dan tampilan yang konsisten.</p>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Kompetensi yang Terlihat</h3>
+          <ul class="rpl-list">
+            <li>Membuat materi visual menggunakan Canva</li>
+            <li>Memahami identitas merek, warna, dan tipografi</li>
+            <li>Mengenali dasar riset UX dan kebutuhan pengguna</li>
+            <li>Merancang pendekatan content marketing</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Keterkaitan dengan Kurikulum</h3>
+          <div class="rpl-course-pills">
+            <span class="rpl-course-pill">Manajemen Pemasaran</span>
+            <span class="rpl-course-pill">Branding dan Marketing Desa</span>
+            <span class="rpl-course-pill">Komunikasi Bisnis</span>
+            <span class="rpl-course-pill">Manajemen Retail</span>
+            <span class="rpl-course-pill">Produksi Iklan</span>
+            <span class="rpl-course-pill">Desain Kemasan</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Contoh Penerapan</h3>
+          <p class="rpl-prose">Penerapannya terlihat pada pengembangan identitas Lemon Bread: memahami preferensi konsumen, menentukan karakter merek, menyusun materi promosi, dan menjaga konsistensi visual di berbagai media.</p>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Bukti Sertifikat Terkait</h3>
+          <div class="rpl-links-row">
+            <a class="rpl-cert-chip" href="project/assets/certification-files/Jona Saevuddyn Setiawan E-Sertifikat SC Graphic Design MySkill Januari 2025.pdf" target="_blank" rel="noopener noreferrer">Designing Using Canva</a>
+            <a class="rpl-cert-chip" href="project/assets/certification-files/Jona Saevuddyn Setiawan - E-Certificate SC Brand Identity Design Juni 2025_2.pdf" target="_blank" rel="noopener noreferrer">Brand Identity Design</a>
+            <a class="rpl-cert-chip" href="project/assets/certification-files/Jona Saevuddyn Setiawan - E-Certif SC Introduction to UX Research MySkill (1).pdf" target="_blank" rel="noopener noreferrer">Introduction to UX Research</a>
+            <a class="rpl-cert-chip" href="project/assets/certification-files/Jona Saevuddyn Setiawan - E-Certif SC Content Marketing Strategy MySkill.pdf" target="_blank" rel="noopener noreferrer">Content Marketing Strategy</a>
+            <a class="rpl-cert-chip" href="project/assets/certification-files/Jona Saevuddyn Setiawan - E-Certif SC Color and Typography MySkill.pdf" target="_blank" rel="noopener noreferrer">Color and Typography</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="rpl-cluster-card" data-rpl-section="k3">
+        <div class="rpl-cluster-head">
+          <div>
+            <p class="rpl-cluster-label">Rekap Sertifikat / Kelompok 03</p>
+            <h2 class="rpl-cluster-title">Business Development, Penjualan &amp; Relasi Klien</h2>
+            <p class="rpl-cluster-subtitle">Dari pencarian peluang sampai negosiasi dan pengembangan relasi</p>
+          </div>
+          <span class="rpl-evidence-count">17 bukti</span>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Ringkasan Hubungan Materi</h3>
+          <p class="rpl-prose">Rangkaian Business Development dan Sales Fundamental membentuk alur yang cukup utuh: mengenali peluang pasar, melakukan riset, menetapkan metrik, menyusun strategi, memetakan dan menilai prospek, menjangkau calon pelanggan, mengelola percakapan, melakukan pitching, hingga bernegosiasi. Sertifikat spesialisasi Business Development merangkum jalur pembelajaran ini.</p>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Kompetensi yang Terlihat</h3>
+          <ul class="rpl-list">
+            <li>Menganalisis peluang dan proses pengembangan bisnis</li>
+            <li>Melakukan market research dan membaca metrik dasar</li>
+            <li>Memetakan, menjangkau, dan mengualifikasi leads</li>
+            <li>Menghubungkan kebutuhan klien dengan penawaran</li>
+            <li>Menyusun pitch deck, presentasi, dan pendekatan negosiasi</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Keterkaitan dengan Kurikulum</h3>
+          <div class="rpl-course-pills">
+            <span class="rpl-course-pill">Pengantar Bisnis</span>
+            <span class="rpl-course-pill">Manajemen Pemasaran</span>
+            <span class="rpl-course-pill">Komunikasi Bisnis</span>
+            <span class="rpl-course-pill">Kewirausahaan</span>
+            <span class="rpl-course-pill">Studi Kelayakan Bisnis</span>
+            <span class="rpl-course-pill">Manajemen Strategi</span>
+            <span class="rpl-course-pill">Branding dan Marketing Desa</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Contoh Penerapan</h3>
+          <p class="rpl-prose">Dalam usaha, kemampuan ini dapat diterapkan untuk menguji segmen pelanggan, menyusun daftar prospek, melakukan pendekatan penjualan, mempresentasikan nilai produk, dan mengevaluasi peluang kerja sama.</p>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Bukti Sertifikat Terkait</h3>
+          <div class="rpl-links-row">
+            <a class="rpl-cert-chip" href="project/assets/certification-files/Jona Setiawan - E-Certificate Sales Fundamental B2B MySkill.pdf" target="_blank" rel="noopener noreferrer">Sales Fundamental (B2B)</a>
+            <button type="button" class="rpl-folder-trigger" data-rpl-open-modal="business">Buka Folder Business Development (16 PDF)</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="rpl-cluster-card" data-rpl-section="k4">
+        <div class="rpl-cluster-head">
+          <div>
+            <p class="rpl-cluster-label">Rekap Sertifikat / Kelompok 04</p>
+            <h2 class="rpl-cluster-title">Analisis Data, Keuangan &amp; Akuntansi Dasar</h2>
+            <p class="rpl-cluster-subtitle">Membaca informasi untuk mendukung keputusan usaha</p>
+          </div>
+          <span class="rpl-evidence-count">2 bukti</span>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Ringkasan Hubungan Materi</h3>
+          <p class="rpl-prose">Kelompok ini mencakup pengenalan analisis data dan fundamental akuntansi. Keduanya menjadi fondasi untuk mengolah informasi, memahami pencatatan transaksi, membaca gambaran kinerja, dan menghindari keputusan bisnis yang hanya didasarkan pada asumsi.</p>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Kompetensi yang Terlihat</h3>
+          <ul class="rpl-list">
+            <li>Memahami tahapan awal analisis data</li>
+            <li>Mengenali konsep dasar akuntansi dan pencatatan</li>
+            <li>Mengorganisasi informasi untuk menemukan pola</li>
+            <li>Menghubungkan data sederhana dengan pertimbangan bisnis</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Keterkaitan dengan Kurikulum</h3>
+          <div class="rpl-course-pills">
+            <span class="rpl-course-pill">Pengantar Akuntansi</span>
+            <span class="rpl-course-pill">Akuntansi Manajemen</span>
+            <span class="rpl-course-pill">Analisa Laporan Keuangan</span>
+            <span class="rpl-course-pill">Statistika Bisnis</span>
+            <span class="rpl-course-pill">Sistem Informasi Manajemen</span>
+            <span class="rpl-course-pill">Ekonomi Manajerial</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Contoh Penerapan</h3>
+          <p class="rpl-prose">Contoh penerapannya adalah merekap penjualan, mengelompokkan biaya, membaca respons survei konsumen, dan menggunakan hasilnya untuk mengevaluasi produk atau strategi harga.</p>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Bukti Sertifikat Terkait</h3>
+          <div class="rpl-links-row">
+            <a class="rpl-cert-chip" href="project/assets/certification-files/Jona Saevuddyn Setiawan - E-Sertif SC Accounting Fundamentals MySkill.pdf" target="_blank" rel="noopener noreferrer">Accounting Fundamentals</a>
+            <a class="rpl-cert-chip" href="project/assets/certification-files/Jona Saevuddyn Setiawan - E-Certificate SC Motivation Letter and Interview for Scholarship Preparation MySkill.pdf" target="_blank" rel="noopener noreferrer">Lampiran Hal. 12 Rekap: Motivation Letter &amp; Interview</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="rpl-cluster-card" data-rpl-section="k5">
+        <div class="rpl-cluster-head">
+          <div>
+            <p class="rpl-cluster-label">Rekap Sertifikat / Kelompok 05</p>
+            <h2 class="rpl-cluster-title">Bahasa Inggris &amp; Persiapan TOEFL</h2>
+            <p class="rpl-cluster-subtitle">Pemahaman bahasa untuk konteks akademik dan profesional</p>
+          </div>
+          <span class="rpl-evidence-count">14 bukti</span>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Ringkasan Hubungan Materi</h3>
+          <p class="rpl-prose">Rangkaian TOEFL ITP mencakup pengenalan tes, listening, reading, serta written expression dan structure. Karena sertifikat spesialisasi merangkum tiga belas kursus, bagian ini lebih tepat dibaca sebagai satu jalur penguatan kemampuan bahasa, bukan tiga belas kompetensi bisnis yang berdiri sendiri.</p>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Kompetensi yang Terlihat</h3>
+          <ul class="rpl-list">
+            <li>Memahami format dan jenis soal TOEFL ITP</li>
+            <li>Melatih pemahaman percakapan dan informasi lisan</li>
+            <li>Menganalisis bacaan, pertanyaan eksplisit, implisit, dan kosakata</li>
+            <li>Mengenali struktur kalimat dan kesalahan penggunaan bahasa</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Keterkaitan dengan Kurikulum</h3>
+          <div class="rpl-course-pills">
+            <span class="rpl-course-pill">Bahasa Inggris Ekonomi dan Bisnis</span>
+            <span class="rpl-course-pill">English for TOEFL</span>
+            <span class="rpl-course-pill">Komunikasi Bisnis</span>
+            <span class="rpl-course-pill">Bahasa Indonesia (sebagai pembanding keterampilan bahasa)</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Contoh Penerapan</h3>
+          <p class="rpl-prose">Kemampuan ini mendukung pembacaan referensi berbahasa Inggris, komunikasi profesional, pemahaman materi internasional, dan persiapan kebutuhan akademik.</p>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Bukti Sertifikat Terkait</h3>
+          <div class="rpl-links-row">
+            <button type="button" class="rpl-folder-trigger" data-rpl-open-modal="toefl">Buka Folder TOEFL ITP (14 PDF)</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="rpl-cluster-card" data-rpl-section="k6">
+        <div class="rpl-cluster-head">
+          <div>
+            <p class="rpl-cluster-label">Rekap Sertifikat / Kelompok 06</p>
+            <h2 class="rpl-cluster-title">Integritas, Tata Kelola &amp; Keuangan Publik</h2>
+            <p class="rpl-cluster-subtitle">Etika, akuntabilitas, dan pemahaman lingkungan kelembagaan</p>
+          </div>
+          <span class="rpl-evidence-count">4 bukti</span>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Ringkasan Hubungan Materi</h3>
+          <p class="rpl-prose">Dokumen ini memuat pembelajaran keuangan negara bagi jabatan fungsional di bidang keuangan serta pelatihan Pengetahuan Antikorupsi Dasar dan Integritas (PADI). Materi PADI terdiri dari empat modul dengan total delapan jam pelajaran. Keduanya memperluas perspektif dari pengelolaan organisasi ke tanggung jawab, kepatuhan, dan integritas.</p>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Kompetensi yang Terlihat</h3>
+          <ul class="rpl-list">
+            <li>Mengenali ruang lingkup dan siklus keuangan negara</li>
+            <li>Memahami pendapatan, belanja, pembiayaan, dan risiko keuangan negara</li>
+            <li>Mengenali prinsip integritas dan strategi pemberantasan korupsi</li>
+            <li>Memahami pentingnya akuntabilitas dalam pengelolaan sumber daya</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Keterkaitan dengan Kurikulum</h3>
+          <div class="rpl-course-pills">
+            <span class="rpl-course-pill">Etika Bisnis</span>
+            <span class="rpl-course-pill">Tanggung Jawab Sosial dan Etika Bisnis</span>
+            <span class="rpl-course-pill">Hukum Bisnis</span>
+            <span class="rpl-course-pill">Pengantar Manajemen</span>
+            <span class="rpl-course-pill">Manajemen Keuangan</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Contoh Penerapan</h3>
+          <p class="rpl-prose">Relevansinya terletak pada pembentukan cara kerja yang bertanggung jawab: menjaga transparansi pencatatan, menghindari konflik kepentingan, dan memahami bahwa keputusan bisnis memiliki konsekuensi etis.</p>
+        </div>
+        <div>
+          <h3 class="rpl-block-title">Bukti Sertifikat Terkait</h3>
+          <div class="rpl-links-row">
+            <a class="rpl-cert-chip" href="project/assets/certification-files/klc-kemenkeu-dasar-dasar-keuangan-negara.pdf" target="_blank" rel="noopener noreferrer">KLC Kemenkeu: Dasar Keuangan Negara</a>
+            <a class="rpl-cert-chip" href="project/assets/certification-files/kpk-padi-pengetahuan-antikorupsi-dasar-integritas.pdf" target="_blank" rel="noopener noreferrer">KPK PADI: Antikorupsi &amp; Integritas</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="rpl-cluster-card" data-rpl-section="kesimpulan">
+        <div class="rpl-cluster-head">
+          <div>
+            <p class="rpl-cluster-label">Penutup / Ringkasan Portofolio</p>
+            <h2 class="rpl-cluster-title">Kesimpulan</h2>
+            <p class="rpl-cluster-subtitle">Hubungan sertifikat, pembelajaran, dan pengalaman proyek nyata</p>
+          </div>
+          <span class="rpl-evidence-count">Manajemen Pemasaran</span>
+        </div>
+        <p class="rpl-prose">Saya mengambil konsentrasi Manajemen Pemasaran. Sertifikat yang saya kumpulkan saya tempatkan sebagai bukti pembelajaran pendukung, bukan sebagai klaim bahwa seluruh materi atau capaian tersebut otomatis memperoleh pengakuan SKS. Nilai utama portofolio ini terletak pada hubungan antara pembelajaran yang telah saya ikuti dan penerapannya dalam proyek nyata.</p>
+        <p class="rpl-prose">Hubungan tersebut tercermin melalui Lemon Bread, yang menjadi ruang penerapan riset pasar, analisis preferensi konsumen, strategi harga, branding, dan perencanaan bisnis; Ruang Kuliah, sebagai proyek pengembangan produk digital yang melibatkan perancangan fitur dan pemahaman kebutuhan pengguna; serta pengembangan AI Marketing dan CRM Automation untuk mendukung pengelolaan prospek dan proses pemasaran.</p>
+        <p class="rpl-prose">Dengan demikian, sertifikat dan portofolio ini disusun untuk memberikan gambaran yang lebih utuh mengenai proses belajar, kompetensi, serta pengalaman penerapan yang relevan dengan bidang Manajemen Pemasaran. Seluruh bukti tersebut dapat menjadi bahan pendukung dalam proses asesmen RPL dan selanjutnya dinilai berdasarkan kesesuaian dengan capaian pembelajaran lulusan (CPL), capaian pembelajaran mata kuliah (CPMK), serta ketentuan penilaian dan wawancara yang berlaku.</p>
+        <div class="rpl-note-box">
+          <strong>Catatan</strong>
+          Dokumen ini merupakan ringkasan hubungan sertifikat, pembelajaran, dan pengalaman proyek. Keputusan pengakuan hasil belajar tetap berada pada mekanisme asesmen resmi perguruan tinggi.
+        </div>
+      </article>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const openBtn = document.getElementById("rpl-explanation-btn");
+      const dialog = document.getElementById("rpl-explanation-dialog");
+      const closeBtn = document.getElementById("rpl-dialog-close");
+      const body = document.getElementById("rpl-dialog-body");
+      if (!openBtn || !dialog) return;
+
+      const tabButtons = Array.from(dialog.querySelectorAll("[data-rpl-filter]"));
+      const sections = Array.from(dialog.querySelectorAll("[data-rpl-section]"));
+
+      function applyRplFilter(filterKey) {
+        tabButtons.forEach((btn) => {
+          const isActive = btn.dataset.rplFilter === filterKey;
+          btn.classList.toggle("is-active", isActive);
+          btn.setAttribute("aria-selected", String(isActive));
+        });
+
+        sections.forEach((section) => {
+          const show = filterKey === "all" || section.dataset.rplSection === filterKey;
+          section.hidden = !show;
+        });
+
+        if (body) {
+          body.scrollTo({ top: 0, behavior: "auto" });
+        }
+      }
+
+      openBtn.addEventListener("click", () => {
+        if (typeof dialog.showModal === "function") {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute("open", "");
+        }
+      });
+
+      closeBtn?.addEventListener("click", () => {
+        if (typeof dialog.close === "function") {
+          dialog.close();
+        } else {
+          dialog.removeAttribute("open");
+        }
+      });
+
+      dialog.addEventListener("click", (event) => {
+        const tabBtn = event.target.closest("[data-rpl-filter]");
+        if (tabBtn) {
+          applyRplFilter(tabBtn.dataset.rplFilter || "all");
+          return;
+        }
+
+        const folderTrigger = event.target.closest("[data-rpl-open-modal]");
+        if (folderTrigger) {
+          const target = folderTrigger.dataset.rplOpenModal;
+          if (typeof dialog.close === "function" && dialog.open) {
+            dialog.close();
+          }
+          const triggerId = target === "business" ? "business-folder-open-btn" : "toefl-folder-open-btn";
+          window.requestAnimationFrame(() => {
+            document.getElementById(triggerId)?.click();
+          });
+        }
+      });
+
+      // Fallback light-dismiss for browsers without native <dialog closedby="any">
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        const isOutsideDialog = (event) => {
+          const rect = dialog.getBoundingClientRect();
+          return (
+            event.clientX < rect.left ||
+            event.clientX > rect.right ||
+            event.clientY < rect.top ||
+            event.clientY > rect.bottom
+          );
+        };
+        let pressedOutside = false;
+        dialog.addEventListener("pointerdown", (event) => {
+          pressedOutside = isOutsideDialog(event);
+        });
+        dialog.addEventListener("pointerup", (event) => {
+          if (pressedOutside && isOutsideDialog(event)) {
+            dialog.close();
+          }
+          pressedOutside = false;
+        });
+      }
     })();
   </script>
   <script defer src="js/motion-scroll.js?v=20261129-1"></script>

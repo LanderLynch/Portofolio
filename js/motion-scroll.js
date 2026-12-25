@@ -52,7 +52,9 @@
     "#coursera-glossary-list",
     "#toefl-preview-stage",
     "#business-preview-stage",
-    "#guestbook-feed"
+    "#guestbook-feed",
+    "#rpl-preview-dialog",
+    "#rpl-preview-scroll"
   ];
 
   function markPreventScrollContainers() {
