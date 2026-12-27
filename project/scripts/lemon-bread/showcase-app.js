@@ -544,17 +544,23 @@
       </div>`;
   }
 
-  /* --- 7. Lemon Bread Tycoon 3D --- */
+  /* --- 7. Lemon Bread CRM System (11 Modul) --- */
+  const crmRootEl = document.getElementById("lb-crm-showcase-root");
+  if (crmRootEl && typeof window.initLemonBreadCrmShowcase === "function") {
+    window.initLemonBreadCrmShowcase(crmRootEl);
+  }
+
+  /* --- 8. Tycoon 3D Documentation Accordion (No Auto-Loaded Iframe) --- */
   const tyData = data.tycoonShowcaseData;
   const tyDetailsEl = document.getElementById("lb-tycoon-details");
-  if (tyDetailsEl) {
+  if (tyDetailsEl && tyData) {
     tyDetailsEl.innerHTML = `
       <div class="info-box info-box--lemon">
         <h3>Cara Bermain</h3>
         <ul>${tyData.controlsGuide.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
       </div>
       <div class="info-box">
-        <h3>4 World & 5 Tahap Venue</h3>
+        <h3>4 World &amp; 5 Tahap Venue</h3>
         <div style="display:grid;gap:0.35rem;margin-top:0.4rem;font-size:0.82rem;">
           ${tyData.worlds.map((w) => `<div><strong>${esc(w.code)} · ${esc(w.name)}</strong> — ${esc(w.mult)}</div>`).join("")}
           <hr style="border:0;border-top:1px solid var(--cream-line);margin:0.3rem 0;">
@@ -562,18 +568,22 @@
         </div>
       </div>
       <div class="info-box">
-        <h3>7 Alat (Evolusi 3-Tier) & 8 Riset Menu</h3>
+        <h3>7 Alat (Evolusi 3-Tier) &amp; 8 Riset Menu</h3>
         <ul style="margin-bottom:0.5rem;">${tyData.equipmentUpgrades.map((e) => `<li><strong>${esc(e.name)}:</strong> ${esc(e.effect)}</li>`).join("")}</ul>
         <p style="font-size:0.8rem;color:var(--ink-mute);"><strong>8 Resep 3D:</strong> ${esc(tyData.recipes.join(" · "))}</p>
       </div>
       <div class="info-box">
-        <h3>Sistem Rebirth 2× & Log Iterasi</h3>
+        <h3>6 Upgrade Bisnis</h3>
+        <ul>${tyData.businessUpgrades.map((u) => `<li><strong>${esc(u.name)}:</strong> ${esc(u.effect)}</li>`).join("")}</ul>
+      </div>
+      <div class="info-box">
+        <h3>Sistem Rebirth 2× &amp; Log Iterasi</h3>
         <p style="font-size:0.82rem;margin-bottom:0.35rem;"><strong>${esc(tyData.rebirthSystem.formula)}</strong> — ${esc(tyData.rebirthSystem.multiplier)} ${esc(tyData.rebirthSystem.preserved)}</p>
         <ul>${tyData.devIterations.map((d) => `<li><strong>${esc(d.phase)}:</strong> ${esc(d.note)}</li>`).join("")}</ul>
       </div>`;
   }
 
-  /* --- 8. Links & Deliverables --- */
+  /* --- 9. Links & Deliverables --- */
   const concData = data.conclusionData;
   const pipelineEl = document.getElementById("lb-pipeline-grid");
   if (pipelineEl) {
@@ -619,33 +629,10 @@
       .join("");
   }
 
-  /* --- 9. Scroll-Spy + Right Rail Contextual Info --- */
-  const rightCardEl = document.getElementById("right-context-card");
+  /* --- 10. Scroll-Spy (9 Chapters) --- */
   const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
   const chapters = Array.from(document.querySelectorAll(".lb-chapter[id]"));
   let currentChapterId = "sec-overview";
-
-  function updateRightContext(chapterId) {
-    if (!rightCardEl) return;
-    const ctx = data.chapterContext[chapterId] || data.chapterContext["sec-overview"];
-    rightCardEl.innerHTML = `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
-        <span class="rail-kicker" style="margin:0;">${esc(ctx.kicker)}</span>
-        ${statusBadgeHtml(ctx.statusBadge.text)}
-      </div>
-      <div class="ctx-metrics-grid">
-        ${ctx.metrics
-          .map(
-            (m) => `
-          <div class="ctx-metric">
-            <span>${esc(m.label)}</span>
-            <strong>${esc(m.value)}</strong>
-          </div>`
-          )
-          .join("")}
-      </div>
-      <p class="ctx-note">${esc(ctx.note)}</p>`;
-  }
 
   function setActiveChapter(id) {
     if (!id || id === currentChapterId) return;
@@ -656,10 +643,8 @@
       if (match) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
-    updateRightContext(id);
   }
 
-  updateRightContext("sec-overview");
   if ("IntersectionObserver" in window && chapters.length) {
     const spyObserver = new IntersectionObserver(
       (entries) => {
@@ -675,7 +660,220 @@
     chapters.forEach((sec) => spyObserver.observe(sec));
   }
 
-  /* --- 10. Native <dialog> Fullscreen & Lightbox --- */
+  /* --- 11. Top-Layer macOS/iOS Game Launcher Modal --- */
+  const gameModal = document.getElementById("lb-game-modal");
+  const gameModalTitle = document.getElementById("lb-game-modal-title");
+  const gameModalBadge = document.getElementById("lb-game-modal-badge");
+  const gameModalNewTab = document.getElementById("lb-game-modal-newtab");
+  const gameModalStaticPill = document.getElementById("lb-game-modal-static-pill");
+  const gameModalBody = document.getElementById("lb-game-modal-body");
+  const gameExpandBtn = document.getElementById("lb-game-tl-expand");
+
+  const STANDBY_TEXT = {
+    tycoon: "Standby · WebGL Belum Dimuat",
+    cashier: "Standby · Simulasi Kasir"
+  };
+
+  let activeGameKey = null;
+  let activeCashierHandle = null;
+  let lastGameTrigger = null;
+  let prevBodyOverflow = "";
+  let isGameExpanded = false;
+  let closeTimer = null;
+  let modalClosing = false;
+
+  const prefersReducedMotion = () =>
+    Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches);
+
+  function setCardVisualState(key, active) {
+    const card = document.querySelector(`[data-game-card="${key}"]`);
+    const pill = document.querySelector(`[data-status-pill="${key}"]`);
+    const statusText = document.querySelector(`[data-status-text="${key}"]`);
+    const ctaText = document.querySelector(`[data-cta-text="${key}"]`);
+    card?.classList.toggle("is-active", active);
+    pill?.classList.toggle("is-active", active);
+    if (statusText) {
+      statusText.textContent = active ? "Sedang Terbuka" : STANDBY_TEXT[key];
+    }
+    if (ctaText) {
+      ctaText.textContent = active ? "Fokuskan Game" : "Buka Game";
+    }
+  }
+
+  function updateExpandUi(expanded) {
+    isGameExpanded = expanded;
+    gameModal?.classList.toggle("is-expanded", expanded);
+    if (gameExpandBtn) {
+      const label = expanded ? "Kembalikan ukuran jendela" : "Perbesar jendela game";
+      gameExpandBtn.setAttribute("aria-label", label);
+      gameExpandBtn.title = expanded ? "Ukuran Normal" : "Perbesar";
+    }
+    const footerToggle = gameModalBody?.querySelector("[data-tycoon-expand-toggle]");
+    if (footerToggle) {
+      footerToggle.textContent = expanded ? "Ukuran Potret" : "Perbesar";
+    }
+  }
+
+  function cleanupGameModal() {
+    if (closeTimer) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+    modalClosing = false;
+
+    if (activeCashierHandle && typeof activeCashierHandle.unmount === "function") {
+      try {
+        activeCashierHandle.unmount();
+      } catch {}
+    }
+    activeCashierHandle = null;
+
+    if (gameModalBody) {
+      gameModalBody.innerHTML = "";
+    }
+
+    if (activeGameKey) {
+      setCardVisualState(activeGameKey, false);
+      activeGameKey = null;
+    }
+
+    if (gameModal) {
+      gameModal.classList.remove("is-closing", "is-expanded", "lb-game-dialog--cashier");
+      gameModal.returnValue = "";
+    }
+    isGameExpanded = false;
+
+    document.body.style.overflow = prevBodyOverflow;
+    window.portfolioLenis?.start?.();
+
+    const triggerToFocus = lastGameTrigger;
+    lastGameTrigger = null;
+    if (triggerToFocus) {
+      window.requestAnimationFrame(() => {
+        triggerToFocus.focus?.({ preventScroll: true });
+      });
+    }
+  }
+
+  function requestCloseGameModal({ instant = false } = {}) {
+    if (!gameModal || !gameModal.open || modalClosing) return;
+    if (instant || prefersReducedMotion()) {
+      gameModal.close();
+      return;
+    }
+    modalClosing = true;
+    gameModal.classList.add("is-closing");
+    closeTimer = window.setTimeout(() => {
+      if (gameModal.open) gameModal.close();
+    }, 190);
+  }
+
+  function openGameModal(gameKey, triggerEl) {
+    if (!gameModal || !gameModalBody) return;
+    if (activeGameKey && activeGameKey !== gameKey) {
+      cleanupGameModal();
+    }
+    lastGameTrigger = triggerEl || document.querySelector(`[data-launch-game="${gameKey}"]`);
+    activeGameKey = gameKey;
+    prevBodyOverflow = document.body.style.overflow || "";
+    document.body.style.overflow = "hidden";
+    window.portfolioLenis?.stop?.();
+
+    const isTycoon = gameKey === "tycoon";
+    gameModal.classList.remove("is-closing");
+    gameModal.classList.toggle("lb-game-dialog--cashier", !isTycoon);
+    updateExpandUi(false);
+
+    if (gameModalTitle) {
+      gameModalTitle.textContent = isTycoon
+        ? "Lemon Bread Tycoon 3D"
+        : "Lemon Bread Cashier Experience";
+    }
+    if (gameModalBadge) {
+      gameModalBadge.textContent = isTycoon ? "Live WebGL" : "Simulasi POS";
+    }
+    if (gameModalNewTab) {
+      gameModalNewTab.hidden = !isTycoon;
+      if (isTycoon && tyData?.gameSrc) {
+        gameModalNewTab.href = tyData.gameSrc;
+      }
+    }
+    if (gameModalStaticPill) {
+      gameModalStaticPill.hidden = isTycoon;
+    }
+
+    gameModalBody.innerHTML = "";
+    if (isTycoon) {
+      const shell = document.createElement("div");
+      shell.className = "lb-game-tycoon-shell";
+
+      const stage = document.createElement("div");
+      stage.className = "lb-game-iframe-stage";
+
+      const iframe = document.createElement("iframe");
+      iframe.className = "lb-game-iframe";
+      iframe.dataset.testid = "tycoon-modal-iframe";
+      iframe.src = tyData?.gameSrc || "../assets/lemon-bread/game/lemon-bread-tycoon-3d.html";
+      iframe.title = "Lemon Bread Tycoon 3D";
+      stage.appendChild(iframe);
+
+      const footer = document.createElement("div");
+      footer.className = "lb-game-tycoon-footer";
+      const hint = document.createElement("span");
+      hint.textContent = "Ketuk area 3D untuk memanggang · Geser horizontal untuk memiringkan kamera · Progres tersimpan lokal.";
+      const expandToggle = document.createElement("button");
+      expandToggle.type = "button";
+      expandToggle.dataset.tycoonExpandToggle = "true";
+      expandToggle.textContent = "Perbesar";
+      expandToggle.addEventListener("click", () => updateExpandUi(!isGameExpanded));
+      footer.appendChild(hint);
+      footer.appendChild(expandToggle);
+
+      shell.appendChild(stage);
+      shell.appendChild(footer);
+      gameModalBody.appendChild(shell);
+    } else {
+      const shell = document.createElement("div");
+      shell.className = "lb-game-cashier-shell";
+      gameModalBody.appendChild(shell);
+
+      if (typeof window.mountLemonBreadCashierGame === "function") {
+        activeCashierHandle = window.mountLemonBreadCashierGame(shell) || null;
+      } else {
+        shell.innerHTML = `<div class="info-box" style="margin:1.5rem;"><strong>Modul Simulasi Kasir Belum Siap</strong><p style="font-size:0.86rem;color:var(--ink-mute);margin-top:0.25rem;">Muat ulang halaman atau coba beberapa saat lagi.</p></div>`;
+      }
+    }
+
+    setCardVisualState("tycoon", isTycoon);
+    setCardVisualState("cashier", !isTycoon);
+
+    if (!gameModal.open) {
+      gameModal.showModal();
+    }
+  }
+
+  document.querySelectorAll("[data-launch-game]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openGameModal(btn.dataset.launchGame, btn);
+    });
+  });
+
+  document.getElementById("lb-game-tl-close")?.addEventListener("click", () => requestCloseGameModal());
+  document.getElementById("lb-game-tl-min")?.addEventListener("click", () => requestCloseGameModal());
+  document.getElementById("lb-game-btn-min")?.addEventListener("click", () => requestCloseGameModal());
+  document.getElementById("lb-game-btn-close")?.addEventListener("click", () => requestCloseGameModal());
+  gameExpandBtn?.addEventListener("click", () => updateExpandUi(!isGameExpanded));
+
+  gameModal?.addEventListener("cancel", (e) => {
+    e.preventDefault();
+    requestCloseGameModal({ instant: true });
+  });
+
+  gameModal?.addEventListener("close", () => {
+    cleanupGameModal();
+  });
+
+  /* --- 12. Native <dialog> Fullscreen (Arch) & Lightbox --- */
   const fsDialog = document.getElementById("lb-fullscreen-dialog");
   const fsTitle = document.getElementById("lb-fs-title");
   const fsIframe = document.getElementById("lb-fs-iframe");
@@ -705,23 +903,6 @@
     openFullscreenFrame(activeArchView.label, activeArchView.src, true);
   });
 
-  document.getElementById("lb-tycoon-fullscreen")?.addEventListener("click", () => {
-    openFullscreenFrame(tyData.title, tyData.gameSrc, false);
-  });
-
-  document.getElementById("quick-fs-3d")?.addEventListener("click", () => {
-    const targetView = activeArchView.is3D ? activeArchView : archData.views[1];
-    openFullscreenFrame(targetView.label, targetView.src, true);
-  });
-
-  document.getElementById("quick-fs-tycoon")?.addEventListener("click", () => {
-    openFullscreenFrame(tyData.title, tyData.gameSrc, false);
-  });
-
-  document.getElementById("quick-inspect-assets")?.addEventListener("click", () => {
-    document.getElementById("sec-overview")?.scrollIntoView({ behavior: "smooth" });
-  });
-
   galleryEl?.addEventListener("click", (e) => {
     const card = e.target.closest("[data-asset-id]");
     if (!card || !lbDialog || !lbImg) return;
@@ -746,7 +927,10 @@
         pressedOutside = outside(e, dialog);
       });
       dialog.addEventListener("pointerup", (e) => {
-        if (pressedOutside && outside(e, dialog)) dialog.close();
+        if (pressedOutside && outside(e, dialog)) {
+          if (dialog === gameModal) requestCloseGameModal();
+          else dialog.close();
+        }
       });
     });
   }

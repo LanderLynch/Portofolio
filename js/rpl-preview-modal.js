@@ -1,7 +1,7 @@
 (function () {
   const DECKS = {
     "lemon-bread": {
-      kicker: "Presentasi RPL 01 · 9 Slide",
+      kicker: "Presentasi RPL 01 · 11 Slide",
       title: "Lemon Bread — Analisis Bisnis & Pemasaran",
       pdfUrl: "rpl-presentations/Lemon_Bread_Portofolio_RPL.pdf",
       pdfName: "Lemon_Bread_Portofolio_RPL.pdf",
@@ -15,6 +15,8 @@
         "Strategi Produk & Kurasi Menu",
         "Perencanaan Operasional & Arsitektur Kios 2 × 2 m",
         "Simulasi Modal Awal & Kelayakan Bisnis (BEP)",
+        "Gamifikasi Merek · Lemon Bread Tycoon 3D Interaktif",
+        "Simulasi Kasir 2D · Lemon Bread Cashier Experience",
         "Kesimpulan & Pemetaan Kompetensi RPL"
       ]
     },
@@ -70,6 +72,60 @@
         "Sorotan Merek · Lactogrow (Biru Royal · 6 Desain)",
         "Sorotan Merek · Nescafé (Krim Latte · 6 Desain)",
         "Alur Produksi 6 Tahap, Variasi Format & Validasi Bukti",
+        "Kesimpulan & Pemetaan Kurikulum 2019 ITB AD"
+      ]
+    },
+    "dive-down": {
+      kicker: "Presentasi RPL 05 · 9 Slide",
+      title: "Dive Down Guide · Platform Pengetahuan Komunitas",
+      pdfUrl: "rpl-presentations/Dive_Down_Guide_Portofolio_RPL.pdf",
+      pdfName: "Dive_Down_Guide_Portofolio_RPL.pdf",
+      previewDir: "rpl-presentations/previews/dive-down",
+      slides: [
+        "Sampul · Platform Pengetahuan Komunitas & Inbound Organik",
+        "Strategi Value-First: Menarik Audiens Tanpa Iklan Berbayar",
+        "Permasalahan Fragmentasi Informasi & Solusi Terpusat",
+        "Distribusi Katalog per Bioma & Rekonsiliasi Live vs Lokal",
+        "Alur Perjalanan Pemain 5 Tahap & Evaluasi Nilai Mutasi",
+        "Sistem Progresi Rebirth (R1-R10) & Strategi Retensi",
+        "Arsitektur Web Statis, Devlog Update 8 & Kredit Sumber",
+        "Verifikasi Capaian Produk vs Batasan Transparan",
+        "Kesimpulan & Pemetaan Kurikulum 2019 ITB AD"
+      ]
+    },
+    "fortress": {
+      kicker: "Presentasi RPL 06 · 9 Slide",
+      title: "Fortress · Pemasaran Digital & Administrasi HR (PKL)",
+      pdfUrl: "rpl-presentations/Fortress_Marketing_HR_Portofolio_RPL.pdf",
+      pdfName: "Fortress_Marketing_HR_Portofolio_RPL.pdf",
+      previewDir: "rpl-presentations/previews/fortress",
+      slides: [
+        "Sampul · Dokumentasi PKL Pemasaran Digital & Administrasi HR",
+        "Pemisahan Tugas Mandiri vs Tugas Dukungan Operasional",
+        "Distribusi 4 Kanal Digital & Copywriting Regional SEO",
+        "Arsitektur Basis Data Excel: 7 Lembar Kerja & 17.426 Sel",
+        "Bank 1.604 Kata Kunci & Pelacakan 81 Wilayah Jateng-Jatim",
+        "Data Rekap Kampanye Digital Internal (Arsip Sheet1 2022)",
+        "Alur 4 Tahap Dukungan Rekrutmen & Kerahasiaan Pelamar",
+        "Digitalisasi Arsip Web Explorer & Refleksi Lintas Fungsi",
+        "Kesimpulan & Pemetaan Kurikulum 2019 ITB AD"
+      ]
+    },
+    "personal-gfx": {
+      kicker: "Presentasi RPL 07 · 9 Slide",
+      title: "Koleksi Desain GFX Pribadi & Konten Promosi Visual",
+      pdfUrl: "rpl-presentations/Koleksi_GFX_Pribadi_Portofolio_RPL.pdf",
+      pdfName: "Koleksi_GFX_Pribadi_Portofolio_RPL.pdf",
+      previewDir: "rpl-presentations/previews/personal-gfx",
+      slides: [
+        "Sampul · Galeri Komunikasi Visual & Promosi Digital",
+        "Posisi Koleksi GFX Pribadi dalam Manajemen Pemasaran",
+        "Komposisi Arsip Terverifikasi: 27 Karya Aktif di Disk",
+        "Anatomi Daya Tarik Visual: Komposisi Poster Karakter 4:5",
+        "Gaya Eksperimental: Halftone, Perspektif & Multi-Rasio",
+        "Bedah 2 Feeds Post: KEN 2025 Bali & Hari Santri 2026",
+        "Alur Produksi Kreatif 5 Tahap & Galeri Web Interaktif",
+        "Nilai Bisnis Freelance & Batasan Transparan HKI",
         "Kesimpulan & Pemetaan Kurikulum 2019 ITB AD"
       ]
     }
@@ -219,7 +275,7 @@
           fig.setAttribute("data-slide-idx", String(num));
 
           const img = document.createElement("img");
-          img.src = deck.previewDir + "/slide-" + pad2(num) + ".webp";
+          img.src = deck.previewDir + "/slide-" + pad2(num) + ".webp?v=20261227-5";
           img.alt = deck.title + " — Slide " + num + ": " + slideTitle;
           img.width = 1440;
           img.height = 810;
