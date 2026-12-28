@@ -270,12 +270,20 @@
     scrollTicking = true;
 
     requestAnimationFrame(function () {
+      var visibleSections = trackedSections.filter(function (s) {
+        return !s.hidden && !s.classList.contains('is-rpl-hidden') && s.offsetParent !== null;
+      });
+      if (!visibleSections.length) {
+        scrollTicking = false;
+        return;
+      }
+
       var viewportAnchor = window.innerHeight * 0.35;
-      var currentSection = trackedSections[0];
+      var currentSection = visibleSections[0];
       var closestDistance = Number.POSITIVE_INFINITY;
 
-      for (var i = 0; i < trackedSections.length; i++) {
-        var section = trackedSections[i];
+      for (var i = 0; i < visibleSections.length; i++) {
+        var section = visibleSections[i];
         var rect = section.getBoundingClientRect();
         var isAnchorInsideSection = rect.top <= viewportAnchor && rect.bottom >= viewportAnchor;
 
@@ -295,7 +303,7 @@
       }
 
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-        currentSection = trackedSections[trackedSections.length - 1];
+        currentSection = visibleSections[visibleSections.length - 1];
       }
 
       setActiveSection(currentSection.id);

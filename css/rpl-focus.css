@@ -1,0 +1,357 @@
+/* ==========================================================================
+   RPL FOCUS MODE — Editorial Paper Consistent Toggle, Transitions & Briefing
+   ========================================================================== */
+
+/* Compact Corner Toggle Button (under Furina Webmoji in .portfolio-title-container) */
+.rpl-focus-toggle-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  min-height: 2.35rem;
+  padding: 0.34rem 0.78rem 0.34rem 0.56rem;
+  border-radius: 999px;
+  border: 1px solid var(--ed-line, #D8D3C8);
+  background: var(--ed-card, #F7F5F0);
+  color: var(--ed-ink, #24241F);
+  font-family: var(--ed-font-mono, "IBM Plex Mono", monospace);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(36, 36, 31, 0.06);
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.rpl-focus-toggle-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--ed-accent, #A34B3C);
+}
+
+.rpl-focus-toggle-btn:focus-visible {
+  outline: 2px solid var(--ed-accent, #A34B3C);
+  outline-offset: 3px;
+}
+
+.rpl-focus-toggle-btn[aria-pressed="true"] {
+  background: var(--ed-accent, #A34B3C);
+  border-color: var(--ed-accent, #A34B3C);
+  color: #F7F5F0;
+}
+
+.rpl-focus-toggle-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rpl-focus-toggle-dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--ed-muted, #68665E);
+  flex-shrink: 0;
+  transition: background-color 0.18s ease;
+}
+
+.rpl-focus-toggle-btn[aria-pressed="true"] .rpl-focus-toggle-dot {
+  background: #FEF08A;
+}
+
+/* Accessible Hover / Focus Tooltip */
+.rpl-focus-toggle-btn::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: calc(100% + 0.55rem);
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  white-space: nowrap;
+  padding: 0.36rem 0.62rem;
+  border-radius: 3px;
+  background: var(--ed-ink, #24241F);
+  color: #F7F5F0;
+  font-family: var(--ed-font-sans, "Manrope", sans-serif);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+  z-index: 90;
+}
+
+.rpl-focus-toggle-btn:hover::after,
+.rpl-focus-toggle-btn:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+
+@media (max-width: 720px) {
+  .rpl-focus-toggle-btn {
+    display: none;
+  }
+}
+
+.mobile-menu-rpl[aria-pressed="true"] {
+  background: var(--ed-accent, #A34B3C);
+  border-color: var(--ed-accent, #A34B3C);
+  color: #F7F5F0;
+}
+
+.mobile-menu-rpl[aria-pressed="true"] .rpl-focus-toggle-dot {
+  background: #FEF08A;
+}
+
+/* Navbar & Section Hide State */
+.is-rpl-hidden {
+  display: none !important;
+}
+
+/* Expanded breathing room when Hero is hidden in RPL Focus Mode */
+body.rpl-focus-mode main#main-content {
+  padding-top: 5.25rem;
+}
+
+@media (min-width: 721px) {
+  body.rpl-focus-mode main#main-content {
+    padding-top: 9.25rem;
+  }
+}
+
+body.rpl-focus-mode .projects-section {
+  padding-top: 1.5rem !important;
+}
+
+/* RPL Assessment Briefing Banner (Visible only in RPL Focus Mode) */
+.rpl-focus-banner {
+  width: min(1520px, calc(100% - 6rem));
+  margin: 0 auto 2.5rem;
+  padding: 1.85rem 2rem;
+  background: var(--ed-card, #F7F5F0);
+  border: 1px solid var(--ed-line, #D8D3C8);
+  border-left: 4px solid var(--ed-accent, #A34B3C);
+  border-radius: 3px;
+}
+
+@media (max-width: 1099px) {
+  .rpl-focus-banner {
+    width: min(100%, calc(100% - 2.5rem));
+    padding: 1.35rem 1.15rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .rpl-focus-banner {
+    width: calc(100% - 1.5rem);
+    padding: 1.15rem 1rem;
+  }
+}
+
+.rpl-banner-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--ed-line, #D8D3C8);
+}
+
+.rpl-banner-kicker {
+  display: inline-block;
+  font-family: var(--ed-font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ed-accent, #A34B3C);
+  margin-bottom: 0.35rem;
+}
+
+.rpl-banner-title {
+  font-family: var(--ed-font-display, Georgia, serif);
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--ed-ink, #24241F);
+  margin: 0 0 0.45rem;
+}
+
+.rpl-banner-desc {
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--ed-muted, #68665E);
+  max-width: 72ch;
+  margin: 0;
+}
+
+.rpl-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.rpl-banner-jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.42rem 0.85rem;
+  border-radius: 2px;
+  border: 1px solid var(--ed-line, #D8D3C8);
+  background: var(--ed-paper, #F0EEE8);
+  color: var(--ed-ink, #24241F);
+  font-family: var(--ed-font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.rpl-banner-jump:hover {
+  border-color: var(--ed-accent, #A34B3C);
+  color: var(--ed-accent, #A34B3C);
+}
+
+.rpl-banner-exit {
+  border-color: var(--ed-accent, #A34B3C);
+  background: var(--ed-accent, #A34B3C);
+  color: #F7F5F0;
+}
+
+.rpl-banner-exit:hover {
+  background: #8B3D30;
+  border-color: #8B3D30;
+  color: #F7F5F0;
+}
+
+/* RPL Competency & Evidence Matrix */
+.rpl-matrix-details {
+  margin-top: 1.15rem;
+}
+
+.rpl-matrix-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+  font-family: var(--ed-font-mono, monospace);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ed-ink, #24241F);
+  padding: 0.55rem 0;
+  list-style: none;
+}
+
+.rpl-matrix-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.rpl-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1rem;
+  margin-top: 0.85rem;
+}
+
+.rpl-matrix-card {
+  background: var(--ed-paper, #F0EEE8);
+  border: 1px solid var(--ed-line, #D8D3C8);
+  border-radius: 3px;
+  padding: 1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+}
+
+.rpl-matrix-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.rpl-matrix-card h3 {
+  font-family: var(--ed-font-display, Georgia, serif);
+  font-size: 1.28rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ed-ink, #24241F);
+  margin: 0;
+}
+
+.rpl-matrix-role {
+  font-family: var(--ed-font-mono, monospace);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ed-accent, #A34B3C);
+}
+
+.rpl-matrix-dl {
+  display: grid;
+  gap: 0.36rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ed-ink, #24241F);
+  margin: 0.25rem 0 0;
+}
+
+.rpl-matrix-dl div {
+  border-top: 1px solid rgba(216, 211, 200, 0.7);
+  padding-top: 0.32rem;
+}
+
+.rpl-matrix-dl dt {
+  font-family: var(--ed-font-mono, monospace);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ed-muted, #68665E);
+}
+
+.rpl-matrix-dl dd {
+  margin: 0.08rem 0 0;
+}
+
+.rpl-matrix-card-actions {
+  margin-top: auto;
+  padding-top: 0.55rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.rpl-banner-disclaimer {
+  margin-top: 1rem;
+  padding: 0.75rem 0.95rem;
+  background: var(--ed-mat, #EAE6DC);
+  border: 1px solid var(--ed-line, #D8D3C8);
+  border-radius: 2px;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--ed-ink, #24241F);
+}
+
+/* Reduced-Motion Safety */
+@media (prefers-reduced-motion: reduce) {
+  .rpl-focus-toggle-btn,
+  .rpl-focus-toggle-btn::after,
+  .rpl-banner-jump {
+    transition: none !important;
+  }
+}

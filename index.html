@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="css/theme-palettes.css?v=20261119-1">
   <link rel="stylesheet" href="css/editorial-archive.css?v=20261225-4">
   <link rel="stylesheet" href="css/motion-scroll.css?v=20261129-1">
+  <link rel="stylesheet" href="css/rpl-focus.css?v=20261228-1">
   <link rel="stylesheet" href="webmeji-main/webmeji.css">
 </head>
 <body class="desktop-nav-topbar">
@@ -156,6 +157,13 @@
           </span>
           <span class="mobile-menu-action-copy" id="mobile-webmeji-label">Mascot OFF</span>
         </button>
+
+        <button class="mobile-menu-action mobile-menu-rpl" id="mobile-rpl-focus-toggle" type="button" aria-pressed="false" aria-label="RPL Focus — Lihat Portofolio untuk Penilaian RPL" title="Lihat Portofolio untuk Penilaian RPL">
+          <span class="mobile-menu-action-icon" aria-hidden="true">
+            <span class="rpl-focus-toggle-dot"></span>
+          </span>
+          <span class="mobile-menu-action-copy" id="mobile-rpl-focus-label">RPL Focus</span>
+        </button>
       </div>
 
       <div class="mobile-menu-divider" aria-hidden="true"></div>
@@ -226,6 +234,155 @@
   </aside>
 
   <main id="main-content">
+  <!-- RPL Focus Mode Assessment Briefing (Hidden in Normal Mode) -->
+  <section id="rpl-focus-banner" class="rpl-focus-banner" aria-label="Ringkasan Penilaian RPL" hidden>
+    <div class="rpl-banner-top">
+      <div>
+        <span class="rpl-banner-kicker">Mode Asesmen RPL · Manajemen Pemasaran (ITB Ahmad Dahlan Jakarta)</span>
+        <h2 class="rpl-banner-title">Portofolio Terkurasi untuk Penilaian Rekognisi Pembelajaran Lampau</h2>
+        <p class="rpl-banner-desc">Tampilan khusus bagi dosen dan tim asesor RPL yang memfokuskan proyek nyata, riwayat pengalaman kerja, 48 berkas sertifikat pendukung, serta keterkaitan kompetensi terhadap Kurikulum 2019.</p>
+      </div>
+      <div class="rpl-banner-actions">
+        <a href="#projects" class="rpl-banner-jump">Proyek &amp; Bukti</a>
+        <a href="#experience" class="rpl-banner-jump">Pengalaman</a>
+        <a href="#certification" class="rpl-banner-jump">48 Sertifikat</a>
+        <a href="logbook.html" class="rpl-banner-jump">Logbook</a>
+        <button type="button" id="rpl-banner-exit-btn" class="rpl-banner-jump rpl-banner-exit">Exit RPL Focus</button>
+      </div>
+    </div>
+
+    <details class="rpl-matrix-details" open>
+      <summary>
+        <span>Matriks Bukti Proyek, Kompetensi &amp; Potensi Relevansi Mata Kuliah (7 Proyek RPL)</span>
+        <span>Buka / Tutup &#9662;</span>
+      </summary>
+      <div class="rpl-matrix-grid">
+        <article class="rpl-matrix-card">
+          <div class="rpl-matrix-card-head">
+            <h3>Lemon Bread</h3>
+            <span class="rpl-matrix-role">Brand &amp; Business Strategist</span>
+          </div>
+          <dl class="rpl-matrix-dl">
+            <div><dt>Deskripsi &amp; Tujuan</dt><dd>Konsep usaha F&amp;B terpadu dari identitas merek, riset pasar (n=31), arsitektur kios 2×2 m, CRM 11 modul, hingga 2 simulasi interaktif (Tycoon 3D &amp; Cashier 2D).</dd></div>
+            <div><dt>Kompetensi &amp; Proses</dt><dd>Riset konsumen, penetapan harga/kombo, BMC, BEP, desain CAD/3D, &amp; gamifikasi web tanpa backend.</dd></div>
+            <div><dt>Hasil &amp; Bukti</dt><dd>Laman studi kasus interaktif, BEP simulator, dataset CSV n=31, presentasi RPL 11 slide.</dd></div>
+            <div><dt>Relevansi Pemasaran &amp; Potensi MK</dt><dd>Manajemen Pemasaran (MNBO307), Riset Pemasaran (MNKB806), Perilaku Konsumen (MNBM731), Studi Kelayakan Bisnis (MNPM506), E-Marketing (MNBM732).</dd></div>
+          </dl>
+          <div class="rpl-matrix-card-actions">
+            <a href="project/pages/lemon-bread.html" class="rpl-banner-jump">Studi Kasus</a>
+            <button type="button" class="rpl-banner-jump" data-rpl-preview="lemon-bread">Preview PDF</button>
+          </div>
+        </article>
+
+        <article class="rpl-matrix-card">
+          <div class="rpl-matrix-card-head">
+            <h3>Ruang Kuliah</h3>
+            <span class="rpl-matrix-role">Full-Stack &amp; Product Designer</span>
+          </div>
+          <dl class="rpl-matrix-dl">
+            <div><dt>Deskripsi &amp; Tujuan</dt><dd>Platform web non-profit untuk menyatukan materi kuliah, jadwal, tugas, kisi-kisi UTS, dan AI Tutor kontekstual bagi mahasiswa.</dd></div>
+            <div><dt>Kompetensi &amp; Proses</dt><dd>Analisis kebutuhan pengguna, perancangan produk digital, integrasi React/FastAPI/MongoDB, &amp; iterasi v1.0 hingga Alpha 4.</dd></div>
+            <div><dt>Hasil &amp; Bukti</dt><dd>Aplikasi live di Vercel, 8 mata kuliah &amp; 128 pertemuan terstruktur, trailer &amp; presentasi RPL 9 slide.</dd></div>
+            <div><dt>Relevansi Pemasaran &amp; Potensi MK</dt><dd>Sistem Informasi Manajemen (MNBM503), Digital Operation (MNBM509), Technopreneurship (MNPM607), Startup Digital (MNPM702).</dd></div>
+          </dl>
+          <div class="rpl-matrix-card-actions">
+            <a href="project/pages/ruang-kuliah.html" class="rpl-banner-jump">Studi Kasus</a>
+            <button type="button" class="rpl-banner-jump" data-rpl-preview="ruang-kuliah">Preview PDF</button>
+          </div>
+        </article>
+
+        <article class="rpl-matrix-card">
+          <div class="rpl-matrix-card-head">
+            <h3>Lariso Brand Identity</h3>
+            <span class="rpl-matrix-role">Brand &amp; Packaging Designer</span>
+          </div>
+          <dl class="rpl-matrix-dl">
+            <div><dt>Deskripsi &amp; Tujuan</dt><dd>Transformasi identitas merek camilan Keripik Tempe Sagu Sejak 1996, kemasan pouch 50g, dokumen komersial, dan prototipe web promosi.</dd></div>
+            <div><dt>Kompetensi &amp; Proses</dt><dd>Branding UMKM, pedoman logo, iterasi kemasan multi-varian rasa, dan posisi rak ritel.</dd></div>
+            <div><dt>Hasil &amp; Bukti</dt><dd>Pedoman logo, mockup kemasan 5 varian, invoice bermerek, website prototipe, presentasi RPL 9 slide.</dd></div>
+            <div><dt>Relevansi Pemasaran &amp; Potensi MK</dt><dd>Manajemen Pemasaran (MNBO307), Branding &amp; Marketing Desa (MNBM507), Desain Kemasan (DKKB504), Komunikasi Bisnis (MNBM502).</dd></div>
+          </dl>
+          <div class="rpl-matrix-card-actions">
+            <a href="project/pages/lariso-brand-identity.html" class="rpl-banner-jump">Studi Kasus</a>
+            <button type="button" class="rpl-banner-jump" data-rpl-preview="lariso">Preview PDF</button>
+          </div>
+        </article>
+
+        <article class="rpl-matrix-card">
+          <div class="rpl-matrix-card-head">
+            <h3>IKM Design Creative Project</h3>
+            <span class="rpl-matrix-role">Lead Creative &amp; Bag Designer</span>
+          </div>
+          <dl class="rpl-matrix-dl">
+            <div><dt>Deskripsi &amp; Tujuan</dt><dd>Produksi desain tas promosi ritel B2B untuk beragam merek FMCG guna meningkatkan daya tarik pelanggan di titik penjualan.</dd></div>
+            <div><dt>Kompetensi &amp; Proses</dt><dd>Alur produksi 6 tahap, penyesuaian citra merek klien (Dancow, Milo, Lactogrow, Nescafé), &amp; desain siap cetak.</dd></div>
+            <div><dt>Hasil &amp; Bukti</dt><dd>226 arsip desain produksi nyata, halaman studi kasus, serta presentasi RPL 10 slide v2.</dd></div>
+            <div><dt>Relevansi Pemasaran &amp; Potensi MK</dt><dd>Manajemen Pemasaran (MNBO307), Perilaku Konsumen (MNBM731), Manajemen Retail (MNBM501), Komunikasi Bisnis (MNBM502).</dd></div>
+          </dl>
+          <div class="rpl-matrix-card-actions">
+            <a href="project/pages/ikm-design-creative-project.html" class="rpl-banner-jump">Studi Kasus</a>
+            <button type="button" class="rpl-banner-jump" data-rpl-preview="ikm">Preview PDF</button>
+          </div>
+        </article>
+
+        <article class="rpl-matrix-card">
+          <div class="rpl-matrix-card-head">
+            <h3>Dive Down Guide</h3>
+            <span class="rpl-matrix-role">Information Architect &amp; Dev</span>
+          </div>
+          <dl class="rpl-matrix-dl">
+            <div><dt>Deskripsi &amp; Tujuan</dt><dd>Portal pengetahuan komunitas gim statis gratis sebagai sarana daya tarik audiens organik tanpa iklan berbayar.</dd></div>
+            <div><dt>Kompetensi &amp; Proses</dt><dd>Arsitektur informasi, pemetaan perjalanan pengguna 5 tahap, indeks pencarian JS, &amp; rilis devlog berkala.</dd></div>
+            <div><dt>Hasil &amp; Bukti</dt><dd>Situs aktif GitHub Pages, 16 commit repo, katalog 101 ikan/15 zona live (94/14 lokal), presentasi RPL 9 slide.</dd></div>
+            <div><dt>Relevansi Pemasaran &amp; Potensi MK</dt><dd>E-Marketing (MNBM732), Perilaku Konsumen (MNBM731), Sistem Informasi Manajemen (MNBM503), Digital Operation (MNBM509).</dd></div>
+          </dl>
+          <div class="rpl-matrix-card-actions">
+            <a href="project/pages/dive-down-guide.html" class="rpl-banner-jump">Studi Kasus</a>
+            <button type="button" class="rpl-banner-jump" data-rpl-preview="dive-down">Preview PDF</button>
+          </div>
+        </article>
+
+        <article class="rpl-matrix-card">
+          <div class="rpl-matrix-card-head">
+            <h3>Fortress · Marketing &amp; HR (PKL)</h3>
+            <span class="rpl-matrix-role">Asisten Pemasaran &amp; HR</span>
+          </div>
+          <dl class="rpl-matrix-dl">
+            <div><dt>Deskripsi &amp; Tujuan</dt><dd>PKL (Sep–Nov 2022) memisahkan Tugas Mandiri (rekap Excel, database 81 wilayah, copywriting lokal) dan Tugas Dukungan (promosi 4 kanal &amp; HR).</dd></div>
+            <div><dt>Kompetensi &amp; Proses</dt><dd>Copywriting SEO regional, pengelolaan basis data 1.604 kata kunci, &amp; dukungan jadwal wawancara serta rekap psikotes.</dd></div>
+            <div><dt>Hasil &amp; Bukti</dt><dd>Berkas Excel asli (7 sheet, 17.426 sel), Web Workbook Explorer, presentasi RPL 9 slide v3.</dd></div>
+            <div><dt>Relevansi Pemasaran &amp; Potensi MK</dt><dd>Manajemen Pemasaran (MNBO307), MSDM (MNBO306), Komunikasi Bisnis (MNBM502), KKL DUDI (MNMM605), Lab SDM (MNBM725).</dd></div>
+          </dl>
+          <div class="rpl-matrix-card-actions">
+            <a href="project/pages/marketing-assistant-hr.html" class="rpl-banner-jump">Studi Kasus</a>
+            <button type="button" class="rpl-banner-jump" data-rpl-preview="fortress">Preview PDF</button>
+          </div>
+        </article>
+
+        <article class="rpl-matrix-card">
+          <div class="rpl-matrix-card-head">
+            <h3>Personal GFX &amp; Feeds Post</h3>
+            <span class="rpl-matrix-role">Graphic &amp; Visual Designer</span>
+          </div>
+          <dl class="rpl-matrix-dl">
+            <div><dt>Deskripsi &amp; Tujuan</dt><dd>Eksplorasi mandiri komposisi poster &amp; 2 konten Feeds Post acara publik (KEN 2025 Bali &amp; Hari Santri Nasional 2026).</dd></div>
+            <div><dt>Kompetensi &amp; Proses</dt><dd>Ekonomi perhatian visual (3 detik pertama), compositing Photoshop, tipografi Illustrator, &amp; kurasi galeri web.</dd></div>
+            <div><dt>Hasil &amp; Bukti</dt><dd>27 karya visual aktif di disk (25 GFX + 2 Feeds Post), galeri web interaktif, presentasi RPL 9 slide.</dd></div>
+            <div><dt>Relevansi Pemasaran &amp; Potensi MK</dt><dd>E-Marketing (MNBM732), Perilaku Konsumen (MNBM731), Komunikasi Bisnis (MNBM502), Komputer Grafis Bitmap (DKKB304).</dd></div>
+          </dl>
+          <div class="rpl-matrix-card-actions">
+            <a href="project/pages/personal-gfx-design-collection.html" class="rpl-banner-jump">Studi Kasus</a>
+            <button type="button" class="rpl-banner-jump" data-rpl-preview="personal-gfx">Preview PDF</button>
+          </div>
+        </article>
+      </div>
+    </details>
+
+    <p class="rpl-banner-disclaimer">
+      <strong>Catatan Resmi Asesmen RPL:</strong> Seluruh kompetensi, bukti pekerjaan, dan daftar mata kuliah Kurikulum 2019 di atas bersifat usulan bahan penilaian berbasis bukti portofolio—tidak mengklaim pengakuan SKS secara otomatis. Penetapan konversi SKS sepenuhnya mengikuti mekanisme asesmen resmi dosen dan Tim Asesor RPL ITB Ahmad Dahlan Jakarta. Serta tersedia <a href="certification.html" style="text-decoration:underline;font-weight:600;">48 berkas sertifikat pendukung</a> &amp; <a href="logbook.html" style="text-decoration:underline;font-weight:600;">logbook kerja</a>.
+    </p>
+  </section>
+
   <!-- Home Section -->
   <section id="home" class="home-section" data-section-label="Beranda">
     <div class="hero-editorial-grid">
@@ -1618,6 +1775,7 @@
 
   <script defer src="webmeji-main/config.js"></script>
   <script defer src="webmeji-main/webmeji.js"></script>
+  <script defer src="js/rpl-focus.js?v=20261228-1"></script>
 
 </body>
 </html>
